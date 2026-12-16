@@ -7,8 +7,6 @@ import XCTest
 /// 部署 token 通过 `TEST_RUNNER_RB_DEPLOY_TOKEN` 传入测试 runner 环境变量
 /// （xcodebuild 会剥掉 `TEST_RUNNER_` 前缀），本测试只读不写日志、不打印。
 final class RBRecordingDeviceUITests: XCTestCase {
-    private let placeholderAddress = "Hermes 仪表板地址"
-
     override func setUpWithError() throws {
         continueAfterFailure = false
     }
@@ -38,13 +36,16 @@ final class RBRecordingDeviceUITests: XCTestCase {
             return false
         }
         app.launch()
-        app.tap()
 
         // 1) 未登录登录页的录音入口；若已处于主界面（残留登录态），回落到「录音」tab。
         let entry = app.buttons["recording.loginEntry"]
         if entry.waitForExistence(timeout: 12) {
             XCTAssertTrue(entry.isHittable, "录音入口不可点。Tree:\n\(app.debugDescription)")
             entry.tap()
+            if !app.buttons["recording.toggle"].waitForExistence(timeout: 6) {
+                // 启动动画未结束时偶发首击不生效，补一次点击。
+                entry.tap()
+            }
         } else {
             let tab = app.buttons["录音"].firstMatch
             XCTAssertTrue(tab.waitForExistence(timeout: 8), "未找到登录页录音入口或录音 tab。Tree:\n\(app.debugDescription)")
@@ -72,10 +73,16 @@ final class RBRecordingDeviceUITests: XCTestCase {
         let address = app.textFields["recording.connection.url"]
         XCTAssertTrue(address.waitForExistence(timeout: 8), "录音页未显示 Hermes 地址输入框。Tree:\n\(app.debugDescription)")
         address.tap()
-        if let current = address.value as? String, !current.isEmpty, current != placeholderAddress {
-            address.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: min(current.count + 4, 80)))
+        let currentRaw = (address.value as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let currentHost = currentRaw
+            .replacingOccurrences(of: "https://", with: "")
+            .replacingOccurrences(of: "http://", with: "")
+            .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        if currentHost != "hermes.51jhow.com" {
+            address.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+            address.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 80))
+            address.typeText("hermes.51jhow.com")
         }
-        address.typeText("hermes.51jhow.com")
 
         let tokenField = app.secureTextFields["recording.connection.token"]
         XCTAssertTrue(tokenField.waitForExistence(timeout: 8), "录音页未显示 token 输入框。Tree:\n\(app.debugDescription)")
