@@ -42,6 +42,11 @@ enum V2Tab: String, Identifiable, Hashable {
     case inbox
     /// Live Pages (PagesClient): a page of its own, holding no chats.
     case pages
+    /// Phase 0's minimal recording screen (recording bean). It isn't stored
+    /// in `conduit.v2.tabs`: `V2TabLayout` pins it beside the user's tabs,
+    /// so an existing saved layout keeps every tab it had and a full bar
+    /// (`mostShown` = 5) still has a way into Recording.
+    case recording
 
     /// A page made a tab: its root is the page, and a chat opened from it
     /// is pushed over it.
@@ -62,6 +67,7 @@ enum V2Tab: String, Identifiable, Hashable {
         case .artifacts: return AppLocalization.string("Artifacts")
         case .inbox: return AppLocalization.string("Inbox")
         case .pages: return AppLocalization.string("Live Pages")
+        case .recording: return RBRecordingStrings.tabTitle
         }
     }
 
@@ -75,6 +81,7 @@ enum V2Tab: String, Identifiable, Hashable {
         case .artifacts: return "square.grid.2x2"
         case .inbox: return "tray.full"
         case .pages: return "macwindow"
+        case .recording: return "mic.fill"
         }
     }
 }
@@ -878,7 +885,7 @@ struct V2Shell: View {
                 opensOn = .inbox
                 _inboxPath = State(initialValue: launch?.path ?? [])
             }
-        case .tasks?, .settings?, .pages?, nil:
+        case .tasks?, .settings?, .pages?, .recording?, nil:
             break
         }
         _selectedTab = State(initialValue: opensOn)
@@ -1019,7 +1026,7 @@ struct V2Shell: View {
         case .pulse: pulsePath
         case .artifacts: artifactsPath
         case .inbox: inboxPath
-        case .tasks, .settings, .pages: []
+        case .tasks, .settings, .pages, .recording: []
         }
     }
 
@@ -1031,7 +1038,7 @@ struct V2Shell: View {
         case .pulse: change(&pulsePath)
         case .artifacts: change(&artifactsPath)
         case .inbox: change(&inboxPath)
-        case .tasks, .settings, .pages: break
+        case .tasks, .settings, .pages, .recording: break
         }
     }
 
@@ -1392,7 +1399,9 @@ struct V2Shell: View {
         let strip = statusStrip
         let settingsBeside = V2SplitLayout.settingsBesideList(split: split)
         let underList = V2SplitLayout.tabBarUnderList(split: split, tab: selectedTab)
-        let barTabs = tabLayout.layout.bar(selected: selectedTab, without: tabLayout.unavailable)
+        // The pinned Phase 0 recording entry stands beside the configured
+        // tabs without being stored in the saved layout.
+        let barTabs = tabLayout.layout.barWithPinned(selected: selectedTab, without: tabLayout.unavailable)
         // Pulse's and Inbox's tabs wear the dot their buttons do.
         var dotted: Set<V2Tab> = []
         if appState.pulseUnseen > 0 { dotted.insert(.pulse) }
@@ -1400,7 +1409,7 @@ struct V2Shell: View {
         // Every tab, hidden ones included: one that's been opened stays
         // made behind the others, as a shown one does.
         return ZStack {
-            ForEach(V2TabLayout.allTabs) { tab in
+            ForEach(V2TabLayout.allTabs + V2TabLayout.pinned) { tab in
                 // The selected tab shows from the tap's own frame; it joins
                 // the visited ones right after. Split, Settings shows in
                 // the Chats tab's chat column instead of a tab of its own.
@@ -1513,7 +1522,7 @@ struct V2Shell: View {
             if split || path(of: selectedTab).isEmpty {
                 VStack(spacing: 12) {
                     V2StripTabBar(selection: $selectedTab,
-                                  tabs: tabLayout.layout.bar(selected: selectedTab, without: tabLayout.unavailable),
+                                  tabs: tabLayout.layout.barWithPinned(selected: selectedTab, without: tabLayout.unavailable),
                                   dotted: {
                                       var tabs: Set<V2Tab> = []
                                       if appState.pulseUnseen > 0 { tabs.insert(.pulse) }
@@ -1651,6 +1660,13 @@ struct V2Shell: View {
             // A page of its own, as Tasks is: no chat is pushed over it.
             NavigationStack {
                 listRoot(tabBarClearance(V2PagesPageGate(appState: appState).equatable()), alone: canSplit)
+                    .windowSideContent()
+            }
+        case .recording:
+            // Phase 0's minimal recording screen: its own root, with the
+            // bar still over it so another tab is one tap away.
+            NavigationStack {
+                tabBarClearance(RBRecordingView(connectionHint: appState.isConnected ? .connected : .offline))
                     .windowSideContent()
             }
         case .settings:
@@ -1946,7 +1962,7 @@ struct V2Shell: View {
         case .pulse, .artifacts, .inbox:
             appState.botZoom.left()
             if conversationVisible { changePath(of: selectedTab) { $0.removeLast() } }
-        case .tasks, .settings, .pages:
+        case .tasks, .settings, .pages, .recording:
             appState.botZoom.left()
         }
     }
@@ -2350,7 +2366,7 @@ enum V2SplitLayout {
     /// and Bots, split, and Settings beside the Chats list. Tasks, and a
     /// list shown alone, center it under the screen.
     static func tabBarUnderList(split: Bool, tab: V2Tab) -> Bool {
-        split && tab != .tasks
+        split && tab != .tasks && tab != .recording
     }
 
     /// Split, Settings opens in the chat's column with the Chats list kept
@@ -2881,7 +2897,7 @@ struct V2ReopenedConversation: Codable, Equatable {
             // which still shows conversations, rather than being dropped.
             guard lastChat != nil || hasSavedCopy else { return nil }
             return Launch(tab: showsInbox ? .inbox : .chats, path: under + [.conversation])
-        case .tasks, .settings, .pages:
+        case .tasks, .settings, .pages, .recording:
             return nil
         }
         return Launch(tab: tab, path: under + [.conversation])

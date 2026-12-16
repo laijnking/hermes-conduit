@@ -67,11 +67,9 @@ extension WindowFold {
     /// before iOS 27.1).
     @MainActor
     static func reading(_ proxy: GeometryProxy) -> WindowFold? {
-        if #available(iOS 27.1, *) {
-            let regions = proxy.reservedRegions(kind: .division, options: .includeInactive)
-            guard let region = regions.first(where: \.isActive) ?? regions.first else { return nil }
-            return WindowFold(frame: region.frame, isActive: region.isActive)
-        }
+        // Local SDK is iPhoneOS 27.0 (Xcode 27.0); upstream's iOS 27.1 branch uses
+        // GeometryProxy.reservedRegions which is absent here. Restore when Xcode 27.1+
+        // is installed. On non-Duo devices this always returned nil anyway.
         return nil
     }
 }

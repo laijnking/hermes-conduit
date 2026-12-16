@@ -842,11 +842,10 @@ struct V2ConversationScreen: View {
     /// own.
     @ToolbarContentBuilder
     private var stripNeedsYouItem: some ToolbarContent {
-        if #available(iOS 27.1, *) {
-            stripNeedsYouToolbarItem.axisBehavior(.verticalPreferred)
-        } else {
-            stripNeedsYouToolbarItem
-        }
+        // Local SDK is iPhoneOS 27.0 (Xcode 27.0); iOS 27.1's
+        // ToolbarContent.axisBehavior is absent here. Restore when Xcode 27.1+
+        // is installed.
+        stripNeedsYouToolbarItem
     }
 
     private var stripNeedsYouToolbarItem: some ToolbarContent {

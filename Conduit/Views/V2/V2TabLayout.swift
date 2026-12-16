@@ -106,6 +106,27 @@ struct V2TabLayout: Equatable {
     /// The tabs the bar lists, in order.
     var shown: [V2Tab] { order.filter { !hidden.contains($0) } }
 
+    /// Phase 0: the recording entry stands beside the configured tabs
+    /// without being part of `conduit.v2.tabs`. An existing saved layout
+    /// therefore keeps every tab it had, a bar already at `mostShown` (5)
+    /// still has a way into Recording, and Settings > Tabs leaves this
+    /// fixed entry alone.
+    static let pinned: [V2Tab] = [.recording]
+
+    /// The bar's tabs for display: `bar(selected:without:)` plus the pinned
+    /// entries, just before Settings when Settings is in the bar.
+    func barWithPinned(selected: V2Tab, without unavailable: Set<V2Tab> = []) -> [V2Tab] {
+        var tabs = bar(selected: selected, without: unavailable)
+        for tab in Self.pinned where !tabs.contains(tab) {
+            if let settings = tabs.firstIndex(of: .settings) {
+                tabs.insert(tab, at: settings)
+            } else {
+                tabs.append(tab)
+            }
+        }
+        return tabs
+    }
+
     /// The tab Conduit opens on: the first one shown.
     var first: V2Tab { first(without: []) }
 

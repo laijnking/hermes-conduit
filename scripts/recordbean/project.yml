@@ -1,0 +1,46 @@
+# 录音豆 Conduit：个人免费签名 overlay（Phase 0，方案 50 §5.2 / 50b §2.4）。
+# 以 Conduit 为壳的独立新 App：bundle com.liuaj.conduit，与旧 App
+# com.liuaj.recordbean 同机共存。generate 用
+#   xcodegen generate --spec scripts/recordbean/project.yml --project-root . --project .
+# 只覆盖 Conduit target；不带任何 target 依赖，因此不编/不内嵌 Watch 与扩展。
+name: ConduitRecordBean
+include:
+  - path: project.yml
+targets:
+  Conduit:
+    settings:
+      base:
+        DEVELOPMENT_TEAM: F59M7DQ7HU
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+        PROVISIONING_PROFILE_SPECIFIER: ""
+        CODE_SIGN_ENTITLEMENTS: scripts/recordbean/RecordBean.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.liuaj.conduit
+        PRODUCT_NAME: 录音豆 Conduit
+        # 显示名改了，Swift 模块名保持 Conduit，ConduitTests 的 @testable import Conduit 才能解析
+        PRODUCT_MODULE_NAME: Conduit
+        CONDUIT_URL_SCHEME: recordbean-conduit
+        MARKETING_VERSION: "0.1.0"
+        # 本机 Xcode 27.0 未安装 Metal Toolchain；LiquidOrb 只用于语音通话视觉，
+        # 缺 metallib 时 LiquidOrbPipeline.shared 为 nil 走降级。装好 Metal Toolchain
+        # 后可删掉这一行恢复 shader 编译。
+        EXCLUDED_SOURCE_FILE_NAMES: LiquidOrb.metal
+    # REPLACE 会整体丢掉 project.yml 的依赖，所以两个 SPM 包与三个 weak
+    # SDK 依赖都在这里重新列出（缺 SwiftMath 会编挂，见 project-tests.yml）；
+    # 不带任何 target 依赖（不编 Watch/扩展）。
+    dependencies:REPLACE:
+      - package: WebRTC
+      - package: SwiftMath
+      - sdk: ImagePlayground.framework
+        weak: true
+      - sdk: ActivityKit.framework
+        weak: true
+      - sdk: ContactsUI.framework
+        weak: true
+  # PRODUCT_NAME 改为「录音豆 Conduit」后，xcodegen 自动生成的 ConduitTests
+  # TEST_HOST 仍指向 Conduit.app/Conduit，测试会报找不到宿主；这里显式对齐。
+  ConduitTests:
+    settings:
+      base:
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/录音豆 Conduit.app/录音豆 Conduit"
+        BUNDLE_LOADER: "$(TEST_HOST)"

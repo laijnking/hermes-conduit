@@ -34,6 +34,40 @@ enum VoiceAudioIntent: Equatable {
     /// any other intent takes the session over, and AppState disarms the
     /// wake listener as soon as another owner appears.
     case wakeListening
+    /// RecorderBean recording capture (Phase 0): highest priority; holds the
+    /// session from recording start until the adapter's 0.45s delayed release.
+    /// Voice Conversation, wake listening and playback are refused meanwhile.
+    case recordingCapture
+}
+
+/// Errors a caller must surface (and stop playing/capturing) instead of
+/// silently continuing after a failed `acquire`.
+enum VoiceAudioSessionError: LocalizedError, Equatable {
+    /// Recording is holding the session; playback/voice/wake may not take it.
+    case recordingInProgress
+    /// Voice conversation or playback still holds the session; recording must wait.
+    case audioBusy
+    /// A Hermes call is up; recording cannot start.
+    case recordingInCall
+    /// Capture (conversation or recording) is already owned by someone else.
+    case captureInProgress
+
+    var errorDescription: String? {
+        VoiceAudioSessionErrorMessages.description(for: self)
+    }
+}
+
+private enum VoiceAudioSessionErrorMessages {
+    static func description(for error: VoiceAudioSessionError) -> String {
+        switch error {
+        case .recordingInProgress:
+            return RBRecordingLocalization.recordingInProgress
+        case .audioBusy, .captureInProgress:
+            return RBRecordingLocalization.recordingBusyByOther
+        case .recordingInCall:
+            return RBRecordingLocalization.recordingInCall
+        }
+    }
 }
 
 /// Seam over `AVAudioSession.sharedInstance()` so coordinator policy can be
@@ -329,13 +363,30 @@ final class VoiceAudioSessionCoordinator {
         /// `.playAndRecord` + `.default`, mixing with other apps' audio:
         /// foreground wake phrase listening.
         case wakeListening
+        /// RecorderBean recording capture. Configuration follows the old
+        /// AudioSessionManager.beginRecording() policy (including
+        /// `.allowBluetooth` when a headset input is preferred).
+        case recordingCapture(VoiceAudioSessionConfiguration)
     }
 
     private let session: VoiceAudioSessionControlling
     private var leases: [UUID: VoiceAudioIntent] = [:]
+    /// Configuration supplied with a recordingCapture lease; the dominant
+    /// policy uses it so the adapter's input preference controls options.
+    private var leaseConfigurations: [UUID: VoiceAudioSessionConfiguration] = [:]
     /// Owners that give way when another capture owner arrives (composer
     /// dictation), by lease.
     private var takeoverHandlers: [UUID: @MainActor () -> Void] = [:]
+    /// Set by the recording controller: called synchronously at the start of
+    /// configureForIncomingCall() so an active recording stops, saves and is
+    /// marked interrupted before the call policy takes the session.
+    var recordingInterruptionHandler: (@MainActor () -> Void)?
+    /// Test seam for preferred-input routing (production uses AVAudioSession).
+    var preferredInputHandler: ((AVAudioSessionPortDescription?) throws -> Void)?
+    /// Called synchronously when the audio server restarts and all leases are
+    /// dropped, so adapters can cancel their delayed-release timers/state.
+    var onMediaServicesWereReset: (@MainActor () -> Void)?
+    private var mediaServicesResetObserver: NSObjectProtocol?
 
     /// Single consumer: AppState's wake lifecycle.
     /// Called on the next main-actor turn after the set of owners changed,
@@ -356,9 +407,21 @@ final class VoiceAudioSessionCoordinator {
         leases.values.contains { $0 != .wakeListening }
     }
 
-    /// True while anything holds the microphone for a conversation.
+    /// True while anything holds the microphone for a conversation or a
+    /// RecorderBean recording.
     var hasCaptureOwner: Bool {
-        leases.values.contains(.conversationCapture)
+        leases.values.contains(.conversationCapture) || leases.values.contains(.recordingCapture)
+    }
+
+    /// True while RecorderBean recording holds its capture lease.
+    var hasRecordingOwner: Bool {
+        leases.values.contains(.recordingCapture)
+    }
+
+    /// Whether `lease` is still owned (a media-services reset or release may
+    /// have dropped it behind the caller's back).
+    func owns(_ lease: VoiceAudioLease) -> Bool {
+        leases[lease.id] != nil
     }
 
     /// Optional injection instead of a default-constructed argument: default
@@ -368,6 +431,21 @@ final class VoiceAudioSessionCoordinator {
         self.session = session ?? SystemVoiceAudioSession()
         self.hasEarpiece = hasEarpiece ?? Self.deviceHasEarpiece
         self.nativeCallSpeaker = NativeCallSpeakerState()
+        self.mediaServicesResetObserver = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.mediaServicesWereResetNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.handleMediaServicesWereReset()
+            }
+        }
+    }
+
+    deinit {
+        if let mediaServicesResetObserver {
+            NotificationCenter.default.removeObserver(mediaServicesResetObserver)
+        }
     }
 
     /// An iPhone; not an iPad or an iPad app on a Mac.
@@ -380,20 +458,41 @@ final class VoiceAudioSessionCoordinator {
     /// still releases its own lease.
     func acquire(
         _ intent: VoiceAudioIntent,
+        configuration: VoiceAudioSessionConfiguration? = nil,
         onTakenOver: (@MainActor () -> Void)? = nil
     ) throws -> VoiceAudioLease {
-        // Before this acquisition touches any state, so the listener's own
-        // release is an ordinary one.
-        if intent != .wakeListening, leases.values.contains(.wakeListening) {
+        if intent == .recordingCapture {
+            // A call in progress refuses recording, and an existing voice /
+            // playback owner must be ended by the user first. Wake listening
+            // is the one owner that steps aside on its own.
+            if isInNativeCall { throw VoiceAudioSessionError.recordingInCall }
+            if leases.values.contains(where: { $0 != .wakeListening }) {
+                throw VoiceAudioSessionError.audioBusy
+            }
+            if leases.values.contains(.wakeListening) {
+                onWakeListenerMustYield?()
+            }
+        } else if leases.values.contains(.recordingCapture) {
+            // Recording holds the session: never reconfigure its category or
+            // cut its microphone off; the caller stops its own playback/capture.
+            throw VoiceAudioSessionError.recordingInProgress
+        } else if intent != .wakeListening, leases.values.contains(.wakeListening) {
+            // Before this acquisition touches any state, so the listener's own
+            // release is an ordinary one.
             onWakeListenerMustYield?()
         }
         let lease = VoiceAudioLease(id: UUID())
         let displaced = intent == .conversationCapture ? Array(takeoverHandlers.values) : []
         leases[lease.id] = intent
+        if intent == .recordingCapture {
+            leaseConfigurations[lease.id] = configuration
+                ?? .recordingCapture(preferHeadsetInput: true)
+        }
         do {
             try applyDominantPolicy()
         } catch {
             leases.removeValue(forKey: lease.id)
+            leaseConfigurations.removeValue(forKey: lease.id)
             audioSessionLogger.error(
                 "audio intent acquisition failed for \(Self.describe(intent), privacy: .public): \(LogRedaction.describing(error), privacy: .public)"
             )
@@ -424,6 +523,7 @@ final class VoiceAudioSessionCoordinator {
 
     func release(_ lease: VoiceAudioLease) {
         guard let intent = leases.removeValue(forKey: lease.id) else { return }
+        leaseConfigurations.removeValue(forKey: lease.id)
         takeoverHandlers.removeValue(forKey: lease.id)
         notifyOwnersChanged()
         do {
@@ -447,6 +547,55 @@ final class VoiceAudioSessionCoordinator {
         )
         // The microphone leaving a reply playing can leave it on the earpiece.
         if intent == .conversationCapture { ensureConversationSpeaker() }
+    }
+
+    /// Updates the configuration carried by an existing recordingCapture
+    /// lease (e.g. recording restarted within the 0.45s tail while the input
+    /// preference changed) without dropping and re-taking the session.
+    func recordingReconfigure(
+        _ lease: VoiceAudioLease,
+        configuration: VoiceAudioSessionConfiguration
+    ) throws {
+        guard leases[lease.id] == .recordingCapture else { return }
+        let previous = leaseConfigurations[lease.id]
+        leaseConfigurations[lease.id] = configuration
+        do {
+            try applyDominantPolicy()
+        } catch {
+            leaseConfigurations[lease.id] = previous
+            compensatingReapplyForRemainingOwners()
+            throw error
+        }
+    }
+
+    /// Preferred input routing goes through the coordinator so wake listening
+    /// and voice fallback never steal the microphone from an active recording.
+    func setPreferredInput(
+        _ port: AVAudioSessionPortDescription?,
+        intent: VoiceAudioIntent
+    ) throws {
+        if intent != .recordingCapture, leases.values.contains(.recordingCapture) {
+            throw VoiceAudioSessionError.recordingInProgress
+        }
+        if let preferredInputHandler {
+            try preferredInputHandler(port)
+            return
+        }
+        try AVAudioSession.sharedInstance().setPreferredInput(port)
+    }
+
+    /// The audio server restarted: every lease is invalid, the applied policy
+    /// must be forgotten, and nothing may call setActive on the dead session.
+    func handleMediaServicesWereReset() {
+        leases.removeAll()
+        leaseConfigurations.removeAll()
+        takeoverHandlers.removeAll()
+        appliedPolicy = nil
+        needsReapply = false
+        isNativeCallAudioActive = false
+        selfActivatedDuringNativeCall = false
+        onMediaServicesWereReset?()
+        notifyOwnersChanged()
     }
 
     /// A conversation's reply plays on the loudspeaker when nothing is
@@ -473,6 +622,20 @@ final class VoiceAudioSessionCoordinator {
     /// conversation's acquire then applies it in full on the session
     /// CallKit activated.
     func configureForIncomingCall() {
+        // Recording must stop, save and release its lease synchronously here:
+        // waiting for the system interruption notification races with
+        // CallKit's action.fulfill() and can lose the tail of the recording.
+        let recordingLeaseIDs = leases.filter { $0.value == .recordingCapture }.map(\.key)
+        if !recordingLeaseIDs.isEmpty {
+            recordingInterruptionHandler?()
+            for id in recordingLeaseIDs {
+                leases.removeValue(forKey: id)
+                leaseConfigurations.removeValue(forKey: id)
+                takeoverHandlers.removeValue(forKey: id)
+            }
+            if leases.isEmpty { appliedPolicy = nil }
+            notifyOwnersChanged()
+        }
         if !isInNativeCall {
             nativeCallNumber &+= 1
             selfActivatedDuringNativeCall = appliedPolicy != nil
@@ -610,6 +773,11 @@ final class VoiceAudioSessionCoordinator {
     /// that steps aside on its own, so it never decides the policy while
     /// anything else holds the session.
     private var dominantPolicy: Policy? {
+        if let recordingID = leases.first(where: { $0.value == .recordingCapture })?.key {
+            let configuration = leaseConfigurations[recordingID]
+                ?? .recordingCapture(preferHeadsetInput: true)
+            return .recordingCapture(configuration)
+        }
         if leases.values.contains(where: { $0 == .conversationCapture || $0 == .conversationPlayback }) {
             return .conversation
         }
@@ -715,6 +883,10 @@ final class VoiceAudioSessionCoordinator {
                 try session.setCategory(configuration.category, mode: configuration.mode, options: configuration.options)
                 try session.setActive(true, options: [])
                 appliedPolicy = .wakeListening
+            case .recordingCapture(let configuration):
+                try session.setCategory(configuration.category, mode: configuration.mode, options: configuration.options)
+                try session.setActive(true, options: [])
+                appliedPolicy = .recordingCapture(configuration)
             case nil:
                 // In a call from Hermes the session is CallKit's, which
                 // deactivates it when the call ends. Classic voice holds
@@ -749,6 +921,7 @@ final class VoiceAudioSessionCoordinator {
         case .standalonePlayback: return "standalonePlayback"
         case .mediaPlayback: return "mediaPlayback"
         case .wakeListening: return "wakeListening"
+        case .recordingCapture: return "recordingCapture"
         }
     }
 
@@ -758,6 +931,7 @@ final class VoiceAudioSessionCoordinator {
         case .standalonePlayback: return "standalone"
         case .mediaPlayback: return "media"
         case .wakeListening: return "wakeListening"
+        case .recordingCapture: return "recordingCapture"
         case nil: return "inactive"
         }
     }

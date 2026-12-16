@@ -219,14 +219,17 @@ final class ChatAudioClipPlayer: NSObject, ObservableObject {
     private func resume() {
         guard let player else { return }
         if lease == nil {
-            // Playback still starts if the session can't be claimed: the
-            // clip then plays under whatever category is already active.
-            // Dictation or a voice message taking the microphone pauses it,
-            // so the recording never hears it (issue 1770).
-            lease = try? coordinator.acquire(.standalonePlayback) { [weak self] in
+            // A failed acquire (for example a RecorderBean recording owns the
+            // session) must stop playback instead of playing anyway.
+            guard let newLease = try? coordinator.acquire(.standalonePlayback, onTakenOver: { [weak self] in
                 guard self?.clip?.phase == .playing else { return }
                 self?.pause()
+            }) else {
+                player.stop()
+                clip?.phase = .paused
+                return
             }
+            lease = newLease
         }
         guard player.play() else {
             releaseLease()

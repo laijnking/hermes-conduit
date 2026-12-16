@@ -153,11 +153,15 @@ final class VoiceBuiltInMicrophoneFallback {
     private let clearPreferredInput: @MainActor () throws -> Void
 
     /// The closures are seams for tests; nil uses the shared session.
+    /// Preferred-input moves go through the audio-session coordinator so they
+    /// can never override an active RecorderBean recording.
     init(
+        coordinator: VoiceAudioSessionCoordinator? = nil,
         routeRecordsFromBluetooth: (@MainActor () -> Bool)? = nil,
         preferBuiltInMicrophone: (@MainActor () throws -> Bool)? = nil,
         clearPreferredInput: (@MainActor () throws -> Void)? = nil
     ) {
+        let coordinator = coordinator ?? .shared
         self.routeRecordsFromBluetooth = routeRecordsFromBluetooth ?? {
             AVAudioSession.sharedInstance().currentRoute.inputs.contains { VoiceBuiltInMicrophoneFallback.bluetoothInputs.contains($0.portType) }
         }
@@ -165,7 +169,7 @@ final class VoiceBuiltInMicrophoneFallback {
             let session = AVAudioSession.sharedInstance()
             guard let builtIn = session.availableInputs?.first(where: { $0.portType == .builtInMic }) else { return false }
             let previous = session.preferredInput
-            try session.setPreferredInput(builtIn)
+            try coordinator.setPreferredInput(builtIn, intent: .conversationCapture)
             VoiceBuiltInMicrophoneFallback.hold.take(previous: previous, settingUID: builtIn.uid)
             return true
         }
@@ -176,7 +180,7 @@ final class VoiceBuiltInMicrophoneFallback {
             // stays.
             let session = AVAudioSession.sharedInstance()
             guard case .restore(let previous) = VoiceBuiltInMicrophoneFallback.hold.release(currentUID: session.preferredInput?.uid) else { return }
-            try session.setPreferredInput(previous)
+            try coordinator.setPreferredInput(previous, intent: .conversationCapture)
         }
     }
 

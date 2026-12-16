@@ -239,7 +239,7 @@ final class AppleSpeechWakeWordService: WakeWordService {
             )
         }
         let previous = session.preferredInput
-        try session.setPreferredInput(builtIn)
+        try audioCoordinator.setPreferredInput(builtIn, intent: .wakeListening)
         inputHold.take(previous: previous, settingUID: builtIn.uid)
         prefersBuiltInMicrophone = true
     }
@@ -252,7 +252,7 @@ final class AppleSpeechWakeWordService: WakeWordService {
         // A microphone picked since wake moved to the built-in one stays.
         guard case .restore(let previous) = inputHold.release(currentUID: AVAudioSession.sharedInstance().preferredInput?.uid) else { return }
         do {
-            try AVAudioSession.sharedInstance().setPreferredInput(previous)
+            try audioCoordinator.setPreferredInput(previous, intent: .wakeListening)
         } catch {
             wakeLogger.error("wake listening could not clear its preferred input: \(LogRedaction.message(error), privacy: .public)")
         }

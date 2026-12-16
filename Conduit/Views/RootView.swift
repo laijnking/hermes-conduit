@@ -16,6 +16,9 @@ struct RootView: View {
     @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
     @State private var isPrimaryWindow = false
     @State private var showPrivacyShield = false
+    /// Phase 0: the standalone recording screen, reachable from the sign-in
+    /// screen with no Hermes session or connection.
+    @State private var showsRecording = false
 
     static func shouldShowPrivacyShield(
         scenePhase: ScenePhase,
@@ -50,6 +53,14 @@ struct RootView: View {
             if appState.showLogin
                 || (appState.connection == nil && appState.offlineChatPresentation == nil) {
                 LoginView()
+                    // Phase 0: recording works with no Hermes login or
+                    // connection, so its entry stands over the sign-in
+                    // screen without changing the sign-in flow behind it.
+                    .overlay(alignment: .topTrailing) {
+                        RBRecordingEntryButton { showsRecording = true }
+                            .padding(.trailing, 16)
+                            .padding(.top, 8)
+                    }
                     .transition(.opacity)
             } else {
                 MainView()
@@ -78,6 +89,14 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.2), value: appState.showLogin)
+        // Phase 0: the standalone recording screen, open while the sign-in
+        // screen (or an unreachable launch) is what RootView shows.
+        .fullScreenCover(isPresented: $showsRecording) {
+            RBRecordingStandaloneView(
+                connectionHint: appState.showLogin ? .needsLogin : .offline,
+                onClose: { showsRecording = false }
+            )
+        }
         // A sign-in code link asks here, above both the sign-in screen and
         // the app, so it survives the sign-in screen giving way to the app
         // while a saved dashboard connects at launch. These six show over a

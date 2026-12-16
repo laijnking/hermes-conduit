@@ -240,7 +240,9 @@ private struct RichMediaViewer: View {
         .onAppear {
             guard item.kind == .video, player == nil else { return }
             RichAudioPlayer.shared.stop(endingSession: false)
-            RichAudioPlayer.preparePlayback()
+            // The media hold must be granted before the player starts: if a
+            // recording owns the session, do not play at all.
+            guard RichAudioPlayer.preparePlayback() else { return }
             let player = AVPlayer(url: item.url)
             self.player = player
             // The lease follows the video: playing (again, after a pause or
@@ -254,7 +256,8 @@ private struct RichMediaViewer: View {
                 .sink { status in
                     MainActor.assumeIsolated {
                         switch status {
-                        case .playing: RichAudioPlayer.preparePlayback()
+                        case .playing:
+                            if !RichAudioPlayer.preparePlayback() { self.player?.pause() }
                         case .paused: RichAudioPlayer.endPlayback()
                         default: break
                         }
@@ -311,7 +314,8 @@ final class RichAudioPlayer: ObservableObject {
             return
         }
         stop(endingSession: false)
-        Self.preparePlayback()
+        // A recording owns the session: refuse to start the player.
+        guard Self.preparePlayback() else { return }
         let player = AVPlayer(url: url)
         observer = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.5, preferredTimescale: 600), queue: .main) { [weak self] time in
             MainActor.assumeIsolated {
@@ -351,22 +355,34 @@ final class RichAudioPlayer: ObservableObject {
     /// a call, a voice conversation or Read Aloud it plays within theirs and
     /// changes nothing (issue 826).
     private static var lease: VoiceAudioLease?
+    /// The coordinator that granted `lease` (always `.shared` in production;
+    /// injected in tests), so releasing goes back to the same owner.
+    private static var leaseCoordinator: VoiceAudioSessionCoordinator?
 
     /// Media plays even with the ringer switch off, as a player does.
     /// Dictation or a voice message taking the microphone stops the audio
     /// row, as it pauses a voice clip, so the recording never hears it.
-    static func preparePlayback() {
-        guard lease == nil else { return }
-        lease = try? VoiceAudioSessionCoordinator.shared.acquire(.mediaPlayback) {
+    /// Returns false when the coordinator refused the hold (for example a
+    /// RecorderBean recording owns the session): callers must not play.
+    @discardableResult
+    static func preparePlayback(coordinator: VoiceAudioSessionCoordinator? = nil) -> Bool {
+        if lease != nil { return true }
+        let coordinator = coordinator ?? .shared
+        guard let newLease = try? coordinator.acquire(.mediaPlayback, onTakenOver: {
             RichAudioPlayer.shared.stop()
-        }
+        }) else { return false }
+        lease = newLease
+        leaseCoordinator = coordinator
+        return true
     }
 
     /// Hands the audio back to whatever the card's media paused.
     static func endPlayback() {
         guard let lease else { return }
+        let coordinator = leaseCoordinator ?? .shared
         Self.lease = nil
-        VoiceAudioSessionCoordinator.shared.release(lease)
+        leaseCoordinator = nil
+        coordinator.release(lease)
     }
 
     /// `endingSession` false: another item starts right away.

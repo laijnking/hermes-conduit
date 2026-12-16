@@ -120,6 +120,24 @@ final class ConduitAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificat
         return true
     }
 
+    /// Phase 0's background upload session (P0-4a): iOS relaunches Conduit
+    /// for the completion events of a recording upload's URLSession. The
+    /// recording bridge takes the callbacks it owns and says so; anything
+    /// else gets the empty completion so the system callback is never
+    /// swallowed.
+    func application(
+        _ application: UIApplication,
+        handleEventsForBackgroundURLSession identifier: String,
+        completionHandler: @escaping () -> Void
+    ) {
+        if !RBRecordingBackgroundBridge.handleEventsForBackgroundURLSession(
+            identifier: identifier,
+            completionHandler: completionHandler
+        ) {
+            completionHandler()
+        }
+    }
+
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         Task { @MainActor in
             PushNotificationService.shared.didReceiveDeviceToken(deviceToken)
