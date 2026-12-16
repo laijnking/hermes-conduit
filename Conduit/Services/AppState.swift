@@ -4996,6 +4996,10 @@ final class AppState: ObservableObject {
 
     /// Face ID or Touch ID for a saved password. Test seam.
     var unlockWithFaceID: @MainActor () async -> Bool = {
+        #if DEBUG
+        // 真机 XCUITest 无法通过 Face ID 弹窗；用启动环境模拟 Face ID 成功后的代码路径。
+        if ProcessInfo.processInfo.environment["RB_UITEST_BYPASS_FACEID"] == "1" { return true }
+        #endif
         guard BiometricAuth.isAvailable else { return false }
         return await BiometricAuth.authenticate(reason: AppLocalization.string("Unlock Conduit"))
     }
