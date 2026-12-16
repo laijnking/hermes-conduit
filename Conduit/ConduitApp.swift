@@ -436,6 +436,8 @@ struct ConduitApp: App {
     /// until Hermes is connected: a cold launch opens it once connecting
     /// finishes instead of failing against an empty session list.
     @State private var pendingExternalLink: ConduitAppLink?
+    /// 录音后台上传在 App 回前台时续传（挂起期间定时器不触发）。
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         // Multi-scene support is enabled in the manifest so the CarPlay
@@ -495,6 +497,14 @@ struct ConduitApp: App {
             // exactly those views — the root is never rebuilt, and
             // navigation/composer/sheet/window-claim state is untouched.
             .environment(\.locale, appLanguage.resolvedLocale)
+            .onChange(of: scenePhase) { _, phase in
+                // 录音后台上传：挂起期间重试定时器不会触发，回前台时续传。
+                if phase == .active {
+                    Task { @MainActor in
+                        await RBRecordingController.shared.refreshPending()
+                    }
+                }
+            }
             .onChange(of: appLanguage.selection) { _, _ in
                 // AppState-owned display caches (slash command descriptions)
                 // re-resolve outside SwiftUI state, so view re-renders alone

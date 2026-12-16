@@ -355,6 +355,52 @@ final class RBRecordingCoreTests: XCTestCase {
         XCTAssertNil(coordinator.appliedPolicy)
     }
 
+    func testHermesRingtonePreviewDoesNotPlayWhileRecordingHoldsSession() throws {
+        let (coordinator, _) = makeCoordinator()
+        let recording = try coordinator.acquire(.recordingCapture, configuration: recordingConfig)
+        let root = try makeTempDirectory()
+        let toneURL = root.appendingPathComponent("tone.wav")
+        try SynthesizedTone.wav(notes: [(440, 0.2)]).write(to: toneURL)
+        let preview = HermesRingtonePreview(
+            coordinator: coordinator,
+            center: NotificationCenter(),
+            isPhoneCallInProgress: { false }
+        )
+
+        preview.play(toneURL, voiceInUse: false)
+
+        XCTAssertFalse(preview.isPlaying, "a refused recording/playback session must not play the preview")
+        XCTAssertEqual(coordinator.appliedPolicy, .recordingCapture(recordingConfig))
+        // The preview took no lease of its own: releasing recording leaves nothing held.
+        coordinator.release(recording)
+        XCTAssertNil(coordinator.appliedPolicy)
+        preview.stop()
+    }
+
+    func testFailedRecordingReconfigureReleasesExistingLease() throws {
+        let (coordinator, session) = makeCoordinator()
+        let (adapter, _) = makeAdapter(coordinator: coordinator, session: session)
+
+        try adapter.beginRecording()
+        XCTAssertTrue(coordinator.hasRecordingOwner)
+        XCTAssertEqual(coordinator.appliedPolicy, .recordingCapture(recordingConfig))
+
+        // A different preference changes the recording configuration; make the
+        // session reject the reconfigure so it throws while the old lease is owned.
+        adapter.preferHeadsetInput = false
+        session.categoryError = FakeCategoryError()
+        XCTAssertThrowsError(try adapter.beginRecording())
+
+        XCTAssertFalse(adapter.isRecordingActive)
+        XCTAssertFalse(coordinator.hasRecordingOwner, "catch must release the existing owned lease")
+        XCTAssertNil(coordinator.appliedPolicy)
+        // A later acquire is not permanently refused with audioBusy.
+        session.categoryError = nil
+        let lease = try coordinator.acquire(.recordingCapture, configuration: recordingConfig)
+        XCTAssertTrue(coordinator.hasRecordingOwner)
+        coordinator.release(lease)
+    }
+
     func testInlineAudioClipNeverPlaysWhenPlaybackLeaseIsRefused() async throws {
         let (coordinator, _) = makeCoordinator()
         let recording = try coordinator.acquire(.recordingCapture, configuration: recordingConfig)
@@ -805,6 +851,8 @@ final class RBRecordingCoreTests: XCTestCase {
 }
 
 // MARK: - Test doubles
+
+private struct FakeCategoryError: Error {}
 
 @MainActor
 private final class RBTestVoiceSession: VoiceAudioSessionControlling, RBAudioSessionControlling {

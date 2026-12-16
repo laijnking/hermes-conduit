@@ -95,11 +95,13 @@ final class HermesRingtonePreview: NSObject {
     func play(_ url: URL?, voiceInUse: Bool) {
         stop()
         guard !voiceInUse, !isPhoneCallInProgress, let url, let player = try? AVAudioPlayer(contentsOf: url) else { return }
-        // It still plays if the session can't be claimed, under whatever
-        // category is already active.
-        lease = try? coordinator.acquire(.standalonePlayback) { [weak self] in
+        // Never play when the audio session can't be claimed (for example a
+        // RecorderBean recording owns it): a failed acquire keeps the preview
+        // stopped and retains no player.
+        guard let newLease = try? coordinator.acquire(.standalonePlayback, onTakenOver: { [weak self] in
             self?.stop()
-        }
+        }) else { return }
+        lease = newLease
         player.delegate = self
         self.player = player
         if !player.play() { stop() }

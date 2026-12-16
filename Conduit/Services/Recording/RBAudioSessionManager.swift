@@ -145,8 +145,9 @@ final class RBAudioSessionManager: RBAudioSessionManaging, RBAudioInputPreferenc
         let configuration = VoiceAudioSessionConfiguration.recordingCapture(
             preferHeadsetInput: preferHeadsetInput
         )
+        let existingLease = recordingLease
         do {
-            if let existing = recordingLease, coordinator.owns(existing) {
+            if let existing = existingLease, coordinator.owns(existing) {
                 // 停录后 0.45s 内又起录：复用租约（不中途失活掐断提示音），只更新配置。
                 try coordinator.recordingReconfigure(existing, configuration: configuration)
             } else {
@@ -154,6 +155,12 @@ final class RBAudioSessionManager: RBAudioSessionManaging, RBAudioInputPreferenc
                 recordingLease = try coordinator.acquire(.recordingCapture, configuration: configuration)
             }
         } catch {
+            // A failed reconfigure leaves the existing recordingCapture lease
+            // owned by the coordinator; release it so later acquire calls are
+            // not permanently refused with audioBusy.
+            if let existing = existingLease, coordinator.owns(existing) {
+                coordinator.release(existing)
+            }
             isRecordingActive = false
             recordingStartedAt = nil
             recordingLease = nil
