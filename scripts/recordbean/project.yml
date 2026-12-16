@@ -25,6 +25,12 @@ targets:
         # 缺 metallib 时 LiquidOrbPipeline.shared 为 nil 走降级。装好 Metal Toolchain
         # 后可删掉这一行恢复 shader 编译。
         EXCLUDED_SOURCE_FILE_NAMES: LiquidOrb.metal
+        # 本机 Xcode 27 Debug 的 -Onone 代码生成在 iOS 18.7.8 真机上渲染 BotRosterView
+        # （巨型嵌套 SwiftUI 视图类型）时会栈溢出 / 泛型元数据解析 EXC_BAD_ACCESS 闪退
+        # （登录进入 Bots 首页必现，崩溃日志 2026-12-16 16:30/17:26/17:31/17:42）。
+        # 真机 Debug 也按 -O 编译后不再复现；同时关闭 Debug 默认的 *.debug.dylib。
+        SWIFT_OPTIMIZATION_LEVEL: -O
+        ENABLE_DEBUG_DYLIB: NO
     # REPLACE 会整体丢掉 project.yml 的依赖，所以两个 SPM 包与三个 weak
     # SDK 依赖都在这里重新列出（缺 SwiftMath 会编挂，见 project-tests.yml）；
     # 不带任何 target 依赖（不编 Watch/扩展）。

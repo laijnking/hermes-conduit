@@ -61,5 +61,8 @@ final class RBRecordingBasicLoginUITests: XCTestCase {
         let recordingTab = app.buttons["录音"].firstMatch
         XCTAssertTrue(recordingTab.waitForExistence(timeout: 45), "登录后未进入主界面。Tree:\n\(app.debugDescription)")
         XCTAssertFalse(app.textFields["login.server-url"].exists, "登录成功后仍停留在登录页")
+        // 登录后 Bots 首页异步加载真实机器人；等待其渲染完成，确认不会在泛型元数据解析处闪退。
+        Thread.sleep(forTimeInterval: 8)
+        XCTAssertEqual(app.state, .runningForeground, "登录进入 Bots 首页后 App 应保持前台运行（若崩溃会变为 notRunning/background）")
     }
 }
