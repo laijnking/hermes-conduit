@@ -350,7 +350,7 @@ struct SettingsSnapshot: Identifiable {
 // MARK: - Settings home and detail routes
 
 enum SettingsDestination: Hashable {
-    case profile, model, usage, chat, voice, hermesCalls, carPlayWatch, workspace, memory, advanced, capabilities, credentialVault, people, pulse, botDirectory, gateway, conduitPlugin, savedDashboards, appearance, notifications, syncedPreferences, health, location, phone, shortcutInbox, screenQuestion, about, conduitDesktop
+    case profile, model, usage, chat, voice, hermesCalls, carPlayWatch, workspace, memory, advanced, capabilities, credentialVault, people, pulse, botDirectory, gateway, conduitPlugin, savedDashboards, appearance, notifications, syncedPreferences, health, location, phone, shortcutInbox, screenQuestion, about, conduitDesktop, recording
 
     init(_ link: ConduitAppLink.SettingsLink) {
         switch link {
@@ -1025,6 +1025,8 @@ struct SettingsView: View {
             AboutSettingsDetail(profile: snapshot.profile)
         case .conduitDesktop:
             ConduitDesktopSettingsDetail()
+        case .recording:
+            RBRecordingSettingsView()
         }
     }
 
@@ -1445,6 +1447,7 @@ private struct SettingsHome: View {
         groups.append(SettingsHomeGroup(id: "app", title: AppLocalization.string("This app", table: .settings), symbol: "slider.horizontal.3", tint: .conduitAccent, rows: [
             SettingsHomeRow(.profiles, icon: "person.2.crop.square.stack", title: AppLocalization.string("Profiles"), detail: AppLocalization.string("Rename, reorder, or change profile photos", table: .settings), identifier: "settings.profiles"),
             SettingsHomeRow(.open(.appearance), icon: "circle.lefthalf.filled", title: AppLocalization.string("Appearance"), detail: AppLocalization.string("Theme and interface preferences", table: .settings), identifier: "settings.appearance"),
+            SettingsHomeRow(.open(.recording), icon: "mic.fill", title: "录音豆", detail: "录音上传地址与部署 token", identifier: "settings.recording"),
             SettingsHomeRow(.open(.notifications), icon: "bell", title: AppLocalization.string("Notifications"), detail: AppLocalization.string("Delivery status and setup", table: .settings)),
             SettingsHomeRow(.open(.syncedPreferences), icon: "arrow.triangle.2.circlepath", title: AppLocalization.string("Sync across devices", table: .settings), detail: syncedPreferencesDetail, identifier: "settings.sync"),
         ]))

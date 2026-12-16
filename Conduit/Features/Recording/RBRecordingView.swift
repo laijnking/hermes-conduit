@@ -36,6 +36,9 @@ enum RBRecordingStrings {
     static let connectionSaved = "已保存连接，正在检查…"
     static let connectionSaveFailed = "保存失败：请检查地址与 token。"
     static let connectionKeyboardDone = "完成"
+    static let connectionSavedSummaryPrefix = "已保存连接："
+    static let connectionTokenSavedHint = "token 已保存在本机；地址不变时可留空，直接点保存连接。"
+    static let connectionTokenKeptPrompt = "已保存 token（留空保持不变）"
 }
 
 /// How the screen should hint at Hermes' connection: recording itself works
@@ -59,17 +62,6 @@ struct RBRecordingView: View {
     @State private var errorMessage: String?
     /// One start/stop at a time, while the controller finishes its work.
     @State private var isBusy = false
-    /// Phase 0 connection form: dashboard URL + deployment session token.
-    @State private var connectionAddress = RBRecordingCredentialStore.savedConnectionURLString()
-    @State private var connectionToken = ""
-    @State private var connectionSaved = false
-    @State private var connectionSaveFailed = false
-    @FocusState private var connectionFocus: ConnectionField?
-
-    private enum ConnectionField: Hashable {
-        case address
-        case token
-    }
 
     init(
         connectionHint: RBRecordingConnectionHint = .offline,
@@ -153,15 +145,6 @@ struct RBRecordingView: View {
         }
         .navigationTitle(Text(verbatim: RBRecordingStrings.screenTitle))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button(RBRecordingStrings.connectionKeyboardDone) {
-                    connectionFocus = nil
-                }
-                .accessibilityIdentifier("recording.keyboard.done")
-            }
-        }
         .toolbar {
             if showsCloseButton, let onClose {
                 ToolbarItem(placement: .topBarLeading) {
@@ -250,52 +233,7 @@ struct RBRecordingView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(verbatim: RBRecordingStrings.connectionTitle)
                 .scaledFont(.subheadline.weight(.semibold))
-            TextField(RBRecordingStrings.connectionAddressPrompt, text: $connectionAddress)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .keyboardType(.URL)
-                .scaledFont(.footnote)
-                .padding(.horizontal, 12)
-                .frame(height: 44)
-                .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .focused($connectionFocus, equals: .address)
-                .accessibilityIdentifier("recording.connection.url")
-            SecureField(RBRecordingStrings.connectionTokenPrompt, text: $connectionToken)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .scaledFont(.footnote)
-                .padding(.horizontal, 12)
-                .frame(height: 44)
-                .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .focused($connectionFocus, equals: .token)
-                .accessibilityIdentifier("recording.connection.token")
-            Button {
-                Task { @MainActor in
-                    let ok = await controller.saveHermesConnection(baseURL: connectionAddress, sessionToken: connectionToken)
-                    connectionSaved = ok
-                    connectionSaveFailed = !ok
-                    if ok { connectionToken = "" }
-                }
-            } label: {
-                Text(verbatim: RBRecordingStrings.connectionSave)
-                    .scaledFont(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 44)
-            }
-            .buttonStyle(PressableButtonStyle())
-            .conduitGlassControl(cornerRadius: 16)
-            .accessibilityIdentifier("recording.connection.save")
-            if connectionSaved {
-                Text(verbatim: RBRecordingStrings.connectionSaved)
-                    .scaledFont(.footnote)
-                    .foregroundStyle(.secondary)
-                    .accessibilityIdentifier("recording.connection.saved")
-            }
-            if connectionSaveFailed {
-                Text(verbatim: RBRecordingStrings.connectionSaveFailed)
-                    .scaledFont(.footnote)
-                    .foregroundStyle(.orange)
-                    .accessibilityIdentifier("recording.connection.saveFailed")
-            }
+            RBRecordingConnectionForm()
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)

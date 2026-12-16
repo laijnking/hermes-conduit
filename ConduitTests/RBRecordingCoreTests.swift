@@ -832,6 +832,36 @@ final class RBRecordingCoreTests: XCTestCase {
         XCTAssertNil(RBRecordingCredentialStore.loadUploadCredentials())
     }
 
+    func testSaveConnectionPersistsAndEmptyTokenKeepsSameHost() {
+        let originalTokenStore = RBRecordingCredentialStore.tokenStore
+        let originalDashboardResolver = RBRecordingCredentialStore.dashboardResolver
+        defer {
+            RBRecordingCredentialStore.tokenStore = originalTokenStore
+            RBRecordingCredentialStore.dashboardResolver = originalDashboardResolver
+            RBRecordingCredentialStore.clearDeploymentSessionToken()
+            RBRecordingCredentialStore.clearSavedBaseURL()
+        }
+        let store = RBRecordingInMemoryTokenStore()
+        RBRecordingCredentialStore.tokenStore = store
+        RBRecordingCredentialStore.dashboardResolver = { nil }
+        RBRecordingCredentialStore.clearDeploymentSessionToken()
+        RBRecordingCredentialStore.clearSavedBaseURL()
+
+        XCTAssertTrue(RBRecordingCredentialStore.saveConnection(baseURL: "hermes.51jhow.com", sessionToken: " deploy-token "))
+        XCTAssertEqual(store.load(), "deploy-token")
+        XCTAssertTrue(RBRecordingCredentialStore.hasStoredSessionToken())
+        XCTAssertEqual(RBRecordingCredentialStore.savedConnectionURLString(), "https://hermes.51jhow.com")
+
+        // 留空 token + 同 host 地址：沿用已保存 token
+        XCTAssertTrue(RBRecordingCredentialStore.saveConnection(baseURL: "https://hermes.51jhow.com/", sessionToken: ""))
+        XCTAssertEqual(store.load(), "deploy-token")
+
+        // 换 host 且 token 留空：拒绝，避免旧 token 配错服务器
+        XCTAssertFalse(RBRecordingCredentialStore.saveConnection(baseURL: "https://other.example", sessionToken: ""))
+        XCTAssertEqual(store.load(), "deploy-token")
+        XCTAssertEqual(RBRecordingCredentialStore.savedConnectionURLString(), "https://hermes.51jhow.com")
+    }
+
     func testBackgroundBridgeRecognizesRecordingUploadIdentifier() {
         var wrongCalled = false
         XCTAssertFalse(RBRecordingBackgroundBridge.handleEventsForBackgroundURLSession(identifier: "com.example.other") {

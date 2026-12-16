@@ -96,12 +96,33 @@ enum RBRecordingCredentialStore {
     static let baseURLDefaultsKey = "rb.recording.baseURL.v1"
 
     /// 保存连接表单：规范化 baseURL（无 scheme 补 https://）并保存部署 token。
+    /// token 留空表示沿用本机已保存的 token；此时地址 host/端口必须与当前地址一致，
+    /// 避免把旧 token 配到另一台服务器。
     @discardableResult
     static func saveConnection(baseURL: String, sessionToken: String) -> Bool {
-        guard let normalized = normalizedURL(baseURL),
-              saveDeploymentSessionToken(sessionToken) else { return false }
+        guard let normalized = normalizedURL(baseURL) else { return false }
+        let trimmed = sessionToken.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty {
+            guard hasStoredSessionToken(),
+                  let current = normalizedURL(savedConnectionURLString()),
+                  current.host?.lowercased() == normalized.host?.lowercased(),
+                  current.port == normalized.port else { return false }
+        } else {
+            guard saveDeploymentSessionToken(trimmed) else { return false }
+        }
         UserDefaults.standard.set(normalized.absoluteString, forKey: baseURLDefaultsKey)
         return true
+    }
+
+    /// 本机是否已有可用的部署 token（或当前 dashboard 的 session-token）。
+    static func hasStoredSessionToken() -> Bool {
+        if let dashboard = activeDashboard(),
+           let tokens = KeychainHelper.loadNativeOAuthTokens(dashboardID: dashboard.id),
+           tokens.isSessionToken,
+           !tokens.accessToken.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return true
+        }
+        return tokenStore.load()?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
     }
 
     static func clearSavedBaseURL() {
