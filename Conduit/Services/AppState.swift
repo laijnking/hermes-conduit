@@ -85,6 +85,10 @@ final class GPTLiveAutomaticMemoryBinding {
 
 @MainActor
 final class AppState: ObservableObject {
+#if DEBUG
+    /// UI 测试冷启动只重置一次 Keychain 状态。
+    nonisolated(unsafe) static var didResetKeychainForUITests = false
+#endif
 
     // MARK: - Connection
 
@@ -4067,6 +4071,13 @@ final class AppState: ObservableObject {
         self.presentationCacheDebounceSuspension =
             presentationCacheDebounceSuspension
             ?? { duration in try await Task.sleep(for: duration) }
+#if DEBUG
+        if ProcessInfo.processInfo.environment["RB_UITEST_RESET_KEYCHAIN"] == "1",
+           !Self.didResetKeychainForUITests {
+            Self.didResetKeychainForUITests = true
+            KeychainHelper.resetForUITests()
+        }
+#endif
         self.defaults = defaults
         self._combinedBotsHomeOrder = Published(wrappedValue: CombinedBotsHomeOrder.load(defaults))
         self._combinedPinnedChatOrder = Published(wrappedValue: PinnedChatOrder.loadCombined(from: defaults))

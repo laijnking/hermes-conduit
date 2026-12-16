@@ -92,6 +92,30 @@ enum RBRecordingCredentialStore {
     nonisolated(unsafe) static var tokenStore: RBRecordingSecureTokenStoring = RBRecordingKeychainTokenStore()
     nonisolated(unsafe) static var baseURLResolver: () -> URL? = { defaultBaseURL() }
     nonisolated(unsafe) static var dashboardResolver: () -> SavedDashboard? = { defaultActiveDashboard() }
+    /// Phase 0 最小录音页保存的 Hermes 仪表板地址（非秘密，存 UserDefaults）。
+    static let baseURLDefaultsKey = "rb.recording.baseURL.v1"
+
+    /// 保存连接表单：规范化 baseURL（无 scheme 补 https://）并保存部署 token。
+    @discardableResult
+    static func saveConnection(baseURL: String, sessionToken: String) -> Bool {
+        guard let normalized = normalizedURL(baseURL),
+              saveDeploymentSessionToken(sessionToken) else { return false }
+        UserDefaults.standard.set(normalized.absoluteString, forKey: baseURLDefaultsKey)
+        return true
+    }
+
+    static func clearSavedBaseURL() {
+        UserDefaults.standard.removeObject(forKey: baseURLDefaultsKey)
+    }
+
+    /// 录音页连接表单预填地址：已保存地址优先，否则当前 dashboard / 旧连接。
+    static func savedConnectionURLString() -> String {
+        if let raw = UserDefaults.standard.string(forKey: baseURLDefaultsKey),
+           let url = normalizedURL(raw) {
+            return url.absoluteString
+        }
+        return defaultBaseURL()?.absoluteString ?? ""
+    }
 
     /// 明文部署 token 只写 Keychain；不写 UserDefaults/日志。
     @discardableResult
@@ -152,6 +176,10 @@ enum RBRecordingCredentialStore {
            let url = normalizedURL(dashboard.normalizedURL) ?? normalizedURL(dashboard.pendingURL) {
             return url
         }
+        if let stored = UserDefaults.standard.string(forKey: baseURLDefaultsKey),
+           let url = normalizedURL(stored) {
+            return url
+        }
         if let connection = KeychainHelper.loadConnection(),
            let url = normalizedURL(connection.baseUrl) {
             return url
@@ -167,7 +195,8 @@ enum RBRecordingCredentialStore {
         guard let raw else { return nil }
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
-        let normalized = (try? ConnectionURLPolicy.normalizedBaseURL(trimmed)) ?? trimmed
+        let withScheme = trimmed.contains("://") ? trimmed : "https://\(trimmed)"
+        let normalized = (try? ConnectionURLPolicy.normalizedBaseURL(withScheme)) ?? withScheme
         guard let url = URL(string: normalized), url.scheme?.lowercased() == "https" || url.scheme?.lowercased() == "http" else {
             return nil
         }

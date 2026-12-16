@@ -144,6 +144,7 @@ enum RBRecordingLocalization {
     static let proxyUnavailable = "Hermes 代理暂不可用；本地待传音频已保留，恢复后自动续传。"
     static let offline = "当前网络不可用；本地待传音频已保留，恢复后自动续传。"
     static let incomingCallInterrupted = "录音已被来电中断并保存，不会自动续录。"
+    static let connectionSaveFailed = "连接信息保存失败：请检查地址与 token。"
     static let systemInterrupted = "录音被系统中断，已自动停止并保存。"
     static let mediaServicesReset = "音频服务已重启，录音已中断并保存前段。"
     static let routeLost = "麦克风已断开，已停止录音。"

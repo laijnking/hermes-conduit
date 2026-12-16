@@ -42,5 +42,27 @@ targets:
   ConduitTests:
     settings:
       base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.liuaj.conduit.tests
+        DEVELOPMENT_TEAM: F59M7DQ7HU
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+        PROVISIONING_PROFILE_SPECIFIER: ""
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/录音豆 Conduit.app/录音豆 Conduit"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  ConduitScreenshots:
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.liuaj.conduit.screenshots
+        DEVELOPMENT_TEAM: F59M7DQ7HU
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+        PROVISIONING_PROFILE_SPECIFIER: ""
+  # 真机 UI 验收（Phase 0）：UI 测试 runner 用个人团队自动签名，bundle id 独立于 com.milim.*。
+  ConduitUITests:
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.liuaj.conduit.uitests
+        DEVELOPMENT_TEAM: F59M7DQ7HU
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+        PROVISIONING_PROFILE_SPECIFIER: ""

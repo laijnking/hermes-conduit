@@ -1,0 +1,136 @@
+import XCTest
+
+/// 方案 50 Phase 0 真机验收（可自动化部分）：
+/// 未登录登录页 → 录音入口 → 真机录 10s 停止（离线本地保存）→ 在录音页填入
+/// Hermes 地址与部署 session-token → 保存连接 → 待上传经代理自动上传归零。
+///
+/// 部署 token 通过 `TEST_RUNNER_RB_DEPLOY_TOKEN` 传入测试 runner 环境变量
+/// （xcodebuild 会剥掉 `TEST_RUNNER_` 前缀），本测试只读不写日志、不打印。
+final class RBRecordingDeviceUITests: XCTestCase {
+    private let placeholderAddress = "Hermes 仪表板地址"
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+    }
+
+    func testOfflineRecordThenConnectAndUpload() throws {
+        let token = ProcessInfo.processInfo.environment["RB_DEPLOY_TOKEN"]?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !token.isEmpty else {
+            throw XCTSkip("RB_DEPLOY_TOKEN 未设置（用 TEST_RUNNER_RB_DEPLOY_TOKEN 传入部署 session-token）")
+        }
+
+        // 启动前清掉可能残留在 SpringBoard 上的系统弹窗（如上次运行留下的 Face ID 询问）。
+        dismissSpringBoardAlerts()
+
+        let app = XCUIApplication.conduit()
+        // 真机 Keychain 跨卸载保留：用 DEBUG 启动钩子清掉旧登录态，保证从未登录登录页开始。
+        app.launchEnvironment["RB_UITEST_RESET_KEYCHAIN"] = "1"
+        // 启动后若 App 仍弹系统 Face ID 询问，选择「不允许」。
+        addUIInterruptionMonitor(withDescription: "System Face ID prompt") { alert in
+            for label in ["不允许", "Don’t Allow", "Don't Allow"] {
+                let button = alert.buttons[label]
+                if button.exists {
+                    button.tap()
+                    return true
+                }
+            }
+            return false
+        }
+        app.launch()
+        app.tap()
+
+        // 1) 未登录登录页的录音入口；若已处于主界面（残留登录态），回落到「录音」tab。
+        let entry = app.buttons["recording.loginEntry"]
+        if entry.waitForExistence(timeout: 12) {
+            XCTAssertTrue(entry.isHittable, "录音入口不可点。Tree:\n\(app.debugDescription)")
+            entry.tap()
+        } else {
+            let tab = app.buttons["录音"].firstMatch
+            XCTAssertTrue(tab.waitForExistence(timeout: 8), "未找到登录页录音入口或录音 tab。Tree:\n\(app.debugDescription)")
+            tab.tap()
+        }
+
+        let toggle = app.buttons["recording.toggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 12), "录音页未显示起停按钮。Tree:\n\(app.debugDescription)")
+
+        // 2) 离线录 10 秒。
+        toggle.tap()
+        allowMicrophoneIfNeeded(in: app)
+        let stopLabel = NSPredicate(format: "label == %@", "停止录音")
+        expectation(for: stopLabel, evaluatedWith: toggle)
+        waitForExpectations(timeout: 15)
+        Thread.sleep(forTimeInterval: 10.5)
+        toggle.tap()
+
+        let pending = app.descendants(matching: .any).matching(identifier: "recording.pendingCount").firstMatch
+        XCTAssertTrue(pending.waitForExistence(timeout: 15), "录音页未显示待上传计数。Tree:\n\(app.debugDescription)")
+        expectation(for: NSPredicate(format: "label == '1'"), evaluatedWith: pending)
+        waitForExpectations(timeout: 25)
+
+        // 3) 填 Hermes 地址与部署 session-token，保存连接。
+        let address = app.textFields["recording.connection.url"]
+        XCTAssertTrue(address.waitForExistence(timeout: 8), "录音页未显示 Hermes 地址输入框。Tree:\n\(app.debugDescription)")
+        address.tap()
+        if let current = address.value as? String, !current.isEmpty, current != placeholderAddress {
+            address.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: min(current.count + 4, 80)))
+        }
+        address.typeText("hermes.51jhow.com")
+
+        let tokenField = app.secureTextFields["recording.connection.token"]
+        XCTAssertTrue(tokenField.waitForExistence(timeout: 8), "录音页未显示 token 输入框。Tree:\n\(app.debugDescription)")
+        tokenField.tap()
+        tokenField.typeText(token)
+
+        let keyboardDone = app.buttons["recording.keyboard.done"]
+        if keyboardDone.waitForExistence(timeout: 3) {
+            keyboardDone.tap()
+        }
+        let save = app.buttons["recording.connection.save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5), "录音页未显示保存连接按钮。Tree:\n\(app.debugDescription)")
+        for _ in 0..<4 where !save.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(save.isHittable, "保存连接按钮不可点。Tree:\n\(app.debugDescription)")
+        save.tap()
+
+        // 4) 连接成功 → 待上传自动经代理上传并归零。
+        let connected = app.descendants(matching: .any).matching(identifier: "recording.connection.connected").firstMatch
+        XCTAssertTrue(connected.waitForExistence(timeout: 30), "保存连接后未显示已连接。Tree:\n\(app.debugDescription)")
+        expectation(for: NSPredicate(format: "label == '0'"), evaluatedWith: pending)
+        waitForExpectations(timeout: 90)
+        XCTAssertTrue(connected.exists, "上传后连接状态应保持已连接。Tree:\n\(app.debugDescription)")
+    }
+
+    /// 启动前已有系统弹窗挡在 SpringBoard 上（例如 Face ID 询问）时，点「不允许」清掉。
+    private func dismissSpringBoardAlerts() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for label in ["不允许", "Don’t Allow", "Don't Allow"] {
+            let button = springboard.buttons[label]
+            if button.waitForExistence(timeout: 2) {
+                button.tap()
+                return
+            }
+        }
+    }
+
+    /// 首次录音的系统麦克风权限弹窗（按钮文案随系统语言）。
+    private func allowMicrophoneIfNeeded(in app: XCUIApplication) {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let labels = ["允许", "Allow", "使用 App 时允许", "Allow While Using App", "好", "OK"]
+        for label in labels {
+            let button = springboard.buttons[label]
+            if button.waitForExistence(timeout: 1.5) {
+                button.tap()
+                return
+            }
+        }
+        for label in labels {
+            let button = app.buttons[label]
+            if button.waitForExistence(timeout: 1.0) {
+                button.tap()
+                return
+            }
+        }
+    }
+}

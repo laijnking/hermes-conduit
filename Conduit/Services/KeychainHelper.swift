@@ -298,6 +298,29 @@ enum KeychainHelper {
         delete(account: dashboardRegistryAccount)
     }
 
+#if DEBUG
+    /// 真机/模拟器 UI 测试专用：清掉持久化在 Keychain 的仪表板与登出态，
+    /// 让新 App 以「未登录」冷启动（不触发 Face ID 解锁旧凭据）。
+    static func resetForUITests() {
+        if let registry = SavedDashboardRegistryStore.load() {
+            for dashboard in registry.dashboards {
+                clearCredentials(dashboardID: dashboard.id)
+                clearNativeOAuthTokens(dashboardID: dashboard.id)
+                clearConnection(dashboardID: dashboard.id)
+                clearSavedSession(dashboardID: dashboard.id)
+                clearDashboardCookies(dashboardID: dashboard.id)
+                clearCloudflareAccess(dashboardID: dashboard.id)
+            }
+        }
+        clearDashboardRegistry()
+        clearCredentials()
+        clearConnection()
+        clearCloudflareAccess()
+        RBRecordingCredentialStore.clearDeploymentSessionToken()
+        RBRecordingCredentialStore.clearSavedBaseURL()
+    }
+#endif
+
     // MARK: Dashboard-scoped secure records (multi-server, #148)
     //
     // Every reusable authentication record gains a dashboard-scoped variant

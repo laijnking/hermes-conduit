@@ -131,6 +131,15 @@ final class RBRecordingController: ObservableObject {
         phase = .idle
     }
 
+    /// Phase 0 最小录音页的连接表单：保存 Hermes 地址与部署 session-token，随后刷新健康态并续传。
+    @discardableResult
+    func saveHermesConnection(baseURL: String, sessionToken: String) async -> Bool {
+        let saved = RBRecordingCredentialStore.saveConnection(baseURL: baseURL, sessionToken: sessionToken)
+        alertMessage = saved ? nil : RBRecordingLocalization.connectionSaveFailed
+        await refreshPending()
+        return saved
+    }
+
     /// 启动 / 回前台 / 登录或轮换后刷新本机待传队列与连接健康态。
     func refreshPending() async {
         store.refreshPending()
