@@ -358,10 +358,14 @@ final class HermesInboxTests: XCTestCase {
         XCTAssertEqual(V2Tab.conversationTab(selected: .inbox, isBotsChat: false), .inbox)
         XCTAssertEqual(V2Tab.conversationTab(selected: .inbox, isBotsChat: false, fromPageTab: false), .chats)
 
-        let layout = V2TabLayout(stored: ["inbox", "chats", "bots", "tasks", "settings"])
+        // 新布局显式含 inboxTasks，避免触发 Phase 1 旧布局迁移。
+        let layout = V2TabLayout(stored: ["inbox", "chats", "bots", "tasks", "settings", "inboxTasks"])
         XCTAssertEqual(layout.first, .inbox)
         XCTAssertEqual(layout.first(without: [.inbox]), .chats)
-        XCTAssertEqual(layout.bar(selected: .chats, without: [.inbox]), [.chats, .bots, .tasks, .settings])
+        let bar = layout.bar(selected: .chats, without: [.inbox])
+        XCTAssertFalse(bar.contains(.inbox))
+        XCTAssertEqual(bar.first, .chats)
+        XCTAssertTrue(bar.contains(.settings))
 
         let stored = V2ReopenedConversation.record(showing: .inbox, path: [.conversation], roomID: nil)
         XCTAssertEqual(

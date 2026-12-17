@@ -42,10 +42,11 @@ enum V2Tab: String, Identifiable, Hashable {
     case inbox
     /// Live Pages (PagesClient): a page of its own, holding no chats.
     case pages
-    /// Phase 0's minimal recording screen (recording bean). It isn't stored
-    /// in `conduit.v2.tabs`: `V2TabLayout` pins it beside the user's tabs,
-    /// so an existing saved layout keeps every tab it had and a full bar
-    /// (`mostShown` = 5) still has a way into Recording.
+    /// 第 1 tab：收件箱/任务（录音豆收件箱/任务 + Hermes Inbox/Tasks 分段，不合并模型）。
+    case inboxTasks
+    /// 第 2 tab：工作台（项目视图/指标/一屏入口）。
+    case workbench
+    /// 第 3 tab：录音（录音豆录音根页）。
     case recording
 
     /// A page made a tab: its root is the page, and a chat opened from it
@@ -67,6 +68,8 @@ enum V2Tab: String, Identifiable, Hashable {
         case .artifacts: return AppLocalization.string("Artifacts")
         case .inbox: return AppLocalization.string("Inbox")
         case .pages: return AppLocalization.string("Live Pages")
+        case .inboxTasks: return RBRecordingStrings.hubTabTitle
+        case .workbench: return RBRecordingStrings.workbenchTabTitle
         case .recording: return RBRecordingStrings.tabTitle
         }
     }
@@ -81,6 +84,8 @@ enum V2Tab: String, Identifiable, Hashable {
         case .artifacts: return "square.grid.2x2"
         case .inbox: return "tray.full"
         case .pages: return "macwindow"
+        case .inboxTasks: return "tray.full"
+        case .workbench: return "square.grid.2x2"
         case .recording: return "mic.fill"
         }
     }
@@ -885,7 +890,7 @@ struct V2Shell: View {
                 opensOn = .inbox
                 _inboxPath = State(initialValue: launch?.path ?? [])
             }
-        case .tasks?, .settings?, .pages?, .recording?, nil:
+        case .tasks?, .settings?, .pages?, .recording?, .inboxTasks?, .workbench?, nil:
             break
         }
         _selectedTab = State(initialValue: opensOn)
@@ -1026,7 +1031,7 @@ struct V2Shell: View {
         case .pulse: pulsePath
         case .artifacts: artifactsPath
         case .inbox: inboxPath
-        case .tasks, .settings, .pages, .recording: []
+        case .tasks, .settings, .pages, .recording, .inboxTasks, .workbench: []
         }
     }
 
@@ -1038,7 +1043,7 @@ struct V2Shell: View {
         case .pulse: change(&pulsePath)
         case .artifacts: change(&artifactsPath)
         case .inbox: change(&inboxPath)
-        case .tasks, .settings, .pages, .recording: break
+        case .tasks, .settings, .pages, .recording, .inboxTasks, .workbench: break
         }
     }
 
@@ -1662,9 +1667,18 @@ struct V2Shell: View {
                 listRoot(tabBarClearance(V2PagesPageGate(appState: appState).equatable()), alone: canSplit)
                     .windowSideContent()
             }
+        case .inboxTasks:
+            NavigationStack {
+                tabBarClearance(RBHubView())
+                    .windowSideContent()
+            }
+        case .workbench:
+            NavigationStack {
+                tabBarClearance(RBWorkbenchView())
+                    .windowSideContent()
+            }
         case .recording:
-            // Phase 0's minimal recording screen: its own root, with the
-            // bar still over it so another tab is one tap away.
+            // 录音根页：自己的 NavigationStack，bar 浮在上面，其它 tab 一点即达。
             NavigationStack {
                 tabBarClearance(RBRecordingView(connectionHint: appState.isConnected ? .connected : .offline))
                     .windowSideContent()
@@ -1962,7 +1976,7 @@ struct V2Shell: View {
         case .pulse, .artifacts, .inbox:
             appState.botZoom.left()
             if conversationVisible { changePath(of: selectedTab) { $0.removeLast() } }
-        case .tasks, .settings, .pages, .recording:
+        case .tasks, .settings, .pages, .recording, .inboxTasks, .workbench:
             appState.botZoom.left()
         }
     }
@@ -2366,7 +2380,7 @@ enum V2SplitLayout {
     /// and Bots, split, and Settings beside the Chats list. Tasks, and a
     /// list shown alone, center it under the screen.
     static func tabBarUnderList(split: Bool, tab: V2Tab) -> Bool {
-        split && tab != .tasks && tab != .recording
+        split && tab != .tasks && tab != .recording && tab != .inboxTasks && tab != .workbench
     }
 
     /// Split, Settings opens in the chat's column with the Chats list kept
@@ -2897,7 +2911,7 @@ struct V2ReopenedConversation: Codable, Equatable {
             // which still shows conversations, rather than being dropped.
             guard lastChat != nil || hasSavedCopy else { return nil }
             return Launch(tab: showsInbox ? .inbox : .chats, path: under + [.conversation])
-        case .tasks, .settings, .pages, .recording:
+        case .tasks, .settings, .pages, .recording, .inboxTasks, .workbench:
             return nil
         }
         return Launch(tab: tab, path: under + [.conversation])

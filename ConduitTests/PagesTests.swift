@@ -569,7 +569,10 @@ final class PagesTests: XCTestCase {
     func testLivePagesIsAnOptionalTabOffUntilTurnedOn() {
         XCTAssertTrue(V2TabLayout.optional.contains(.pages))
         XCTAssertTrue(V2TabLayout.standard.isHidden(.pages))
-        var layout = V2TabLayout(stored: ["bots", "chats", "tasks", "settings"])
+        // 默认 5 个槽位已满，先隐藏一个非 alwaysShown tab 才腾得出位置。
+        var layout = V2TabLayout.standard
+        XCTAssertFalse(layout.canShow(.pages))
+        layout.setHidden(.workbench, true)
         layout.setHidden(.pages, false)
         XCTAssertTrue(layout.shown.contains(.pages))
         XCTAssertEqual(V2TabLayout(stored: layout.stored), layout)

@@ -150,6 +150,12 @@ enum RBRecordingCredentialStore {
         tokenStore.delete()
     }
 
+    /// 用户通过录音连接表单保存的地址（规范化为 URL）；没有保存则 nil。
+    static func savedConnectionURL() -> URL? {
+        guard let raw = UserDefaults.standard.string(forKey: baseURLDefaultsKey) else { return nil }
+        return normalizedURL(raw)
+    }
+
     static func loadSessionToken() -> String? {
         // 复用 Conduit 现有 session-token 登录（Keychain scoped by dashboard）：
         // 登录/轮换后立即取到新值，并同步到录音模块自己的 AfterFirstUnlock
@@ -171,11 +177,33 @@ enum RBRecordingCredentialStore {
         return nil
     }
 
+    /// 单一凭据口径：
+    /// 1) 表单保存了地址且录音模块 Keychain 有部署 token → 用这一对（地址/token 同源）；
+    /// 2) 否则用当前 Conduit dashboard 的地址 + session-token；
+    /// 3) 都没有则未连接。
+    /// 不把“表单地址”和“dashboard token”拼成一对，避免地址与令牌来自不同服务器。
     static func loadUploadCredentials() -> UploadCredentials? {
-        guard let baseURL = baseURLResolver(),
-              let token = loadSessionToken(),
-              !token.isEmpty else { return nil }
-        return UploadCredentials(baseURL: baseURL, sessionToken: token)
+        if let savedURL = savedConnectionURL() {
+            if let token = tokenStore.load()?.trimmingCharacters(in: .whitespacesAndNewlines), !token.isEmpty {
+                return UploadCredentials(baseURL: savedURL, sessionToken: token)
+            }
+            // 保存的地址仍在但录音 Keychain token 被清（如重装/清 Keychain）：
+            // 只有当前 dashboard 与保存地址同 host 时才复用 dashboard 的 session-token，
+            // 不同 host 绝不混配，避免把 token 发给另一台服务器。
+            if let dashboard = activeDashboard(),
+               let dashboardURL = normalizedURL(dashboard.normalizedURL) ?? normalizedURL(dashboard.pendingURL),
+               sameOrigin(savedURL, dashboardURL),
+               let token = loadSessionToken(), !token.isEmpty {
+                return UploadCredentials(baseURL: savedURL, sessionToken: token)
+            }
+            return nil
+        }
+        guard let baseURL = baseURLResolver() else { return nil }
+        // baseURLResolver 有注入（测试）或生产默认；token 优先 dashboard，再录音模块记录。
+        if let token = loadSessionToken(), !token.isEmpty {
+            return UploadCredentials(baseURL: baseURL, sessionToken: token)
+        }
+        return nil
     }
 
     static func activeDashboard() -> SavedDashboard? {
@@ -193,12 +221,11 @@ enum RBRecordingCredentialStore {
     /// baseURL 取 Hermes 连接：优先当前 dashboard 的 normalizedURL，回落旧连接记录与
     /// 最近一次 dashboard 地址。不读取/不接受 receiver 地址或 token。
     static func defaultBaseURL() -> URL? {
+        if let saved = savedConnectionURL() {
+            return saved
+        }
         if let dashboard = activeDashboard(),
            let url = normalizedURL(dashboard.normalizedURL) ?? normalizedURL(dashboard.pendingURL) {
-            return url
-        }
-        if let stored = UserDefaults.standard.string(forKey: baseURLDefaultsKey),
-           let url = normalizedURL(stored) {
             return url
         }
         if let connection = KeychainHelper.loadConnection(),
@@ -210,6 +237,13 @@ enum RBRecordingCredentialStore {
             return url
         }
         return nil
+    }
+
+    private static func sameOrigin(_ lhs: URL, _ rhs: URL) -> Bool {
+        guard let lh = lhs.host?.lowercased(), let rh = rhs.host?.lowercased(),
+              lh == rh, lhs.port == rhs.port,
+              lhs.scheme?.lowercased() == rhs.scheme?.lowercased() else { return false }
+        return true
     }
 
     private static func normalizedURL(_ raw: String?) -> URL? {

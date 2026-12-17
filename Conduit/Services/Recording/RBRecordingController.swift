@@ -35,6 +35,7 @@ final class RBRecordingController: ObservableObject {
     }()
 
     @Published var phase: Phase = .idle
+    @Published private(set) var isPaused: Bool = false
     @Published var pendingCount: Int = 0
     /// 连接/队列健康态：明确区分未登录 / 需重新登录 / 代理不可用 / 离线。
     @Published private(set) var health: RBRecordingHealth = .unknown
@@ -108,6 +109,7 @@ final class RBRecordingController: ObservableObject {
             throw error
         }
         phase = .recording(elapsed: recorder.elapsed)
+        isPaused = false
         elapsedCancellable = recorder.$elapsed
             .receive(on: DispatchQueue.main)
             .sink { [weak self] elapsed in
@@ -115,6 +117,30 @@ final class RBRecordingController: ObservableObject {
                     self?.handleElapsed(elapsed)
                 }
             }
+    }
+
+    /// 暂停/继续：只停/恢复麦克风采集，录音文件不结束，计时冻结/继续。
+    func togglePause() {
+        guard case .recording = phase else { return }
+        if recorder.isPaused {
+            recorder.resume()
+            isPaused = recorder.isPaused
+        } else {
+            recorder.pause()
+            isPaused = recorder.isPaused
+        }
+    }
+
+    func pause() {
+        guard case .recording = phase, !recorder.isPaused else { return }
+        recorder.pause()
+        isPaused = recorder.isPaused
+    }
+
+    func resume() {
+        guard case .recording = phase, recorder.isPaused else { return }
+        recorder.resume()
+        isPaused = recorder.isPaused
     }
 
     func stop() async {
@@ -125,6 +151,7 @@ final class RBRecordingController: ObservableObject {
             return
         }
         phase = .saving
+        isPaused = false
         _ = recorder.stop(reason: .userStop)
         // recorder.onFinished 已同步写入索引并提交上传队列。
         applyLocalOutcomes()
@@ -147,6 +174,60 @@ final class RBRecordingController: ObservableObject {
         health = await evaluateHealth()
     }
 
+    // MARK: - 本机队列读取 / 重试 / 删除 / 文件路径（屏 12）
+
+    /// 本机索引里的全部录音（含 pending / failed / uploaded 本机副本）。
+    func localRecordings() -> [Recording] {
+        store.recordingsSnapshot()
+    }
+
+    /// 系统后台上传队列里仍在排队的本机 id（小写 uuid 字符串）。
+    func queuedLocalIds() -> Set<String> {
+        BackgroundUploader.shared.pendingLocalIds()
+    }
+
+    func localFileURL(for recording: Recording) -> URL {
+        store.fileURL(for: recording)
+    }
+
+    func hasLocalAudio(_ recording: Recording) -> Bool {
+        store.hasLocalAudio(recording)
+    }
+
+    var localQueueHealth: RBRecordingQueueHealth {
+        store.queueHealth
+    }
+
+    var localAudioCount: Int {
+        store.localAudioCount
+    }
+
+    /// 手动重试一条本机录音：重置状态并重新入队，随后可调用 `refreshPending()` 刷新健康态。
+    func retryLocal(localId: UUID) {
+        store.retry(localId: localId)
+        applyLocalOutcomes()
+    }
+
+    /// 全部重试：跳过已上传与本机文件不完整的记录。
+    @discardableResult
+    func retryAllLocal() async -> Int {
+        let candidates = store.recordingsSnapshot().filter {
+            $0.status != .uploaded && !RecordingStore.isBlockedFromUpload($0)
+        }
+        for recording in candidates {
+            store.retry(localId: recording.localId)
+        }
+        applyLocalOutcomes()
+        await refreshPending()
+        return candidates.count
+    }
+
+    /// 删除本机录音（音频文件 + 本机索引 + 排队任务）；不影响服务端已上传记录。
+    func deleteLocal(recording: Recording) {
+        store.delete(recording)
+        applyLocalOutcomes()
+    }
+
     // MARK: - 内部衔接
 
     private func handleElapsed(_ elapsed: TimeInterval) {
@@ -157,6 +238,7 @@ final class RBRecordingController: ObservableObject {
     private func handleFinished(_ finished: FinishedRecording?, reason: RBRecordingStopReason) {
         elapsedCancellable?.cancel()
         elapsedCancellable = nil
+        isPaused = false
         if stoppingForIncomingCall {
             alertMessage = RBRecordingLocalization.incomingCallInterrupted
         } else if let message = recorder.alertMessage, !message.isEmpty {
@@ -186,6 +268,7 @@ final class RBRecordingController: ObservableObject {
         sessionManager.discardRecordingLeaseAfterCoordinatorRelease()
         elapsedCancellable?.cancel()
         elapsedCancellable = nil
+        isPaused = false
         phase = .idle
         applyLocalOutcomes()
     }
@@ -222,18 +305,17 @@ final class RBRecordingController: ObservableObject {
             switch error {
             case .unauthorized, .forbidden, .notSignedIn:
                 return .needsRelogin
-            case .proxyUnavailable, .healthNotOK, .invalidResponse:
+            case .proxyUnavailable, .healthNotOK, .invalidResponse, .cannotReadFile:
                 return .proxyUnavailable
             case .network:
                 return .offline
             case let .http(status, _):
+                // 只有 2xx 且 ok==true 才算 ready（RecordingAPI.health 已校验）；
+                // 其余 4xx（404/405/400 等）都说明代理/插件没就绪，不能判 ready。
                 if status == 401 || status == 403 { return .needsRelogin }
-                if status >= 500 { return .proxyUnavailable }
-                return .ready
+                return .proxyUnavailable
             case .invalidBaseURL:
                 return .notSignedIn
-            case .cannotReadFile:
-                return .offline
             }
         } catch {
             return .offline

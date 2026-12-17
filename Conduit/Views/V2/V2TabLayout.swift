@@ -17,26 +17,27 @@ struct V2TabLayout: Equatable {
     /// with a leading "-" (`["chats", "bots", "-tasks", "settings"]`).
     static let key = "conduit.v2.tabs"
 
-    /// The order nobody has changed. Bots comes first: picking a bot and
-    /// talking to it is Conduit's home, and direct sessions are a tab over
-    /// (designs/bot-mode-coordinator/bots-home-ui.md).
-    static let standardOrder: [V2Tab] = [.bots, .chats, .tasks, .settings]
+    /// The order nobody has changed. Phase 1（录音豆融合）起：第 1 tab 收件箱/任务、
+    /// 第 2 tab 工作台、第 3 tab 录音；Conduit 原有的 Bots/Chats/Tasks/Settings 保留。
+    static let standardOrder: [V2Tab] = [.inboxTasks, .workbench, .recording, .bots, .chats, .tasks, .settings]
 
     /// Pages that can be tabs and aren't until the user turns them on.
     static let optional: [V2Tab] = [.pulse, .artifacts, .inbox, .pages]
 
     /// Every tab there is, in the order an unset list has them: the
     /// optional ones wait before Settings, so one turned on lands there.
-    static let allTabs: [V2Tab] = [.bots, .chats, .tasks, .pulse, .artifacts, .inbox, .pages, .settings]
+    static let allTabs: [V2Tab] = [.inboxTasks, .workbench, .recording, .bots, .chats, .tasks, .pulse, .artifacts, .inbox, .pages, .settings]
+
+    /// 无存值/重置后的 shown（mostShown=5）。
+    static let standardShown: [V2Tab] = [.inboxTasks, .workbench, .recording, .chats, .settings]
 
     /// The most tabs the bar shows: five labelled items are what fits
     /// beside the main button on a phone.
     static let mostShown = 5
 
-    /// Tabs the bar always shows. Settings is the only way back to this
-    /// choice, and Sessions is where a notification, a widget, a link or a
-    /// Shortcut puts the chat it opens.
-    static let alwaysShown: Set<V2Tab> = [.chats, .settings]
+    /// Tabs the bar always shows. 收件箱/任务（Phase 1 第一 tab）不得被藏掉；
+    /// Settings 是回到 tab 设置的唯一入口，Sessions 存放外部打开的会话。
+    static let alwaysShown: Set<V2Tab> = [.inboxTasks, .chats, .settings]
 
     static let standard = V2TabLayout(stored: nil)
 
@@ -60,11 +61,20 @@ struct V2TabLayout: Equatable {
     /// leaves out is hidden (before a Settings that comes last, where an
     /// unset list has it), and tabs past the most the bar shows are hidden
     /// from the end.
+    ///
+    /// Phase 1 migration：旧版 `conduit.v2.tabs`（不含 `inboxTasks`）读入时，
+    /// 把三个新默认 tab 插到最前，隐藏旧的 `.inbox`/`.tasks` 顶层入口（路由仍保留），
+    /// 并保证迁移后 shown 不超过 mostShown 且「收件箱/任务」不隐藏。
     init(stored: [String]?) {
         var order: [V2Tab] = []
         var hidden: Set<V2Tab> = []
         var unknown: [Unknown] = []
-        for token in stored ?? [] {
+        let rawTokens = stored ?? []
+        let isLegacy = !rawTokens.isEmpty && !rawTokens.contains { token in
+            let name = token.hasPrefix("-") ? String(token.dropFirst()) : token
+            return name == V2Tab.inboxTasks.rawValue
+        }
+        for token in rawTokens {
             let isHidden = token.hasPrefix("-")
             let name = isHidden ? String(token.dropFirst()) : token
             guard let tab = V2Tab(rawValue: name) else {
@@ -76,6 +86,13 @@ struct V2TabLayout: Equatable {
             guard !order.contains(tab) else { continue }
             order.append(tab)
             if isHidden, !Self.alwaysShown.contains(tab) { hidden.insert(tab) }
+        }
+        if isLegacy {
+            let newTabs: [V2Tab] = [.inboxTasks, .workbench, .recording]
+            order = newTabs + order.filter { !newTabs.contains($0) }
+            for tab in newTabs { hidden.remove(tab) }
+            hidden.insert(.inbox)
+            hidden.insert(.tasks)
         }
         for tab in Self.standardOrder where !order.contains(tab) {
             order.append(tab)
@@ -106,12 +123,8 @@ struct V2TabLayout: Equatable {
     /// The tabs the bar lists, in order.
     var shown: [V2Tab] { order.filter { !hidden.contains($0) } }
 
-    /// Phase 0: the recording entry stands beside the configured tabs
-    /// without being part of `conduit.v2.tabs`. An existing saved layout
-    /// therefore keeps every tab it had, a bar already at `mostShown` (5)
-    /// still has a way into Recording, and Settings > Tabs leaves this
-    /// fixed entry alone.
-    static let pinned: [V2Tab] = [.recording]
+    /// Phase 1 起三个录音豆入口是正式存储 tab，不再旁挂 pinned。
+    static let pinned: [V2Tab] = []
 
     /// The bar's tabs for display: `bar(selected:without:)` plus the pinned
     /// entries, just before Settings when Settings is in the bar.
@@ -156,8 +169,8 @@ struct V2TabLayout: Equatable {
         return tabs
     }
 
-    /// The bar as nobody has changed it, wherever the hidden pages wait.
-    var isStandard: Bool { shown == Self.standardOrder }
+    /// The bar as nobody has changed it（三个新默认 tab + Chats + Settings）。
+    var isStandard: Bool { shown == Self.standardShown }
 
     func canHide(_ tab: V2Tab) -> Bool { !Self.alwaysShown.contains(tab) }
 
@@ -194,7 +207,7 @@ struct V2TabLayout: Equatable {
     /// Back to the standard order with every tab shown.
     mutating func reset() {
         order = Self.allTabs
-        hidden = Set(Self.optional)
+        hidden = Set(Self.optional).union([.bots, .tasks])
     }
 }
 
@@ -220,7 +233,13 @@ final class V2TabLayoutStore: ObservableObject {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        layout = V2TabLayout(stored: defaults.stringArray(forKey: V2TabLayout.key))
+        let storedTokens = defaults.stringArray(forKey: V2TabLayout.key)
+        let parsed = V2TabLayout(stored: storedTokens)
+        layout = parsed
+        // Phase 1 迁移：旧布局（没有 inboxTasks）读入后写回新顺序，避免每次启动重算。
+        if let storedTokens, !storedTokens.isEmpty, storedTokens != parsed.stored {
+            defaults.set(parsed.stored, forKey: V2TabLayout.key)
+        }
         // A write from elsewhere: Sync across devices bringing another
         // device's layout. No queue, as SyncedPreferencesController: with
         // `queue: .main` a write off the main thread waits on main.
@@ -250,8 +269,12 @@ final class V2TabLayoutStore: ObservableObject {
     }
 
     func reload() {
-        let stored = V2TabLayout(stored: defaults.stringArray(forKey: V2TabLayout.key))
+        let storedTokens = defaults.stringArray(forKey: V2TabLayout.key)
+        let stored = V2TabLayout(stored: storedTokens)
         if stored != layout { layout = stored }
+        if let storedTokens, !storedTokens.isEmpty, storedTokens != stored.stored {
+            defaults.set(stored.stored, forKey: V2TabLayout.key)
+        }
     }
 }
 

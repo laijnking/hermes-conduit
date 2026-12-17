@@ -821,6 +821,7 @@ final class RBRecordingCoreTests: XCTestCase {
         RBRecordingCredentialStore.tokenStore = store
         RBRecordingCredentialStore.baseURLResolver = { URL(string: "https://hermes.51jhow.com") }
         RBRecordingCredentialStore.dashboardResolver = { nil }
+        RBRecordingCredentialStore.clearSavedBaseURL()
 
         XCTAssertNil(RBRecordingCredentialStore.loadUploadCredentials())
         XCTAssertTrue(RBRecordingCredentialStore.saveDeploymentSessionToken(" deploy-token "))
@@ -871,7 +872,7 @@ final class RBRecordingCoreTests: XCTestCase {
         XCTAssertEqual(items.count, 2)
         XCTAssertEqual(items[0].displayTitle, "测试标题")
         XCTAssertEqual(items[0].durationText, "00:12")
-        XCTAssertEqual(items[0].statusText, "已整理")
+        XCTAssertEqual(items[0].statusName, "已整理")
         XCTAssertFalse(items[0].isProcessing)
         XCTAssertEqual(items[0].durationText, "00:12")
         XCTAssertEqual(items[1].displayTitle, "未命名录音")

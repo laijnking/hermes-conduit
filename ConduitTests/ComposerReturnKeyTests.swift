@@ -298,15 +298,22 @@ final class ComposerReturnKeyTests: XCTestCase {
         XCTAssertEqual(ConduitKeyboardShortcut.chatList.glyphs, "⌃⌘S")
         XCTAssertEqual(ConduitKeyboardShortcut.artifacts.glyphs, "⌥⌘A")
         XCTAssertEqual(ConduitKeyboardShortcut.smallerText.glyphs, "⌘−")
+        // Phase 1：默认 shown = 收件箱/任务、工作台、录音、Chats、Settings。
         let standard = V2TabLayout.standard.shown
-        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.bots, in: standard), "⌘1")
-        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.settings, in: standard), "⌘4")
+        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.inboxTasks, in: standard), "⌘1")
+        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.workbench, in: standard), "⌘2")
+        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.recording, in: standard), "⌘3")
+        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.chats, in: standard), "⌘4")
+        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.settings, in: standard), "⌘5")
+        XCTAssertNil(ConduitKeyboardShortcut.tabGlyphs(.bots, in: standard))
         // The keys follow the bar's order, and a hidden tab has none
         // (issue 2084).
-        let reordered = V2TabLayout(stored: ["chats", "-bots", "settings", "tasks"]).shown
-        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.chats, in: reordered), "⌘1")
-        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.settings, in: reordered), "⌘2")
-        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.tasks, in: reordered), "⌘3")
+        let reordered = V2TabLayout(stored: ["inboxTasks", "chats", "settings", "workbench", "recording"]).shown
+        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.inboxTasks, in: reordered), "⌘1")
+        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.chats, in: reordered), "⌘2")
+        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.settings, in: reordered), "⌘3")
+        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.workbench, in: reordered), "⌘4")
+        XCTAssertEqual(ConduitKeyboardShortcut.tabGlyphs(.recording, in: reordered), "⌘5")
         XCTAssertNil(ConduitKeyboardShortcut.tabGlyphs(.bots, in: reordered))
     }
 
