@@ -332,6 +332,54 @@ final class RBPhase1UITests: XCTestCase {
         if !anyElement(app, marker).waitForExistence(timeout: 3) { reopen() }
     }
 
+    // MARK: - 2e. 屏 09 录音中基础态（离线本地录音，不产生服务端数据）
+
+    func testZRecordingStatePauseCollapseAndStopOffline() throws {
+        let app = XCUIApplication.conduit()
+        app.launchEnvironment["RB_UITEST_RESET_KEYCHAIN"] = "1"
+        app.launch()
+
+        let entry = app.buttons[Frozen.recordingEntry]
+        XCTAssertTrue(entry.waitForExistence(timeout: 20), "未显示登录页录音入口")
+        entry.tap()
+        let toggle = app.buttons[Frozen.recordingToggle]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 12), "录音根页未显示起录按钮")
+        toggle.tap()
+
+        // 首次录音的系统麦克风权限弹窗（模拟器同样会出现）
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for label in ["允许", "Allow", "使用 App 时允许", "Allow While Using App", "好", "OK"] {
+            let button = springboard.buttons[label]
+            if button.waitForExistence(timeout: 1.5) { button.tap(); break }
+        }
+
+        let pause = anyElement(app, "recording.pause")
+        if !pause.waitForExistence(timeout: 6) {
+            for label in ["允许", "Allow", "使用 App 时允许", "Allow While Using App", "好", "OK"] {
+                let button = springboard.buttons[label]
+                if button.exists { button.tap(); break }
+            }
+        }
+        XCTAssertTrue(pause.waitForExistence(timeout: 8), "屏 09 起录后缺少暂停按钮 recording.pause。Tree:\n\(app.debugDescription)")
+        pause.tap()
+        let resume = anyElement(app, "recording.pause")
+        XCTAssertTrue(resume.waitForExistence(timeout: 5))
+
+        let collapse = anyElement(app, "recording.collapse")
+        XCTAssertTrue(collapse.waitForExistence(timeout: 5), "屏 09 缺少折叠按钮 recording.collapse")
+        collapse.tap()
+        let expand = anyElement(app, "recording.expand")
+        XCTAssertTrue(expand.waitForExistence(timeout: 8), "折叠后缺少展开按钮 recording.expand")
+        if !expand.isHittable { app.swipeUp() }
+        expand.tap()
+        XCTAssertTrue(anyElement(app, "recording.stop").waitForExistence(timeout: 6), "展开后缺少停止按钮 recording.stop")
+
+        let stop = anyElement(app, "recording.stop")
+        if !stop.isHittable { app.swipeUp() }
+        stop.tap()
+        XCTAssertTrue(anyElement(app, "recording.toggle").waitForExistence(timeout: 12), "停止后未回到可再次起录态")
+    }
+
     // MARK: - 3. 录音根页入口 → 目标屏
 
     func testRecordingRootEntriesOpenFrozenScreens() throws {

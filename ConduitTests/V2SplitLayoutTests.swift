@@ -267,7 +267,7 @@ extension SidebarLayoutTests {
         XCTAssertTrue(layout.canHide(.workbench))
         // A stored list that hides them shows them anyway (and restores inboxTasks if needed).
         let stored = V2TabLayout(stored: ["inboxTasks", "-chats", "-settings", "workbench", "recording"])
-        XCTAssertEqual(stored.shown, [.inboxTasks, .workbench, .recording, .chats, .settings])
+        XCTAssertEqual(stored.shown, [.inboxTasks, .chats, .settings, .workbench, .recording])
     }
 
     func testAnOddStoredTabListStillListsEveryTabOnce() {
@@ -277,7 +277,7 @@ extension SidebarLayoutTests {
         // A tab a newer Conduit added is kept for it, in neither list here.
         let newer = V2TabLayout(stored: ["inboxTasks", "canvas", "chats", "-files", "bots", "tasks", "settings", ""])
         XCTAssertEqual(newer.shown, [.inboxTasks, .chats, .bots, .tasks, .settings])
-        XCTAssertEqual(newer.stored, ["inboxTasks", "canvas", "chats", "-files", "bots", "tasks", "-pulse", "-artifacts", "-inbox", "-pages", "settings"])
+        XCTAssertEqual(newer.stored, ["inboxTasks", "canvas", "chats", "-files", "bots", "tasks", "settings", "-workbench", "-recording", "-pulse", "-artifacts", "-inbox", "-pages"])
     }
 
     func testMovingATabChangesTheBarAndTheTabConduitOpensOn() {
@@ -291,11 +291,11 @@ extension SidebarLayoutTests {
 
     func testAHiddenTabStandsInTheBarOnlyWhileItShows() {
         let layout = V2TabLayout(stored: ["inboxTasks", "chats", "-tasks", "-bots", "settings"])
-        XCTAssertEqual(layout.bar(selected: .chats), [.inboxTasks, .chats, .settings])
+        XCTAssertEqual(layout.bar(selected: .chats), [.inboxTasks, .chats, .settings, .workbench, .recording])
         // A link to a task with Tasks hidden: the tab stands in its place
         // until the reader leaves it.
-        XCTAssertEqual(layout.bar(selected: .tasks), [.inboxTasks, .chats, .tasks, .settings])
-        XCTAssertEqual(layout.bar(selected: .bots), [.inboxTasks, .chats, .bots, .settings])
+        XCTAssertEqual(layout.bar(selected: .tasks), [.inboxTasks, .chats, .tasks, .settings, .workbench, .recording])
+        XCTAssertEqual(layout.bar(selected: .bots), [.inboxTasks, .chats, .bots, .settings, .workbench, .recording])
     }
 
     func testAHiddenBotsTabIsNotMadeAtLaunch() {
@@ -334,9 +334,9 @@ extension SidebarLayoutTests {
         // A dashboard without Pulse: its tab leaves the bar and the keys.
         defaults.set(["pulse", "inboxTasks", "workbench", "recording", "chats", "settings"], forKey: V2TabLayout.key)
         store.reload()
-        XCTAssertEqual(store.tabs, [.pulse, .inboxTasks, .workbench, .recording, .chats, .settings])
+        XCTAssertEqual(store.tabs, [.pulse, .inboxTasks, .workbench, .chats, .settings])
         store.setAvailable(.pulse, false)
-        XCTAssertEqual(store.tabs, [.inboxTasks, .workbench, .recording, .chats, .settings])
+        XCTAssertEqual(store.tabs, [.inboxTasks, .workbench, .chats, .settings])
         store.setAvailable(.pulse, true)
         XCTAssertEqual(store.tabs.first, .pulse)
     }
@@ -348,13 +348,13 @@ extension SidebarLayoutTests {
         layout.setHidden(.workbench, true)
         XCTAssertTrue(layout.canShow(.pulse))
         layout.setHidden(.pulse, false)
-        XCTAssertEqual(layout.shown, [.inboxTasks, .recording, .chats, .pulse, .settings])
+        XCTAssertEqual(layout.shown, [.inboxTasks, .recording, .chats, .settings, .pulse])
         XCTAssertFalse(layout.canShow(.artifacts))
         layout.setHidden(.artifacts, false)
         XCTAssertEqual(layout.shown.count, V2TabLayout.mostShown)
         layout.setHidden(.pulse, true)
         layout.setHidden(.artifacts, false)
-        XCTAssertEqual(layout.shown, [.inboxTasks, .recording, .chats, .artifacts, .settings])
+        XCTAssertEqual(layout.shown, [.inboxTasks, .recording, .chats, .settings, .artifacts])
         layout.reset()
         XCTAssertEqual(layout, .standard)
     }

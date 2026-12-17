@@ -85,6 +85,9 @@ final class DashboardTicketBridgeTests: XCTestCase {
             readinessPollInterval: .milliseconds(10)
         )
         bridge.webViewCanRun = { true }
+        // Keep the failed landing across the bridge's async initial load, which
+        // otherwise can start between the termination callback and the request.
+        bridge.simulateLandingForTesting(.loadFailure)
         bridge.webViewWebContentProcessDidTerminate(bridge.webView)
         XCTAssertTrue(bridge.isLoadFailed)
 

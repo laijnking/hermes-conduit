@@ -3506,7 +3506,10 @@ final class AppStateSessionCompressTests: XCTestCase {
             chatResumeCoordinator: coordinator,
             recoverySequence: ChatResumeRecoverySequence(),
             loadSavedConnection: false,
-            dashboardRegistry: dashboardRegistry,
+            // The saved dashboard registry lives in the device Keychain: the
+            // test defaults suite must not see dashboards from the simulator
+            // or a real device unless a test asks for one explicitly.
+            dashboardRegistry: dashboardRegistry ?? SavedDashboardRegistry(),
             clearSessionPresentationCache: {},
             chatResumeLifecycleOperations: lifecycleOperations,
             sessionPresentationCache: SessionPresentationCache(defaults: defaults),

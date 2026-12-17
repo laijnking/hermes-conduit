@@ -5,7 +5,9 @@ final class InterfaceOrientationTests: XCTestCase {
     private let appBundleIdentifier = "com.milim.relay"
 
     private func appInfoDictionary() throws -> [String: Any] {
-        let bundle = try XCTUnwrap(Bundle(identifier: appBundleIdentifier))
+        // 录音豆 Conduit overlay 的 bundle id 是 com.liuaj.conduit（与旧 App 共存），
+        // 不是上游的 com.milim.relay；测试宿主即 App，回退到 main bundle。
+        let bundle = try XCTUnwrap(Bundle(identifier: appBundleIdentifier) ?? Bundle.main)
         let infoData = try Data(contentsOf: bundle.bundleURL.appendingPathComponent("Info.plist"))
         return try XCTUnwrap(
             PropertyListSerialization.propertyList(from: infoData, options: [], format: nil) as? [String: Any]

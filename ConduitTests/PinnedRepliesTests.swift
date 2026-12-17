@@ -149,7 +149,7 @@ final class PinnedRepliesTests: XCTestCase {
 
     @MainActor
     private func makeAppState(_ defaults: UserDefaults) -> AppState {
-        let appState = AppState(defaults: defaults, loadSavedConnection: false)
+        let appState = AppState(defaults: defaults, loadSavedConnection: false, dashboardRegistry: SavedDashboardRegistry())
         appState.setActiveProfileForTesting("default")
         return appState
     }

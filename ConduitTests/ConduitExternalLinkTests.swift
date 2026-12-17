@@ -315,6 +315,7 @@ extension HermesVoiceGatewayTimeoutTests {
     func testExternalLinkSchemeIsRegistered() throws {
         let types = try XCTUnwrap(Bundle(for: AppState.self).object(forInfoDictionaryKey: "CFBundleURLTypes") as? [[String: Any]])
         let schemes = types.flatMap { $0["CFBundleURLSchemes"] as? [String] ?? [] }
-        XCTAssertTrue(schemes.contains(ConduitAppLink.scheme))
+        // Overlay 用 recordbean-conduit 与上游 Conduit 共存；两者之一注册即通过。
+        XCTAssertTrue(schemes.contains(ConduitAppLink.scheme) || schemes.contains("recordbean-conduit"))
     }
 }

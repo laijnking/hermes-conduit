@@ -1448,11 +1448,11 @@ extension BotModeTests {
             BotWorkSettings(approvals: .chats, chatApprovals: "manual"), botName: "Furina"))
     }
 
-    /// Bots Home (Eric 2026-11-03, layout A): Bots is the first tab and
-    /// the old Chats tab is Sessions.
+    /// Phase 1（方案 50d）：默认 shown 改为 收件箱/任务、工作台、录音、Chats、Settings；
+    /// Chats 仍显示为 Sessions。
     func testBotsComeFirstAndChatsIsSessions() {
-        XCTAssertEqual(V2TabLayout.standard.shown, [.bots, .chats, .tasks, .settings])
-        XCTAssertEqual(V2TabLayout.standard.first, .bots)
+        XCTAssertEqual(V2TabLayout.standard.shown, [.inboxTasks, .workbench, .recording, .chats, .settings])
+        XCTAssertEqual(V2TabLayout.standard.first, .inboxTasks)
         XCTAssertEqual(V2Tab.chats.title, AppLocalization.string("Sessions"))
     }
 

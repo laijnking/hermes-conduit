@@ -126,6 +126,10 @@ final class DashboardProxySignOutTests: XCTestCase {
 
     func testARedirectToAnotherOriginIsCancelledAndSettlesOnSignIn() async {
         let bridge = makeBridge()
+        // The bridge restores cookies and starts its initial load asynchronously;
+        // park the simulated landing on sign-in so the verdict can't be reset by
+        // that load starting between driving the policy and awaiting the request.
+        bridge.simulateLandingForTesting(.loginPage)
 
         XCTAssertEqual(
             bridge.mainFrameNavigationPolicy(for: URL(string: "https://sso.example.test/authorize?client_id=hermes")),
@@ -163,6 +167,8 @@ final class DashboardProxySignOutTests: XCTestCase {
 
     func testALandingOnAnotherOriginIsSignIn() async {
         let bridge = makeBridge()
+        // Same as above: keep the sign-in verdict across the async first load.
+        bridge.simulateLandingForTesting(.loginPage)
 
         XCTAssertFalse(bridge.processLanding(at: URL(string: "https://sso.example.test/authorize")))
 

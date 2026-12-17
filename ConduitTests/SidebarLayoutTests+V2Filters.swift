@@ -1044,7 +1044,7 @@ extension SidebarLayoutTests {
 
         // No dashboard selected: read where it lies, not moved to no
         // dashboard's key, which would strand it.
-        let unselected = AppState(defaults: defaults, loadSavedConnection: false)
+        let unselected = AppState(defaults: defaults, loadSavedConnection: false, dashboardRegistry: SavedDashboardRegistry())
         XCTAssertEqual(unselected.chatReadState.ledger, legacy, "launch seeds from it all the same")
         XCTAssertEqual(unselected.storedChatReadLedger(dashboardID: nil), legacy)
         let lying = try XCTUnwrap(defaults.data(forKey: AppState.legacyChatReadLedgerKey))

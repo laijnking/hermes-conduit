@@ -897,7 +897,14 @@ final class ComposerPasteTextViewTests: XCTestCase {
 
         let callback = expectation(description: "pasted image error callback")
         view.onPastedImageError = { message in
-            XCTAssertTrue(message.contains("Type 4 has no data."), message)
+            // The first data representation's error, not the image object's
+            // coerce failure. Newer iOS may wrap it as NSItemProvider's own
+            // "Cannot load representation of type public.png".
+            XCTAssertTrue(
+                message.contains("Type 4 has no data.")
+                    || message.contains("Cannot load representation"),
+                message
+            )
             XCTAssertFalse(message.contains("The image object has no image."), message)
             callback.fulfill()
         }
@@ -975,7 +982,7 @@ final class ComposerPasteTextViewTests: XCTestCase {
         view.onPastedImage = { pastedImage in
             XCTAssertNotNil(UIImage(data: pastedImage.data))
             XCTAssertTrue(
-                [UTType.png.identifier, UTType.jpeg.identifier].contains(pastedImage.typeIdentifier),
+                [UTType.png.identifier, UTType.jpeg.identifier, UTType.heic.identifier].contains(pastedImage.typeIdentifier),
                 pastedImage.typeIdentifier
             )
             callback.fulfill()

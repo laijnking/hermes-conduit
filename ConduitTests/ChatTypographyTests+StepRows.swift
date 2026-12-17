@@ -72,6 +72,7 @@ extension ChatTypographyTests {
         let state = AppState(
             defaults: defaults,
             loadSavedConnection: false,
+            dashboardRegistry: SavedDashboardRegistry(),
             sessionPresentationCache: SessionPresentationCache(defaults: defaults)
         )
         func tool(_ id: String, _ status: ToolActivity.Status) -> ChatMessage {
@@ -421,6 +422,7 @@ extension ChatTypographyTests {
         let state = AppState(
             defaults: defaults,
             loadSavedConnection: false,
+            dashboardRegistry: SavedDashboardRegistry(),
             sessionPresentationCache: SessionPresentationCache(defaults: defaults)
         )
         XCTAssertEqual(state.displayPreferences.reasoningMode, .off)
@@ -440,6 +442,7 @@ extension ChatTypographyTests {
         let state = AppState(
             defaults: defaults,
             loadSavedConnection: false,
+            dashboardRegistry: SavedDashboardRegistry(),
             sessionPresentationCache: SessionPresentationCache(defaults: defaults)
         )
         XCTAssertEqual(state.displayPreferences, kept)
@@ -465,6 +468,7 @@ extension ChatTypographyTests {
             let state = AppState(
                 defaults: defaults,
                 loadSavedConnection: false,
+                dashboardRegistry: SavedDashboardRegistry(),
                 sessionPresentationCache: SessionPresentationCache(defaults: defaults)
             )
             let settings = await state.loadProfileSettings(keys: [ToolCardsOpenMode.settingKey])
@@ -558,6 +562,7 @@ extension ChatTypographyTests {
         let state = AppState(
             defaults: defaults,
             loadSavedConnection: false,
+            dashboardRegistry: SavedDashboardRegistry(),
             sessionPresentationCache: SessionPresentationCache(defaults: defaults)
         )
         let settings = await state.loadProfileSettings(keys: [ThinkingOpenMode.configKey])

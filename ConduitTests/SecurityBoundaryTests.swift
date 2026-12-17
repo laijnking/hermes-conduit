@@ -4,7 +4,7 @@ import XCTest
 
 final class SecurityBoundaryTests: XCTestCase {
     func testAppTransportSecurityAllowsLocalNetworkingAndTailscale() throws {
-        let appInfo = try XCTUnwrap(Bundle(identifier: "com.milim.relay")?.infoDictionary)
+        let appInfo = try XCTUnwrap((Bundle(identifier: "com.milim.relay") ?? Bundle.main).infoDictionary)
         let appTransportSecurity = try XCTUnwrap(
             appInfo["NSAppTransportSecurity"] as? [String: Any]
         )

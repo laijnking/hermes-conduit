@@ -12096,6 +12096,11 @@ final class AppStateChatResumeTests: XCTestCase {
             chatResumeCoordinator: coordinator,
             recoverySequence: recoverySequence,
             loadSavedConnection: false,
+            // The saved dashboard registry lives in the device Keychain, not in
+            // the test's defaults suite: isolate it so a simulator/device with
+            // saved dashboards doesn't make legacy unscoped notifications fail
+            // closed here (140 baseline failures).
+            dashboardRegistry: SavedDashboardRegistry(),
             clearSessionPresentationCache: { cacheClearSpy.count += 1 },
             reconnectScheduler: reconnectScheduler,
             reconnectExecutor: reconnectExecutor,
