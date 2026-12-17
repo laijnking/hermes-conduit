@@ -82,6 +82,8 @@ final class RBRecordingDeviceUITests: XCTestCase {
             address.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
             address.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 80))
             address.typeText("hermes.51jhow.com")
+            let addressDone = app.buttons["recording.keyboard.done"]
+            if addressDone.waitForExistence(timeout: 2) { addressDone.tap() }
         }
 
         let tokenField = app.secureTextFields["recording.connection.token"]
@@ -107,6 +109,22 @@ final class RBRecordingDeviceUITests: XCTestCase {
         expectation(for: NSPredicate(format: "label == '0'"), evaluatedWith: pending)
         waitForExpectations(timeout: 90)
         XCTAssertTrue(connected.exists, "上传后连接状态应保持已连接。Tree:\n\(app.debugDescription)")
+
+        // 5) Phase 1 第一片：录音完成后有下一步——最近录音列表 → 详情 → 转写原文经代理加载。
+        let recentEntry = app.buttons["recording.library.entry"]
+        for _ in 0..<6 where !recentEntry.isHittable {
+            app.swipeDown()
+        }
+        XCTAssertTrue(recentEntry.waitForExistence(timeout: 10), "录音页未显示最近录音入口。Tree:\n\(app.debugDescription)")
+        if !recentEntry.isHittable { app.swipeDown() }
+        recentEntry.tap()
+        let item = app.buttons["recording.library.item"].firstMatch
+        XCTAssertTrue(item.waitForExistence(timeout: 20), "最近录音列表没有显示刚上传的录音。Tree:\n\(app.debugDescription)")
+        item.tap()
+        let detailTitle = app.descendants(matching: .any).matching(identifier: "recording.detail.title").firstMatch
+        XCTAssertTrue(detailTitle.waitForExistence(timeout: 15), "未打开录音详情。Tree:\n\(app.debugDescription)")
+        let transcriptContent = app.descendants(matching: .any).matching(identifier: "recording.detail.transcript.content").firstMatch
+        XCTAssertTrue(transcriptContent.waitForExistence(timeout: 60), "详情未加载到转写原文。Tree:\n\(app.debugDescription)")
     }
 
     /// 启动前已有系统弹窗挡在 SpringBoard 上（例如 Face ID 询问）时，点「不允许」清掉。

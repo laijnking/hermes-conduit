@@ -862,6 +862,23 @@ final class RBRecordingCoreTests: XCTestCase {
         XCTAssertEqual(RBRecordingCredentialStore.savedConnectionURLString(), "https://hermes.51jhow.com")
     }
 
+    func testLibraryRecordingDecodesServerListAndFormats() throws {
+        let json = """
+        {"ok":true,"items":[{"id":"72a25d92-e28b-4cdb-932a-30aa9e260b02","title":"测试标题","status":"summarized","recordedAt":"2026-12-16T16:54:40+08:00","durationMs":12780,"category":"其他","summary":"一句话概括","tags":["工作"],"hasNote":true},{"id":"rec-2","status":"transcribing","durationSeconds":3.5}]}
+        """
+        let decoded = try JSONDecoder().decode(RBRecordingListResponse.self, from: Data(json.utf8))
+        let items = try XCTUnwrap(decoded.items)
+        XCTAssertEqual(items.count, 2)
+        XCTAssertEqual(items[0].displayTitle, "测试标题")
+        XCTAssertEqual(items[0].durationText, "00:12")
+        XCTAssertEqual(items[0].statusText, "已整理")
+        XCTAssertFalse(items[0].isProcessing)
+        XCTAssertEqual(items[0].durationText, "00:12")
+        XCTAssertEqual(items[1].displayTitle, "未命名录音")
+        XCTAssertEqual(items[1].durationText, "00:03")
+        XCTAssertTrue(items[1].isProcessing)
+    }
+
     func testBackgroundBridgeRecognizesRecordingUploadIdentifier() {
         var wrongCalled = false
         XCTAssertFalse(RBRecordingBackgroundBridge.handleEventsForBackgroundURLSession(identifier: "com.example.other") {

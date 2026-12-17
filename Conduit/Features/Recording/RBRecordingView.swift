@@ -131,6 +131,7 @@ struct RBRecordingView: View {
                     timerBlock
                     recordButton
                     pendingCard
+                    RBRecordingRecentCard()
                     connectionCard
                     messageBlock
                 }
@@ -157,7 +158,10 @@ struct RBRecordingView: View {
                 }
             }
         }
-        .task { await controller.refreshPending() }
+        .task {
+            await controller.refreshPending()
+            await RBRecordingLibraryStore.shared.refresh()
+        }
     }
 
     private var timerBlock: some View {
@@ -308,6 +312,14 @@ struct RBRecordingView: View {
                     try await controller.start()
                 }
                 await controller.refreshPending()
+                if wasRecording {
+                    // 上传完成后刷新服务端录音列表；上传约 1–3 秒，稍后再拉一次。
+                    await RBRecordingLibraryStore.shared.refresh()
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .seconds(2))
+                        await RBRecordingLibraryStore.shared.refresh()
+                    }
+                }
             } catch {
                 errorMessage = error.localizedDescription
             }
