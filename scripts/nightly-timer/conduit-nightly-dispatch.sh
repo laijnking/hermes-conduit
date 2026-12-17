@@ -11,7 +11,11 @@ set -eu
 token_file="${CONDUIT_NIGHTLY_TOKEN_FILE:-/root/.config/conduit-nightly/token}"
 repo="${CONDUIT_NIGHTLY_REPO:-kaishi00/hermes-conduit}"
 workflow="${CONDUIT_DISPATCH_WORKFLOW:-nightly.yml}"
-inputs="${CONDUIT_DISPATCH_INPUTS:-{\"nightly\":true\}}"
+if [ -n "${CONDUIT_DISPATCH_INPUTS:-}" ]; then
+  inputs="$CONDUIT_DISPATCH_INPUTS"
+else
+  inputs='{"nightly":true}'
+fi
 umask 077
 out=$(mktemp)
 trap 'rm -f "$out"' EXIT
