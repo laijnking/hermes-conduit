@@ -280,7 +280,7 @@ final class CardStore: ObservableObject {
         )
     }
 
-    private func rememberBinding(descriptor: CardDescriptor, status: CardDeviceStatus) {
+    private func rememberBinding(descriptor: CardDescriptor, status: CardDeviceStatus?) {
         guard !isMock else { return }
         let existing = CardBindingStore.load(defaults)
         let peripheralUUID = descriptor.isPeripheralUUID
@@ -289,17 +289,17 @@ final class CardStore: ObservableObject {
         let address: String?
         if descriptor.isMACAddress {
             address = descriptor.id
-        } else if Self.isMACAddress(status.serial) {
-            address = status.serial
+        } else if Self.isMACAddress(status?.serial ?? descriptor.serial) {
+            address = status?.serial ?? descriptor.serial
         } else {
             // 这一轮拿不到 MAC 就不写地址，避免把旧地址误当成当前卡片。
             address = nil
         }
         let binding = CardBinding(
-            name: status.name.isEmpty ? descriptor.name : status.name,
+            name: (status?.name.isEmpty ?? true) ? descriptor.name : (status?.name ?? descriptor.name),
             address: address,
             peripheralUUID: peripheralUUID,
-            serial: status.serial.isEmpty ? descriptor.serial : status.serial,
+            serial: (status?.serial.isEmpty ?? true) ? descriptor.serial : (status?.serial ?? descriptor.serial),
             lastConnectedAt: Date()
         )
         CardBindingStore.save(binding, defaults)
@@ -383,20 +383,36 @@ final class CardStore: ObservableObject {
             let made = try makeDevice(for: descriptor)
             candidate = made
             try await made.connect()
-            // 上次进程在传输中被系统杀掉时，卡片可能仍停在旧传输里：先 abort 再查询，
-            // 否则 status/list 会超时，只能靠用户重启卡片恢复。
-            if CardIngestService.allStubs(documents: documents).contains(where: { $0.status == .downloading }) {
-                made.resetTransferBeforeQuery()
-                try? await Task.sleep(nanoseconds: 200_000_000)
-            }
-            let newStatus = try await made.status()
-            let newFiles = try await made.listFiles()
-
+            // BLE 已就绪就算连上：卡片可能还在收尾上一次传输，status/list 会慢或超时，
+            // 不能因此把「已连接」判失败；查询放到后台带重试，结果回来再刷新界面。
             device = made
             linkState = .connected
             scanResults = []
-            rememberBinding(descriptor: descriptor, status: newStatus)
-            absorbCardFiles(newFiles, newStatus: newStatus)
+            rememberBinding(descriptor: descriptor, status: nil)
+            startListRefreshLoop()
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                made.resetTransferBeforeQuery()
+                for attempt in 0..<4 {
+                    do {
+                        let newStatus = try await made.status()
+                        let newFiles = try await made.listFiles()
+                        guard self.linkState.isConnected, self.device === made else { return }
+                        CardDiagLog.log("[CardGATT] query ok attempt=\(attempt) files=\(newFiles.count)")
+                        self.absorbCardFiles(newFiles, newStatus: newStatus)
+                        self.errorMessage = nil
+                        return
+                    } catch {
+                        CardDiagLog.log("[CardGATT] query failed attempt=\(attempt) err=\(error.localizedDescription)")
+                        if attempt < 3 {
+                            made.resetTransferBeforeQuery()
+                            try? await Task.sleep(nanoseconds: 2_000_000_000)
+                        }
+                    }
+                }
+                guard self.linkState.isConnected, self.device === made else { return }
+                self.errorMessage = RBCardText.c52
+            }
             startListRefreshLoop()
         } catch {
             candidate?.disconnect()

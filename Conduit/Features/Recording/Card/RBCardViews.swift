@@ -51,6 +51,9 @@ enum RBCardStrings {
     static let done = "完成"
     static let delete = "删除"
     static let openSettings = "去设置打开蓝牙"
+    static let ready = "待机（未在录音）"
+    static let fetchOne = "取回"
+    static let fetchOff = "自动取回已关闭，可手动取回"
 }
 
 /// 卡状态条（连接状态、序列号、电量/容量）。
@@ -104,7 +107,7 @@ struct RBCardStatusBar: View {
         if let status {
             let serial = status.serialSuffix.isEmpty ? "—" : "SN ····\(status.serialSuffix)"
             let sync = CardFormat.relativeSync(lastSyncAt)
-            return "\(serial) · \(CardFormat.bytes(Int64(status.battery)))% · \(sync)"
+            return "\(serial) · 电量 \(status.battery)% · \(sync)"
         }
         switch linkState {
         case .scanning: return RBCardStrings.scanning
@@ -279,7 +282,7 @@ struct RBCardRecordPanel: View {
                                 .scaledFont(.caption2)
                                 .foregroundStyle(.secondary)
                         } else if file.isSelectable {
-                            Button(RBCardStrings.retry) {
+                            Button(RBCardStrings.fetchOne) {
                                 Task { await card.fetch(file.id) }
                             }
                             .scaledFont(.caption2.weight(.semibold))
@@ -301,7 +304,7 @@ struct RBCardRecordPanel: View {
         switch card.captureState {
         case .recording: return RBCardStrings.recordingOnCard
         case .paused: return RBCardStrings.pausedOnCard
-        case .idle: return RBCardStrings.notConnected
+        case .idle: return RBCardStrings.ready
         }
     }
 }
@@ -504,7 +507,7 @@ private struct FCFileRow: View {
             }
             HStack(spacing: 8) {
                 if file.isSelectable {
-                    Button(RBCardStrings.fetchAll) {
+                    Button(RBCardStrings.fetchOne) {
                         Task { await card.fetch(file.id) }
                     }
                     .scaledFont(.caption2.weight(.semibold))

@@ -59,4 +59,6 @@ enum RBCardText {
     static let c48 = "停止失败，卡片上的录音可能仍在继续。"
     static let c49 = "卡片元数据缺少原始文件名，无法入库。"
     static let c50 = "这个文件已在本机，无需重新取回。"
+    static let c51 = "卡片没有返回状态，请重连后再试。"
+    static let c52 = "已连上录音卡，但卡片没有返回状态；可能还在收尾上一次传输，稍后点刷新列表。"
 }
