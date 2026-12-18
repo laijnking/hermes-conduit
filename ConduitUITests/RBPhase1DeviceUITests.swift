@@ -471,6 +471,136 @@ final class RBPhase1DeviceUITests: XCTestCase {
         XCTAssertGreaterThan(reply.label.count, 5, "助手回复为空")
     }
 
+    // MARK: - 3f. 屏 14 分享卡生成与系统分享面板
+
+    func testDeviceShareCardAndSystemSheet() throws {
+        let app = launchRecordingRoot()
+        try ensureRecordingConnection(app)
+        let recentEntry = app.buttons["recording.library.entry"]
+        scrollToTop(app)
+        XCTAssertTrue(recentEntry.waitForExistence(timeout: 10))
+        if !recentEntry.isHittable { app.swipeDown() }
+        recentEntry.tap()
+        let item = app.buttons["recording.library.item"].firstMatch
+        XCTAssertTrue(item.waitForExistence(timeout: 30), "最近录音列表为空")
+        item.tap()
+        XCTAssertTrue(any(app, Id.detailScreen).waitForExistence(timeout: 20))
+        let shareEntry = any(app, "recording.detail.share")
+        scrollTo(app, shareEntry, maxSwipes: 18)
+        XCTAssertTrue(shareEntry.waitForExistence(timeout: 10), "详情缺少分享入口")
+        if shareEntry.isHittable { shareEntry.tap() }
+        XCTAssertTrue(any(app, Id.shareScreen).waitForExistence(timeout: 20), "未到达屏 14")
+        XCTAssertTrue(any(app, "shareCardPreview").waitForExistence(timeout: 10), "分享卡预览未渲染")
+
+        let save = any(app, "shareSave")
+        XCTAssertTrue(save.waitForExistence(timeout: 10), "分享页缺少生成按钮")
+        if save.isHittable { save.tap() }
+        XCTAssertTrue(
+            any(app, "shareSavedPath").waitForExistence(timeout: 30)
+                || any(app, "shareSavedCard").waitForExistence(timeout: 30),
+            "分享卡 PNG 未生成。Tree:\n\(app.debugDescription)"
+        )
+
+        let system = any(app, "shareSystem")
+        XCTAssertTrue(system.waitForExistence(timeout: 15), "分享页缺少系统分享按钮")
+        if !system.isHittable { app.swipeUp() }
+        system.tap()
+        let sheet = app.otherElements["ActivityListView"].firstMatch
+        XCTAssertTrue(sheet.waitForExistence(timeout: 20), "系统分享面板未出现。Tree:\n\(app.debugDescription)")
+        // 关闭面板，避免挡住后续用例。
+        let close = app.buttons["Close"].firstMatch
+        if close.waitForExistence(timeout: 3) { close.tap() }
+        else { app.swipeDown() }
+    }
+
+    // MARK: - 3g. 屏 03 已读切换写入（连点两次恢复原状态）
+
+    func testDeviceInboxToggleReadWrites() throws {
+        let app = try launchShellOrSkip()
+        XCTAssertTrue(switchTab(app, "收件箱/任务", marker: Id.hubScreen), "Hub 未显示")
+        let inboxSegment = any(app, "hub.bean.segment.inbox")
+        if inboxSegment.waitForExistence(timeout: 8) {
+            inboxSegment.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
+        XCTAssertTrue(any(app, "rb.screen.03").waitForExistence(timeout: 20), "收件箱屏未显示")
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "rb.inbox.row.")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 25), "收件箱没有可点条目")
+        row.tap()
+        XCTAssertTrue(any(app, "rb.screen.03.detail").waitForExistence(timeout: 20), "通知正文页未打开。Tree:\n\(app.debugDescription)")
+        let toggle = any(app, "rb.screen.03.detail.toggleRead")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10), "详情缺少已读切换按钮")
+        let before = toggle.label
+        toggle.tap()
+        let flipped = NSPredicate(format: "label != %@", before)
+        expectation(for: flipped, evaluatedWith: toggle)
+        waitForExpectations(timeout: 20)
+        XCTAssertTrue(any(app, "rb.screen.03.detail.readState").waitForExistence(timeout: 5), "已读状态未更新")
+        let afterFirst = toggle.label
+        toggle.tap()
+        let restored = NSPredicate(format: "label == %@", before)
+        expectation(for: restored, evaluatedWith: toggle)
+        waitForExpectations(timeout: 20)
+        XCTAssertEqual(toggle.label, before, "两次切换后未恢复原状态（first=\(afterFirst)）")
+    }
+
+    // MARK: - 3h. Phase 0 #6b：停录后强杀 App，重开补传
+
+    func testDeviceForceQuitResumesUpload() throws {
+        let token = ProcessInfo.processInfo.environment["RB_DEPLOY_TOKEN"]?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !token.isEmpty else { throw XCTSkip("需要 TEST_RUNNER_RB_DEPLOY_TOKEN 才能核对上传总数") }
+        let before = proxyRecordingTotal(token: token)
+        XCTAssertGreaterThanOrEqual(before, 0, "读取上传总数失败")
+
+        var app = launchRecordingRoot()
+        try ensureRecordingConnection(app)
+        let toggle = app.buttons["recording.toggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 15), "录音页未显示起停按钮")
+        toggle.tap()
+        allowMicrophoneIfNeeded(in: app)
+        let stopLabel = NSPredicate(format: "label == %@", "停止录音")
+        expectation(for: stopLabel, evaluatedWith: toggle)
+        waitForExpectations(timeout: 15)
+        Thread.sleep(forTimeInterval: 6.0)
+        toggle.tap()
+        // 停录后立刻强杀，让上传中断在队列里。
+        app.terminate()
+        Thread.sleep(forTimeInterval: 1.0)
+
+        app = launchRecordingRoot()
+        let pending = any(app, "recording.pendingCount")
+        XCTAssertTrue(pending.waitForExistence(timeout: 15), "重开后未显示待上传计数")
+        let seen = pending.label
+        let attachment = XCTAttachment(string: "pending at relaunch=\(seen)")
+        attachment.name = "force-quit-pending"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        expectation(for: NSPredicate(format: "label == '0'"), evaluatedWith: pending)
+        waitForExpectations(timeout: 180)
+        let after = proxyRecordingTotal(token: token)
+        XCTAssertEqual(after, before + 1, "强杀重开后未补传成功（before=\(before) after=\(after) pendingAtRelaunch=\(seen)）")
+    }
+
+    /// 代理 GET /recordings?view=all 的 total（用部署 token，与 App 同口径）。
+    private func proxyRecordingTotal(token: String) -> Int {
+        var request = URLRequest(url: URL(string: "https://hermes.51jhow.com/api/plugins/recorderbean/v1/recordings?view=all&limit=1000")!)
+        request.setValue(token, forHTTPHeaderField: "X-Hermes-Session-Token")
+        var total = -1
+        let done = DispatchSemaphore(value: 0)
+        URLSession.shared.dataTask(with: request) { data, _, _ in
+            if let data,
+               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                total = (json["total"] as? Int)
+                    ?? (json["count"] as? Int)
+                    ?? (json["items"] as? [Any])?.count
+                    ?? -1
+            }
+            done.signal()
+        }.resume()
+        _ = done.wait(timeout: .now() + 25)
+        return total
+    }
+
     // MARK: - 4a. 工作台入口（屏 24/18/20/21/19/17/16/22/07）
 
     func testDeviceWorkbenchEntries() throws {
