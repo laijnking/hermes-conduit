@@ -34,6 +34,9 @@ final class CardIngestTests: XCTestCase {
             _ = await waitUntil { store.hasBootstrapped }
         }
         await store.connect(descriptor)
+        // linkState 在 BLE 就绪后立即变 connected；status/list 在后台任务里查询，
+        // 必须等第一次查询落地，否则后面的断言/录音会被晚到的空列表覆盖。
+        _ = await waitUntil(timeout: 5) { store.status != nil }
     }
 
     private func makeDefaults(_ name: String = UUID().uuidString) -> UserDefaults {
@@ -309,7 +312,13 @@ final class CardIngestTests: XCTestCase {
         )
         var ingested: [UUID] = []
         var artifacts: [CardIngestArtifact] = []
+        var armed = false
+        var autoAttempts = 0
         store.ingestCardFile = { artifact in
+            if !armed {
+                autoAttempts += 1
+                throw CardIngestError.indexWriteFailed("test not armed")
+            }
             ingested.append(artifact.localId)
             artifacts.append(artifact)
             return artifact.localId
@@ -317,8 +326,12 @@ final class CardIngestTests: XCTestCase {
         store.fetch.setForeground(true)
         await bootstrappedConnect(store, descriptor)
         XCTAssertTrue(store.linkState.isConnected)
+        // absorbCardFiles 会在连接后自动重试 rawReady 行一次；先让它落空（不影响本地 raw），
+        // 再开闸手动 retryIngest，确保计数只来自手动重试。
+        _ = await waitUntil(timeout: 3) { autoAttempts >= 1 }
         let ready = try XCTUnwrap(store.files.first(where: { $0.id == "retry-1" }))
         XCTAssertEqual(ready.localState, .rawReady)
+        armed = true
 
         await store.retryIngest(ready)
 
@@ -441,6 +454,46 @@ final class CardIngestTests: XCTestCase {
         XCTAssertEqual(stopped.localState, .rawReady)
         XCTAssertEqual(store.filesOnCardCount, 0)
         XCTAssertFalse(store.fetch.pending.contains { $0.name == "CARD_STOP.opus" })
+    }
+
+    func testPendingStopBlocksStartAndClearsMarkerOnStop() async throws {
+        let defaults = makeDefaults()
+        defaults.set(true, forKey: CardStore.pendingStopKey)
+        let newFile = CardFile(
+            id: "pending-1",
+            name: "note20261218-150000.opus",
+            recordedAt: Date(timeIntervalSince1970: 1_800_000_000),
+            durationMs: 20,
+            byteCount: 40,
+            state: .onCard,
+            progress: 0
+        )
+        let descriptor = CardDescriptor(
+            id: "00008110-001A-0190-3661-801E00000000",
+            name: "A5 录音卡",
+            serial: "SL5A2026A1234",
+            rssi: -40
+        )
+        let device = CountingDevice(descriptor: descriptor, files: [], stopFile: newFile)
+        let store = CardStore(
+            stepDelay: 1_000_000,
+            defaults: defaults,
+            fetchEnvironment: makeEnvironment(),
+            isMock: false,
+            deviceFactory: { _ in device },
+            documents: documents
+        )
+        XCTAssertTrue(store.cardMayStillBeRecording)
+        await bootstrappedConnect(store, descriptor)
+        await store.startCapture()
+        XCTAssertEqual(store.captureState, .idle)
+        XCTAssertEqual(store.errorMessage, RBCardText.c43)
+
+        await store.stopPendingCapture()
+        XCTAssertFalse(store.cardMayStillBeRecording)
+        XCTAssertFalse(defaults.bool(forKey: CardStore.pendingStopKey))
+        XCTAssertNil(store.errorMessage)
+        XCTAssertTrue(store.files.contains { $0.name == newFile.name })
     }
 
     func testRecoverRawOnlyScansLegacyCompleteAndSkipsIngested() async throws {

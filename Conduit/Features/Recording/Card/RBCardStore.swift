@@ -650,6 +650,7 @@ final class CardStore: ObservableObject {
             let newFile = try await device.stopRecord()
             cardMayStillBeRecording = false
             defaults.set(false, forKey: Self.pendingStopKey)
+            files.removeAll { $0.name == newFile.name }
             files.insert(newFile, at: 0)
             // 先套本地 stub，避免刚录完的文件与既有 raw 撞名时被重复取回。
             files = applyCardFiles(files)
@@ -659,6 +660,24 @@ final class CardStore: ObservableObject {
             if total < 1 {
                 elapsed = 0
             }
+        } catch {
+            errorMessage = RBCardText.c48
+        }
+    }
+
+    /// 上次进程被杀时卡可能还在录：重开后先收尾停止卡片并清 pendingStop 标记。
+    func stopPendingCapture() async {
+        guard cardMayStillBeRecording, let device else { return }
+        errorMessage = nil
+        do {
+            let newFile = try await device.stopRecord()
+            cardMayStillBeRecording = false
+            defaults.set(false, forKey: Self.pendingStopKey)
+            files.removeAll { $0.name == newFile.name }
+            files.insert(newFile, at: 0)
+            files = applyCardFiles(files)
+            lastSyncAt = Date()
+            fetch.updateConnection(serial: status?.serial ?? "", files: files)
         } catch {
             errorMessage = RBCardText.c48
         }

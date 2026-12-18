@@ -665,7 +665,11 @@ struct RBRecordingView: View {
                     }
                 }
             } catch {
-                errorMessage = error.localizedDescription
+                if let alert = controller.alertMessage, !alert.isEmpty {
+                    errorMessage = alert
+                } else {
+                    errorMessage = error.localizedDescription
+                }
             }
             isBusy = false
         }

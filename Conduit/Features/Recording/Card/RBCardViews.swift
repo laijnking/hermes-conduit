@@ -145,6 +145,13 @@ struct RBCardRecordPanel: View {
             } else {
                 timerBlock
                 controls
+                if card.cardMayStillBeRecording {
+                    Text(verbatim: RBCardText.c43)
+                        .scaledFont(.caption)
+                        .foregroundStyle(.orange)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityIdentifier("cardPendingStopText")
+                }
                 if let error = card.errorMessage {
                     Text(verbatim: error)
                         .scaledFont(.caption)
@@ -199,7 +206,12 @@ struct RBCardRecordPanel: View {
 
     private var controls: some View {
         HStack(spacing: 8) {
-            if card.captureState == .idle {
+            if card.cardMayStillBeRecording && card.captureState == .idle {
+                // 重开后不得把卡当空闲再发 start：只允许先停止上一次仍在进行的卡录音。
+                RBPrimaryButton(title: RBCardStrings.stopRecord, identifier: "cardStopButton") {
+                    Task { await card.stopPendingCapture() }
+                }
+            } else if card.captureState == .idle {
                 RBPrimaryButton(title: RBCardStrings.startRecord, identifier: "cardRecordButton") {
                     Task { await card.startCapture() }
                 }
@@ -494,6 +506,7 @@ private struct FCFileRow: View {
                     Text(verbatim: "\(file.durationText) · \(file.byteText) · \(file.displayTitle)")
                         .scaledFont(.caption2)
                         .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("cardFileState.\(file.id)")
                 }
                 Spacer(minLength: 0)
                 if file.state == .downloading {
@@ -537,6 +550,7 @@ private struct FCFileRow: View {
         }
         .padding(10)
         .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("cardFileRow.\(file.id)")
     }
 }

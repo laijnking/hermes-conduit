@@ -370,11 +370,14 @@ final class CardGATTDevice: NSObject, CardDevice, CBCentralManagerDelegate, CBPe
         send(type: CardFrameType.realtime.rawValue, cmd: 2, params: [])
         try? await Task.sleep(nanoseconds: 1_500_000_000)
         let latest = (try? await listFiles()) ?? files
-        if let newFile = latest.first(where: { !recordBaseline.contains($0.name) }) {
+        // 正常路径用 baseline 找新文件；重开 App 后 baseline 为空，退回按录制时间取最新一份，
+        // 不能取列表第一个（卡片文件顺序不保证是时间序，历史 call 文件可能排在前面）。
+        let fresh = latest.filter { !recordBaseline.contains($0.name) }
+        if let newFile = fresh.max(by: { $0.recordedAt < $1.recordedAt }) {
             return newFile
         }
-        if let first = latest.first {
-            return first
+        if let newest = latest.max(by: { $0.recordedAt < $1.recordedAt }) {
+            return newest
         }
         let fallback = CardFile(
             id: "\(descriptor.id)|CARD_\(Int(Date().timeIntervalSince1970)).opus|0",
@@ -1072,7 +1075,9 @@ final class CardGATTDevice: NSObject, CardDevice, CBCentralManagerDelegate, CBPe
 private enum CardFileListName {
     static func date(from name: String) -> Date {
         let raw = (name as NSString).deletingPathExtension
-        let base = raw.hasPrefix("note") ? String(raw.dropFirst(4)) : raw
+        // 文件名前缀可能是 note / call 等任意字母；日期从第一段数字开始。
+        let base = String(raw.drop(while: { !$0.isNumber }))
+        guard !base.isEmpty else { return .distantPast }
         let patterns = ["yyyyMMdd-HHmmss", "yyyyMMdd_HHmmss", "yyyyMMddHHmmss"]
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
@@ -1080,7 +1085,8 @@ private enum CardFileListName {
             formatter.dateFormat = pattern
             if let date = formatter.date(from: base) { return date }
         }
-        return Date()
+        // 解析失败不能返回 Date()（会把旧文件排到最新、并干扰 stopRecord 取最新文件）。
+        return .distantPast
     }
 }
 #endif
