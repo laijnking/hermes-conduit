@@ -449,7 +449,9 @@ final class RBPhase1DeviceUITests: XCTestCase {
         XCTAssertTrue(recentEntry.waitForExistence(timeout: 10), "录音页未显示最近录音入口")
         if !recentEntry.isHittable { app.swipeDown() }
         recentEntry.tap()
-        let item = app.buttons["recording.library.item"].firstMatch
+        // 取列表第二条：第一条可能已被别的验收提问占着 pending（发送按钮会禁用）。
+        let items = app.buttons.matching(identifier: "recording.library.item")
+        let item = items.count > 1 ? items.element(boundBy: 1) : items.firstMatch
         XCTAssertTrue(item.waitForExistence(timeout: 30), "最近录音列表为空")
         item.tap()
         XCTAssertTrue(any(app, Id.detailScreen).waitForExistence(timeout: 20), "未进入详情")
@@ -465,10 +467,20 @@ final class RBPhase1DeviceUITests: XCTestCase {
         input.typeText("Summarize this recording in one sentence.")
         let send = app.buttons["chatSend"].firstMatch
         XCTAssertTrue(send.waitForExistence(timeout: 8), "问页没有发送按钮")
-        if send.isHittable { send.tap() }
+        // 软键盘收起的那一下可能吞掉首次点击：最多点三次，直到用户消息出现。
+        let userBubble = app.descendants(matching: .any).matching(identifier: "chatUserBubble").firstMatch
+        for _ in 0..<3 where !userBubble.exists {
+            if send.isHittable { send.tap() } else { send.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+            _ = userBubble.waitForExistence(timeout: 4)
+        }
+        XCTAssertTrue(userBubble.waitForExistence(timeout: 10), "发送后没有出现用户消息。Tree:\n\(app.debugDescription)")
+        XCTAssertTrue(userBubble.label.contains("Summarize"), "用户消息内容异常：\(userBubble.label)")
         let reply = app.descendants(matching: .any).matching(identifier: "chatAssistantBubble").firstMatch
-        XCTAssertTrue(reply.waitForExistence(timeout: 75), "提问后没有等到助手回复。Tree:\n\(app.debugDescription)")
-        XCTAssertGreaterThan(reply.label.count, 5, "助手回复为空")
+        XCTAssertTrue(reply.waitForExistence(timeout: 30), "提问后没有等到助手气泡。Tree:\n\(app.debugDescription)")
+        let hasText = NSPredicate { _, _ in reply.exists && reply.label.count > 5 }
+        let textExpectation = XCTNSPredicateExpectation(predicate: hasText, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [textExpectation], timeout: 120), .completed,
+                       "助手回复在 120s 内仍为空。Tree:\n\(app.debugDescription)")
     }
 
     // MARK: - 3f. 屏 14 分享卡生成与系统分享面板
