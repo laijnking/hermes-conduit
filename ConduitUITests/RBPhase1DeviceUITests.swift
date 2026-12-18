@@ -601,6 +601,101 @@ final class RBPhase1DeviceUITests: XCTestCase {
         return total
     }
 
+    // MARK: - 3i. 屏 05 真机写入：新建任务后用代理软删
+
+    func testDeviceTaskComposerCreatesTask() throws {
+        let app = try launchShellOrSkip()
+        XCTAssertTrue(switchTab(app, "收件箱/任务", marker: Id.hubScreen), "Hub 未显示")
+        let tasksSegment = any(app, "hub.bean.segment.tasks")
+        if tasksSegment.waitForExistence(timeout: 8) {
+            tasksSegment.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
+        XCTAssertTrue(any(app, Id.tasksScreen).waitForExistence(timeout: 20), "未到达屏 05")
+        let composerEntry = any(app, "rb.entry.taskComposer")
+        scrollTo(app, composerEntry, maxSwipes: 12)
+        XCTAssertTrue(composerEntry.waitForExistence(timeout: 10), "任务列表缺少新建入口")
+        composerEntry.tap()
+        XCTAssertTrue(any(app, Id.taskComposer).waitForExistence(timeout: 20), "新建任务页未出现")
+
+        let stamp = Self.timestamp()
+        let title = "p1device-task-\(stamp)"
+        let field = app.textFields["rb.screen.05.composer.title"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10), "新建任务页没有标题输入框")
+        field.tap()
+        field.typeText(title)
+        let save = app.buttons["rb.screen.05.composer.save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 8), "新建任务页没有创建按钮")
+        if !save.isHittable { app.swipeUp() }
+        save.tap()
+        XCTAssertTrue(any(app, Id.taskComposer).waitForNonExistence(timeout: 25), "创建任务后未关闭表单")
+        XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 25), "任务列表没有出现新建任务「\(title)」")
+
+        cleanupTaskViaProxy(title: title)
+    }
+
+    /// 把本用例新建的任务软删（PATCH deleted=true），避免留在任务列表。
+    private func cleanupTaskViaProxy(title: String) {
+        let token = ProcessInfo.processInfo.environment["RB_DEPLOY_TOKEN"]?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !token.isEmpty else { return }
+        var listRequest = URLRequest(url: URL(string: "https://hermes.51jhow.com/api/plugins/recorderbean/v1/tasks?limit=30")!)
+        listRequest.setValue(token, forHTTPHeaderField: "X-Hermes-Session-Token")
+        let done = DispatchSemaphore(value: 0)
+        URLSession.shared.dataTask(with: listRequest) { data, _, _ in
+            defer { done.signal() }
+            guard let data,
+                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let items = json["items"] as? [[String: Any]],
+                  let target = items.first(where: { ($0["title"] as? String) == title }),
+                  let id = target["id"] as? String,
+                  let url = URL(string: "https://hermes.51jhow.com/api/plugins/recorderbean/v1/tasks/\(id)") else { return }
+            var patch = URLRequest(url: url)
+            patch.httpMethod = "PATCH"
+            patch.setValue(token, forHTTPHeaderField: "X-Hermes-Session-Token")
+            patch.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            patch.httpBody = try? JSONSerialization.data(withJSONObject: ["deleted": true])
+            let inner = DispatchSemaphore(value: 0)
+            URLSession.shared.dataTask(with: patch) { _, _, _ in inner.signal() }.resume()
+            _ = inner.wait(timeout: .now() + 20)
+        }.resume()
+        _ = done.wait(timeout: .now() + 30)
+    }
+
+    // MARK: - 3j. 屏 22 真机写入：生成导出包 zip
+
+    func testDeviceExportGeneratesZip() throws {
+        let app = try launchShellOrSkip()
+        XCTAssertTrue(switchTab(app, "录音", marker: Id.recordingScreen), "未能进入录音根页")
+        scrollToTop(app)
+        let exportEntry = any(app, "rb.entry.export")
+        scrollTo(app, exportEntry, maxSwipes: 18)
+        XCTAssertTrue(exportEntry.waitForExistence(timeout: 10), "录音根页缺少导出入口")
+        exportEntry.tap()
+        XCTAssertTrue(any(app, Id.exportScreen).waitForExistence(timeout: 20), "未到达屏 22")
+
+        let start = any(app, "exportStart")
+        XCTAssertTrue(start.waitForExistence(timeout: 15), "导出页缺少生成按钮")
+        if !start.isEnabled {
+            let todayRow = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "exportTodayRow-")).firstMatch
+            let multiRow = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "exportMultiRow-")).firstMatch
+            let row = todayRow.exists ? todayRow : multiRow
+            if row.exists {
+                scrollTo(app, row, maxSwipes: 18)
+                row.tap()
+            }
+        }
+        XCTAssertTrue(start.isEnabled, "导出页没有可生成的选择（先选一条录音/项目）")
+        start.tap()
+
+        let done = any(app, "exportSavedPath").waitForExistence(timeout: 120)
+            || any(app, "exportFileName").waitForExistence(timeout: 10)
+        XCTAssertTrue(done, "导出包未生成。Tree:\n\(app.debugDescription)")
+        let file = any(app, "exportFileName")
+        if file.exists {
+            XCTAssertTrue(file.label.contains(".zip") || file.label.contains("导出"), "导出文件名异常：\(file.label)")
+        }
+    }
+
     // MARK: - 4a. 工作台入口（屏 24/18/20/21/19/17/16/22/07）
 
     func testDeviceWorkbenchEntries() throws {
