@@ -25,6 +25,9 @@ targets:
         # 缺 metallib 时 LiquidOrbPipeline.shared 为 nil 走降级。装好 Metal Toolchain
         # 后可删掉这一行恢复 shader 编译。
         EXCLUDED_SOURCE_FILE_NAMES: LiquidOrb.metal
+        # A5 录音卡：旧 App 默认走自建 GATT（CoreBluetooth），只有真机编蓝牙层；
+        # 模拟器没有可用 BLE 硬件，用 MockCardDevice 走界面验收。
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]": "$(inherited) CARD_SDK"
         # 本机 Xcode 27 Debug 的 -Onone 代码生成在 iOS 18.7.8 真机上渲染 BotRosterView
         # （巨型嵌套 SwiftUI 视图类型）时会栈溢出 / 泛型元数据解析 EXC_BAD_ACCESS 闪退
         # （登录进入 Bots 首页必现，崩溃日志 2026-12-16 16:30/17:26/17:31/17:42）。

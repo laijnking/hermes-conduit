@@ -456,6 +456,10 @@ struct RBRecordingPendingView: View {
     }
 
     private func displayTitle(_ item: Recording) -> String {
+        if (item.source ?? "").contains("A5") || (item.source ?? "").contains("录音卡") {
+            let device = (item.deviceName ?? "").isEmpty ? "A5 录音卡" : (item.deviceName ?? "A5 录音卡")
+            return "\(device) · \(RBUI.dateText(item.recordedAt))"
+        }
         let name = (item.fileName as NSString).lastPathComponent
         let base: String
         if let dot = name.lastIndex(of: ".") {
@@ -477,6 +481,9 @@ struct RBRecordingPendingView: View {
             RBUI.durationText(ms: item.durationMs),
             sizeText(item)
         ]
+        if (item.source ?? "").contains("A5") || (item.source ?? "").contains("录音卡") {
+            parts.insert("来源 " + ((item.deviceName ?? "").isEmpty ? "A5 录音卡" : (item.deviceName ?? "A5 录音卡")), at: 0)
+        }
         if queued {
             parts.append(RBPendingStrings.queuedText)
         }

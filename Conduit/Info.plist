@@ -121,6 +121,10 @@
 	<string>When you turn on location sharing, Conduit sends your location to your own Hermes server as you send a message or talk to Hermes, so your agent can answer questions about where you are. Nothing goes to Conduit's developer.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>When you share phone status, Conduit tells your own Hermes server whether you're walking, driving or still, so your agent can choose a good moment to reach you. Nothing goes to Conduit's developer.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>连接 A5 录音卡，取回卡片上的会议录音并在本地封装入库。</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>连接 A5 录音卡，取回卡片上的会议录音并在本地封装入库。</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Conduit uses the microphone for voice conversations, foreground wake phrases, and the sound of videos you record for a chat.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

@@ -114,6 +114,7 @@ enum RBRecordingConnectionHint: Equatable {
 /// the in-flight button guard, and the collapsed workbench flag.
 struct RBRecordingView: View {
     @ObservedObject private var controller = RBRecordingController.shared
+    @ObservedObject private var card = RBRecordingController.shared.card
     private let connectionHint: RBRecordingConnectionHint
     private let showsCloseButton: Bool
     private let onClose: (() -> Void)?
@@ -124,6 +125,8 @@ struct RBRecordingView: View {
     @State private var isBusy = false
     /// 屏 09：工作台折叠成最小面板（录音继续）。
     @State private var isWorkbenchCollapsed = false
+    /// 方案 51：录音根页的来源（手机 / A5 录音卡）。
+    @State private var recordSource: RecordSource = .phone
 
     init(
         connectionHint: RBRecordingConnectionHint = .offline,
@@ -194,7 +197,10 @@ struct RBRecordingView: View {
             ConduitBackdrop(drifts: false)
             ScrollView {
                 VStack(spacing: 20) {
-                    if isRecording && isWorkbenchCollapsed {
+                    sourceSwitcher
+                    if recordSource == .card {
+                        RBCardRecordPanel()
+                    } else if isRecording && isWorkbenchCollapsed {
                         timerBlock
                         minimalRecordingPanel
                     } else {
@@ -234,8 +240,14 @@ struct RBRecordingView: View {
             }
         }
         .task {
+            recordSource = card.selectedSource
+            card.setRecordSource(recordSource)
+            card.bootstrap()
             await controller.refreshPending()
             await RBRecordingLibraryStore.shared.refresh()
+        }
+        .onChange(of: recordSource) { _, source in
+            card.setRecordSource(source)
         }
         .onChange(of: isRecording) { _, recording in
             if !recording {
@@ -244,6 +256,15 @@ struct RBRecordingView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("rb.screen.01")
+    }
+
+    private var sourceSwitcher: some View {
+        RBSegmentedChoice(
+            items: [(.phone, RBCardStrings.sourcePhone), (.card, RBCardStrings.sourceCard)],
+            selection: $recordSource,
+            identifier: "sourceSwitcher"
+        )
+        .accessibilityIdentifier("sourceSwitcher")
     }
 
     // MARK: - 计时 / 状态

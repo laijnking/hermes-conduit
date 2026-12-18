@@ -384,6 +384,149 @@ final class RecordingStore: ObservableObject {
         guard let data = try? encoder.encode(recordings) else { return }
         try? data.write(to: indexFile, options: [.atomic])
     }
+    // MARK: - A5 录音卡入库（方案 51）
+
+    /// 卡片录音入库后通知控制器入队上传（与手机录音同一条后台队列）。
+    var onCardRecordingIngested: ((UUID) -> Void)?
+
+    /// 卡片取回的 Ogg 入库：commit → stub=ingested → 删 sidecar → 通知上传。
+    /// 幂等：同 localId 且文件已在就只对账 stub，不重复通知上传。
+    @discardableResult
+    func ingestCardOgg(_ artifact: CardIngestArtifact) throws -> UUID {
+        let localId = artifact.localId
+        if let existing = recordings.first(where: { $0.localId == localId }),
+           fileManager.fileExists(atPath: fileURL(for: existing).path) {
+            try reconcileCardStub(artifact: artifact, status: .ingested)
+            try? fileManager.removeItem(at: artifact.sidecarURL)
+            return localId
+        }
+
+        var stub = artifact.stub
+        stub.status = .ingested
+        stub.localId = localId.uuidString
+        stub.frameSize = artifact.frameSize
+        stub.byteCount = artifact.byteCount
+        stub.rawSHA256 = artifact.rawSHA256
+        if stub.rawFileName.isEmpty { stub.rawFileName = artifact.rawURL.lastPathComponent }
+
+        let recording = Recording(
+            localId: localId,
+            fileName: artifact.fileName,
+            recordedAt: artifact.recordedAt,
+            durationMs: artifact.durationMs,
+            conversationId: nil,
+            status: .pending,
+            serverId: nil,
+            lastError: nil,
+            source: artifact.sourceLabel,
+            deviceName: artifact.deviceName
+        )
+        try commitCardRecording(recording)
+        try CardIngestService.writeStub(stub, documents: documents)
+        try? fileManager.removeItem(at: artifact.sidecarURL)
+        onCardRecordingIngested?(localId)
+        return localId
+    }
+
+    private func commitCardRecording(_ recording: Recording) throws {
+        guard !recordings.contains(where: { $0.localId == recording.localId }) else { return }
+        var candidate = recordings
+        candidate.append(recording)
+        candidate.sort { $0.recordedAt > $1.recordedAt }
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        guard let data = try? encoder.encode(candidate) else {
+            throw CardIngestError.indexWriteFailed("无法编码录音索引")
+        }
+        do {
+            try data.write(to: indexFile, options: [.atomic])
+        } catch {
+            throw CardIngestError.indexWriteFailed(error.localizedDescription)
+        }
+        recordings = candidate
+        recomputePendingCount()
+    }
+
+    private func reconcileCardStub(artifact: CardIngestArtifact, status: CardMetaStub.Status) throws {
+        var stub = CardIngestService.readStub(forRawFileName: artifact.stub.rawFileName, documents: documents)
+            ?? CardIngestService.readStub(forRawFileName: artifact.rawURL.lastPathComponent, documents: documents)
+            ?? artifact.stub
+        stub.status = status
+        stub.localId = artifact.localId.uuidString
+        stub.frameSize = artifact.frameSize
+        stub.byteCount = artifact.byteCount
+        stub.rawSHA256 = artifact.rawSHA256
+        if stub.rawFileName.isEmpty { stub.rawFileName = artifact.rawURL.lastPathComponent }
+        stub.aliases = Array(Set(stub.aliases + artifact.stub.aliases)).sorted()
+        try CardIngestService.writeStub(stub, documents: documents)
+    }
+
+    /// 启动恢复（卡阶段）：只处理 sidecar/索引，并对账 stub。
+    func recoverCardIngest() throws {
+        let sidecars: [URL]
+        do {
+            sidecars = try fileManager.contentsOfDirectory(
+                at: directory,
+                includingPropertiesForKeys: nil,
+                options: [.skipsHiddenFiles]
+            ).filter { $0.lastPathComponent.hasSuffix(".card.json") }
+        } catch {
+            return
+        }
+        var firstError: Error?
+        for url in sidecars {
+            do { try recoverOneCardSidecar(url) } catch { if firstError == nil { firstError = error } }
+        }
+        if let firstError { throw firstError }
+    }
+
+    private func recoverOneCardSidecar(_ url: URL) throws {
+        guard let sidecar = CardIngestService.readSidecar(at: url),
+              let localId = UUID(uuidString: sidecar.localId) else {
+            return
+        }
+        let oggURL = directory.appendingPathComponent((sidecar.fileName as NSString).lastPathComponent)
+        let stub = CardIngestService.stub(from: sidecar, status: .ingested)
+        let stubMissing = CardIngestService.readStub(forRawFileName: sidecar.rawFileName, documents: documents) == nil
+
+        if let existing = recordings.first(where: { $0.localId == localId }),
+           fileManager.fileExists(atPath: fileURL(for: existing).path) {
+            if stubMissing {
+                try CardIngestService.writeStub(stub, documents: documents)
+            } else {
+                try CardIngestService.updateStub(forRawFileName: sidecar.rawFileName, documents: documents) { current in
+                    current.status = .ingested
+                    current.localId = localId.uuidString
+                    current.frameSize = current.frameSize ?? sidecar.frameSize
+                    current.byteCount = sidecar.byteCount
+                    current.rawSHA256 = sidecar.sha256
+                    current.aliases = Array(Set(current.aliases + sidecar.aliases)).sorted()
+                }
+            }
+            try? fileManager.removeItem(at: url)
+            return
+        }
+
+        guard fileManager.fileExists(atPath: oggURL.path) else { return }
+        let recording = Recording(
+            localId: localId,
+            fileName: sidecar.fileName,
+            recordedAt: sidecar.recordedAt,
+            durationMs: sidecar.durationMs,
+            conversationId: nil,
+            status: .pending,
+            serverId: nil,
+            lastError: nil,
+            source: "A5录音卡",
+            deviceName: sidecar.deviceName
+        )
+        try commitCardRecording(recording)
+        try CardIngestService.writeStub(stub, documents: documents)
+        try? fileManager.removeItem(at: url)
+        onCardRecordingIngested?(localId)
+    }
+
 
     private func recomputePendingCount() {
         pendingCount = recordings.filter { $0.status != .uploaded }.count

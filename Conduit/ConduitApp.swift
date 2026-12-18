@@ -502,7 +502,10 @@ struct ConduitApp: App {
                 if phase == .active {
                     Task { @MainActor in
                         await RBRecordingController.shared.refreshPending()
+                        RBRecordingController.shared.cardActivated()
                     }
+                } else {
+                    RBRecordingController.shared.cardDeactivated()
                 }
             }
             .onChange(of: appLanguage.selection) { _, _ in

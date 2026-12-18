@@ -1,1519 +1,1697 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "NSCalendarsFullAccessUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn du deinen Kalender teilst, sendet Conduit die von dir gewählten Ereignisse an deinen eigenen Hermes-Server, damit dein Agent Fragen zu deinem Terminplan beantworten kann, und fügt Ereignisse hinzu oder ändert sie, wenn du zustimmst. Nichts davon geht an den Entwickler von Conduit."
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCalendarsFullAccessUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du deinen Kalender teilst, sendet Conduit die von dir gewählten Ereignisse an deinen eigenen Hermes-Server, damit dein Agent Fragen zu deinem Terminplan beantworten kann, und fügt Ereignisse hinzu oder ändert sie, wenn du zustimmst. Nichts davon geht an den Entwickler von Conduit."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When you share your calendar, Conduit sends the events you choose to your own Hermes server so your agent can answer questions about your schedule, and adds or changes events when you approve them. Nothing goes to Conduit's developer."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you share your calendar, Conduit sends the events you choose to your own Hermes server so your agent can answer questions about your schedule, and adds or changes events when you approve them. Nothing goes to Conduit's developer."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuando compartes tu calendario, Conduit envía los eventos que elijas a tu propio servidor Hermes para que tu agente pueda responder preguntas sobre tu agenda, y añade o cambia eventos cuando los apruebas. Nada se envía al desarrollador de Conduit."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando compartes tu calendario, Conduit envía los eventos que elijas a tu propio servidor Hermes para que tu agente pueda responder preguntas sobre tu agenda, y añade o cambia eventos cuando los apruebas. Nada se envía al desarrollador de Conduit."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lorsque vous partagez votre calendrier, Conduit envoie les événements que vous choisissez à votre propre serveur Hermes pour que votre agent puisse répondre à des questions sur votre emploi du temps, et ajoute ou modifie des événements lorsque vous les approuvez. Rien n'est envoyé au développeur de Conduit."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lorsque vous partagez votre calendrier, Conduit envoie les événements que vous choisissez à votre propre serveur Hermes pour que votre agent puisse répondre à des questions sur votre emploi du temps, et ajoute ou modifie des événements lorsque vous les approuvez. Rien n'est envoyé au développeur de Conduit."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saat Anda membagikan kalender, Conduit mengirim acara yang Anda pilih ke server Hermes Anda sendiri agar agen Anda dapat menjawab pertanyaan tentang jadwal Anda, serta menambahkan atau mengubah acara saat Anda menyetujuinya. Tidak ada yang dikirim ke developer Conduit."
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat Anda membagikan kalender, Conduit mengirim acara yang Anda pilih ke server Hermes Anda sendiri agar agen Anda dapat menjawab pertanyaan tentang jadwal Anda, serta menambahkan atau mengubah acara saat Anda menyetujuinya. Tidak ada yang dikirim ke developer Conduit."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando condividi il calendario, Conduit invia gli eventi che scegli al tuo server Hermes per permettere al tuo agente di rispondere a domande sui tuoi impegni, e aggiunge o modifica eventi quando li approvi. Nulla viene inviato allo sviluppatore di Conduit."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando condividi il calendario, Conduit invia gli eventi che scegli al tuo server Hermes per permettere al tuo agente di rispondere a domande sui tuoi impegni, e aggiunge o modifica eventi quando li approvi. Nulla viene inviato allo sviluppatore di Conduit."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カレンダーを共有すると、Conduitは選択したイベントをあなた自身のHermesサーバに送信し、エージェントが予定に関する質問に答えられるようにします。また、あなたが承認したイベントを追加または変更します。Conduitの開発者には何も送信されません。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カレンダーを共有すると、Conduitは選択したイベントをあなた自身のHermesサーバに送信し、エージェントが予定に関する質問に答えられるようにします。また、あなたが承認したイベントを追加または変更します。Conduitの開発者には何も送信されません。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "캘린더를 공유하면 Conduit이 선택한 이벤트를 사용자의 Hermes 서버로 보내 에이전트가 일정에 관한 질문에 답할 수 있게 하고, 승인한 이벤트를 추가하거나 변경해요. Conduit 개발자에게는 아무것도 전송되지 않아요."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캘린더를 공유하면 Conduit이 선택한 이벤트를 사용자의 Hermes 서버로 보내 에이전트가 일정에 관한 질문에 답할 수 있게 하고, 승인한 이벤트를 추가하거나 변경해요. Conduit 개발자에게는 아무것도 전송되지 않아요."
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gdy udostępniasz kalendarz, Conduit wysyła wybrane wydarzenia na Twój własny serwer Hermes, aby agent mógł odpowiadać na pytania o Twój plan dnia, oraz dodaje lub zmienia wydarzenia, gdy je zatwierdzisz. Nic nie trafia do dewelopera Conduit."
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy udostępniasz kalendarz, Conduit wysyła wybrane wydarzenia na Twój własny serwer Hermes, aby agent mógł odpowiadać na pytania o Twój plan dnia, oraz dodaje lub zmienia wydarzenia, gdy je zatwierdzisz. Nic nie trafia do dewelopera Conduit."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando você compartilha seu calendário, o Conduit envia os eventos que você escolher para o seu próprio servidor Hermes para que seu agente possa responder a perguntas sobre sua agenda, e adiciona ou altera eventos quando você os aprova. Nada é enviado ao desenvolvedor do Conduit."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando você compartilha seu calendário, o Conduit envia os eventos que você escolher para o seu próprio servidor Hermes para que seu agente possa responder a perguntas sobre sua agenda, e adiciona ou altera eventos quando você os aprova. Nada é enviado ao desenvolvedor do Conduit."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Когда вы делитесь календарём, Conduit отправляет выбранные события на ваш собственный сервер Hermes, чтобы агент мог отвечать на вопросы о вашем расписании, а также добавляет или изменяет события, когда вы это одобряете. Разработчику Conduit ничего не передаётся."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда вы делитесь календарём, Conduit отправляет выбранные события на ваш собственный сервер Hermes, чтобы агент мог отвечать на вопросы о вашем расписании, а также добавляет или изменяет события, когда вы это одобряете. Разработчику Conduit ничего не передаётся."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Takviminizi paylaştığınızda Conduit, ajanınızın programınızla ilgili soruları yanıtlayabilmesi için seçtiğiniz etkinlikleri kendi Hermes sunucunuza gönderir ve onayladığınız etkinlikleri ekler veya değiştirir. Conduit'in geliştiricisine hiçbir şey gitmez."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takviminizi paylaştığınızda Conduit, ajanınızın programınızla ilgili soruları yanıtlayabilmesi için seçtiğiniz etkinlikleri kendi Hermes sunucunuza gönderir ve onayladığınız etkinlikleri ekler veya değiştirir. Conduit'in geliştiricisine hiçbir şey gitmez."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当你共享日历时，Conduit 会将你选择的日程发送到你自己的 Hermes 服务器，以便你的代理回答有关你日程安排的问题，并在你批准后添加或更改日程。不会向 Conduit 的开发者发送任何内容。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你共享日历时，Conduit 会将你选择的日程发送到你自己的 Hermes 服务器，以便你的代理回答有关你日程安排的问题，并在你批准后添加或更改日程。不会向 Conduit 的开发者发送任何内容。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "當你分享行事曆時，Conduit 會將你選擇的行程傳送到你自己的 Hermes 伺服器，讓你的代理能回答有關你行程安排的問題，並在你核准後加入或變更行程。不會傳送任何內容給 Conduit 的開發者。"
-          }
-        }
-      }
-    },
-    "NSCalendarsWriteOnlyAccessUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit fügt Ereignisse hinzu, die dein Hermes-Agent vorschlägt, wenn du zustimmst. Mit diesem Zugriff liest Conduit deinen Kalender nicht."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit adds events your Hermes agent suggests, when you approve them. It doesn't read your calendar with this access."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit añade los eventos que sugiere tu agente de Hermes cuando los apruebas. Con este acceso no lee tu calendario."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit ajoute les événements suggérés par votre agent Hermes lorsque vous les approuvez. Avec cet accès, il ne lit pas votre calendrier."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit menambahkan acara yang disarankan agen Hermes Anda saat Anda menyetujuinya. Dengan akses ini, Conduit tidak membaca kalender Anda."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit aggiunge gli eventi suggeriti dal tuo agente Hermes quando li approvi. Con questo accesso non legge il tuo calendario."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduitは、Hermesエージェントが提案したイベントをあなたが承認したときに追加します。このアクセス権でカレンダーを読み取ることはありません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit은 Hermes 에이전트가 제안한 이벤트를 승인하면 추가해요. 이 권한으로는 캘린더를 읽지 않아요."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit dodaje wydarzenia proponowane przez Twojego agenta Hermes, gdy je zatwierdzisz. Z tym dostępem nie odczytuje Twojego kalendarza."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Conduit adiciona os eventos que seu agente Hermes sugere, quando você os aprova. Com este acesso, ele não lê seu calendário."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit добавляет события, предложенные вашим агентом Hermes, когда вы их одобряете. С этим доступом он не читает ваш календарь."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit, Hermes ajanınızın önerdiği etkinlikleri siz onayladığınızda ekler. Bu erişimle takviminizi okumaz."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 会在你批准后添加你的 Hermes 代理建议的日程。此权限下它不会读取你的日历。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 會在你核准後加入你的 Hermes 代理建議的行程。此權限下它不會讀取你的行事曆。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你分享行事曆時，Conduit 會將你選擇的行程傳送到你自己的 Hermes 伺服器，讓你的代理能回答有關你行程安排的問題，並在你核准後加入或變更行程。不會傳送任何內容給 Conduit 的開發者。"
           }
         }
       }
     },
-    "NSCameraUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit verwendet die Kamera nur, wenn du ein Foto oder Video aufnehmen möchtest, etwa für dein Profilbild oder einen Chat-Anhang, oder den Anmeldecode eines Dashboards scannen möchtest."
+    "NSCalendarsWriteOnlyAccessUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit fügt Ereignisse hinzu, die dein Hermes-Agent vorschlägt, wenn du zustimmst. Mit diesem Zugriff liest Conduit deinen Kalender nicht."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit uses the camera only when you choose to take a photo or record a video, such as for your profile picture or a chat attachment, or to scan a dashboard's sign-in code."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit adds events your Hermes agent suggests, when you approve them. It doesn't read your calendar with this access."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit usa la cámara solo cuando eliges hacer una foto o grabar un vídeo, por ejemplo para tu foto de perfil o para adjuntarlo a un chat, o escanear el código de inicio de sesión de un panel."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit añade los eventos que sugiere tu agente de Hermes cuando los apruebas. Con este acceso no lee tu calendario."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit utilise l'appareil photo uniquement lorsque vous choisissez de prendre une photo ou d'enregistrer une vidéo, par exemple pour votre photo de profil ou une pièce jointe de discussion, ou de scanner le code de connexion d'un tableau de bord."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit ajoute les événements suggérés par votre agent Hermes lorsque vous les approuvez. Avec cet accès, il ne lit pas votre calendrier."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit menggunakan kamera hanya saat Anda memilih untuk mengambil foto atau merekam video, misalnya untuk foto profil atau lampiran obrolan, atau memindai kode masuk dasbor."
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit menambahkan acara yang disarankan agen Hermes Anda saat Anda menyetujuinya. Dengan akses ini, Conduit tidak membaca kalender Anda."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit usa la fotocamera solo quando scegli di scattare una foto o registrare un video, ad esempio per l'immagine del profilo o un allegato della chat, o di scansionare il codice di accesso di una dashboard."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit aggiunge gli eventi suggeriti dal tuo agente Hermes quando li approvi. Con questo accesso non legge il tuo calendario."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduitは、プロフィール写真やチャットの添付ファイル用など写真やビデオを撮るとき、またはダッシュボードのサインインコードをスキャンするときにだけカメラを使用します。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduitは、Hermesエージェントが提案したイベントをあなたが承認したときに追加します。このアクセス権でカレンダーを読み取ることはありません。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit은 프로필 사진이나 채팅 첨부 파일처럼 사진이나 동영상을 찍거나 대시보드의 로그인 코드를 스캔하기로 선택했을 때만 카메라를 사용해요."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit은 Hermes 에이전트가 제안한 이벤트를 승인하면 추가해요. 이 권한으로는 캘린더를 읽지 않아요."
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit używa aparatu tylko wtedy, gdy zdecydujesz się zrobić zdjęcie lub nagrać wideo, na przykład do zdjęcia profilowego lub załącznika w czacie, albo zeskanować kod logowania do panelu."
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit dodaje wydarzenia proponowane przez Twojego agenta Hermes, gdy je zatwierdzisz. Z tym dostępem nie odczytuje Twojego kalendarza."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Conduit usa a câmera somente quando você escolhe tirar uma foto ou gravar um vídeo, como para sua foto de perfil ou um anexo de chat, ou escanear o código de login de um painel."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit adiciona os eventos que seu agente Hermes sugere, quando você os aprova. Com este acesso, ele não lê seu calendário."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit использует камеру, только когда вы решаете снять фото или видео, например для фото профиля или вложения в чат, или отсканировать код для входа в дашборд."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit добавляет события, предложенные вашим агентом Hermes, когда вы их одобряете. С этим доступом он не читает ваш календарь."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit, kamerayı yalnızca profil resminiz veya bir sohbet eki gibi bir fotoğraf ya da video çekmeyi veya bir panelin giriş kodunu taramayı seçtiğinizde kullanır."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit, Hermes ajanınızın önerdiği etkinlikleri siz onayladığınızda ekler. Bu erişimle takviminizi okumaz."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仅当你选择拍照或录像（例如用作头像或聊天附件）或扫描仪表板的登录码时，Conduit 才会使用相机。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 会在你批准后添加你的 Hermes 代理建议的日程。此权限下它不会读取你的日历。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "只有在你選擇拍照或錄影（例如用於個人照片或聊天附件）或掃描儀表板的登入碼時，Conduit 才會使用相機。"
-          }
-        }
-      }
-    },
-    "NSFaceIDUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit verwendet Face ID, um gespeicherte Hermes-Zugangsdaten zu entsperren."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit uses Face ID to unlock saved Hermes credentials."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit usa Face ID para desbloquear las credenciales de Hermes guardadas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit utilise Face ID pour déverrouiller les identifiants Hermes enregistrés."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit menggunakan Face ID untuk membuka kredensial Hermes yang tersimpan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit usa Face ID per sbloccare le credenziali Hermes salvate."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduitは、保存されたHermesの認証情報のロックを解除するためにFace IDを使用します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit은 저장된 Hermes 자격 증명을 잠금 해제하는 데 Face ID를 사용해요."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit używa Face ID do odblokowywania zapisanych danych logowania Hermes."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Conduit usa o Face ID para desbloquear as credenciais salvas do Hermes."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit использует Face ID, чтобы разблокировать сохранённые учётные данные Hermes."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit, kayıtlı Hermes kimlik bilgilerinin kilidini açmak için Face ID'yi kullanır."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 使用面容 ID 解锁已保存的 Hermes 凭据。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 會使用 Face ID 解鎖已儲存的 Hermes 認證資訊。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 會在你核准後加入你的 Hermes 代理建議的行程。此權限下它不會讀取你的行事曆。"
           }
         }
       }
     },
-    "NSHealthShareUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn du das Teilen von Health-Daten einschaltest, liest Conduit die von dir gewählten Kategorien und sendet sie direkt an deinen eigenen Hermes-Server, damit dein Agent Fragen zu deiner Gesundheit beantworten kann. Nichts davon geht an den Entwickler von Conduit."
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit verwendet die Kamera nur, wenn du ein Foto oder Video aufnehmen möchtest, etwa für dein Profilbild oder einen Chat-Anhang, oder den Anmeldecode eines Dashboards scannen möchtest."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When you turn on Health sharing, Conduit reads the categories you choose and sends them directly to your own Hermes server so your agent can answer questions about your health. Nothing goes to Conduit's developer."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit uses the camera only when you choose to take a photo or record a video, such as for your profile picture or a chat attachment, or to scan a dashboard's sign-in code."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuando activas la opción de compartir datos de Salud, Conduit lee las categorías que elijas y las envía directamente a tu propio servidor Hermes para que tu agente pueda responder preguntas sobre tu salud. Nada se envía al desarrollador de Conduit."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit usa la cámara solo cuando eliges hacer una foto o grabar un vídeo, por ejemplo para tu foto de perfil o para adjuntarlo a un chat, o escanear el código de inicio de sesión de un panel."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lorsque vous activez le partage Santé, Conduit lit les catégories que vous choisissez et les envoie directement à votre propre serveur Hermes pour que votre agent puisse répondre à des questions sur votre santé. Rien n'est envoyé au développeur de Conduit."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit utilise l'appareil photo uniquement lorsque vous choisissez de prendre une photo ou d'enregistrer une vidéo, par exemple pour votre photo de profil ou une pièce jointe de discussion, ou de scanner le code de connexion d'un tableau de bord."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saat Anda menyalakan berbagi Kesehatan, Conduit membaca kategori yang Anda pilih dan mengirimkannya langsung ke server Hermes Anda sendiri agar agen Anda dapat menjawab pertanyaan tentang kesehatan Anda. Tidak ada yang dikirim ke developer Conduit."
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit menggunakan kamera hanya saat Anda memilih untuk mengambil foto atau merekam video, misalnya untuk foto profil atau lampiran obrolan, atau memindai kode masuk dasbor."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando attivi la condivisione di Salute, Conduit legge le categorie che scegli e le invia direttamente al tuo server Hermes, così il tuo agente può rispondere a domande sulla tua salute. Nulla viene inviato allo sviluppatore di Conduit."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit usa la fotocamera solo quando scegli di scattare una foto o registrare un video, ad esempio per l'immagine del profilo o un allegato della chat, o di scansionare il codice di accesso di una dashboard."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ヘルスケアの共有をオンにすると、Conduitは選択したカテゴリを読み取り、エージェントがあなたの健康に関する質問に答えられるよう、あなた自身のHermesサーバに直接送信します。Conduitの開発者に送られることはありません。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduitは、プロフィール写真やチャットの添付ファイル用など写真やビデオを撮るとき、またはダッシュボードのサインインコードをスキャンするときにだけカメラを使用します。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "건강 공유를 켜면 Conduit은 사용자가 선택한 카테고리를 읽고, 에이전트가 건강에 관한 질문에 답할 수 있도록 사용자의 Hermes 서버로 직접 보내요. Conduit 개발자에게는 아무것도 전송되지 않아요."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit은 프로필 사진이나 채팅 첨부 파일처럼 사진이나 동영상을 찍거나 대시보드의 로그인 코드를 스캔하기로 선택했을 때만 카메라를 사용해요."
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gdy włączysz udostępnianie danych z aplikacji Zdrowie, Conduit odczyta wybrane przez Ciebie kategorie i wyśle je bezpośrednio na Twój własny serwer Hermes, aby Twój agent mógł odpowiadać na pytania o Twoje zdrowie. Nic nie trafia do dewelopera Conduit."
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit używa aparatu tylko wtedy, gdy zdecydujesz się zrobić zdjęcie lub nagrać wideo, na przykład do zdjęcia profilowego lub załącznika w czacie, albo zeskanować kod logowania do panelu."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando você ativa o compartilhamento do app Saúde, o Conduit lê as categorias que você escolher e as envia diretamente para o seu próprio servidor Hermes para que seu agente possa responder perguntas sobre sua saúde. Nada é enviado ao desenvolvedor do Conduit."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit usa a câmera somente quando você escolhe tirar uma foto ou gravar um vídeo, como para sua foto de perfil ou um anexo de chat, ou escanear o código de login de um painel."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Когда вы включаете отправку данных «Здоровья», Conduit считывает выбранные вами категории и отправляет их напрямую на ваш собственный сервер Hermes, чтобы ваш агент мог отвечать на вопросы о вашем здоровье. Разработчику Conduit ничего не передаётся."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit использует камеру, только когда вы решаете снять фото или видео, например для фото профиля или вложения в чат, или отсканировать код для входа в дашборд."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sağlık paylaşımını açtığınızda Conduit seçtiğiniz kategorileri okur ve ajanınızın sağlığınızla ilgili soruları yanıtlayabilmesi için bunları doğrudan kendi Hermes sunucunuza gönderir. Conduit'in geliştiricisine hiçbir şey gitmez."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit, kamerayı yalnızca profil resminiz veya bir sohbet eki gibi bir fotoğraf ya da video çekmeyi veya bir panelin giriş kodunu taramayı seçtiğinizde kullanır."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开启“健康”共享后，Conduit 会读取你选择的类别，并将其直接发送到你自己的 Hermes 服务器，让你的代理能够回答有关你健康状况的问题。任何数据都不会发送给 Conduit 的开发者。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅当你选择拍照或录像（例如用作头像或聊天附件）或扫描仪表板的登录码时，Conduit 才会使用相机。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟「健康」分享後，Conduit 會讀取你選擇的類別，並直接傳送到你自己的 Hermes 伺服器，讓你的代理能回答有關你健康狀況的問題。任何資料都不會傳送給 Conduit 的開發者。"
-          }
-        }
-      }
-    },
-    "NSHealthUpdateUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit schreibt nie in Apple Health. Es liest nur die Kategorien, die du mit deinem Hermes-Server teilen möchtest."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit never writes to Apple Health. It only reads the categories you choose to share with your Hermes server."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit nunca escribe en Salud. Solo lee las categorías que elijas compartir con tu servidor Hermes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit n'écrit jamais dans Santé. Il lit uniquement les catégories que vous choisissez de partager avec votre serveur Hermes."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit tidak pernah menulis ke Kesehatan. Conduit hanya membaca kategori yang Anda pilih untuk dibagikan dengan server Hermes Anda."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit non scrive mai in Salute. Legge solo le categorie che scegli di condividere con il tuo server Hermes."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduitがヘルスケアにデータを書き込むことはありません。Hermesサーバと共有するために選択したカテゴリを読み取るだけです。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit은 Apple 건강에 데이터를 기록하지 않아요. Hermes 서버와 공유하도록 선택한 카테고리만 읽어요."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit nigdy nie zapisuje danych w aplikacji Zdrowie. Odczytuje tylko kategorie, które zdecydujesz się udostępnić swojemu serwerowi Hermes."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Conduit nunca grava dados no app Saúde. Ele apenas lê as categorias que você escolher compartilhar com o seu servidor Hermes."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit никогда не записывает данные в «Здоровье». Он только считывает категории, которыми вы решили поделиться со своим сервером Hermes."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit, Apple Sağlık'a hiçbir zaman veri yazmaz. Yalnızca Hermes sunucunuzla paylaşmayı seçtiğiniz kategorileri okur."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 绝不会向“健康”写入数据。它只会读取你选择与 Hermes 服务器共享的类别。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 絕不會寫入「健康」。它只會讀取你選擇與 Hermes 伺服器分享的類別。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有在你選擇拍照或錄影（例如用於個人照片或聊天附件）或掃描儀表板的登入碼時，Conduit 才會使用相機。"
           }
         }
       }
     },
-    "NSMicrophoneUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit verwendet das Mikrofon für Sprachunterhaltungen, Aktivierungsphrasen im Vordergrund und den Ton von Videos, die du für einen Chat aufnimmst."
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit verwendet Face ID, um gespeicherte Hermes-Zugangsdaten zu entsperren."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit uses the microphone for voice conversations, foreground wake phrases, and the sound of videos you record for a chat."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit uses Face ID to unlock saved Hermes credentials."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit usa el micrófono para las conversaciones de voz, las frases de activación en primer plano y el sonido de los vídeos que grabas para un chat."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit usa Face ID para desbloquear las credenciales de Hermes guardadas."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit utilise le micro pour les conversations vocales, les phrases d'activation au premier plan et le son des vidéos que vous enregistrez pour une discussion."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit utilise Face ID pour déverrouiller les identifiants Hermes enregistrés."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit menggunakan mikrofon untuk percakapan suara, frasa pemicu saat app terbuka, dan suara video yang Anda rekam untuk obrolan."
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit menggunakan Face ID untuk membuka kredensial Hermes yang tersimpan."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit usa il microfono per le conversazioni vocali, per le frasi di attivazione in primo piano e per l'audio dei video che registri per una chat."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit usa Face ID per sbloccare le credenziali Hermes salvate."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduitは、音声会話、フォアグラウンドでのウェイクフレーズ、チャット用に撮るビデオの音声にマイクを使用します。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduitは、保存されたHermesの認証情報のロックを解除するためにFace IDを使用します。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit은 음성 대화, 포그라운드 호출어 감지, 채팅용으로 찍는 동영상의 소리에 마이크를 사용해요."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit은 저장된 Hermes 자격 증명을 잠금 해제하는 데 Face ID를 사용해요."
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit używa mikrofonu do rozmów głosowych, fraz aktywujących, gdy aplikacja jest na pierwszym planie, oraz dźwięku filmów nagrywanych do czatu."
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit używa Face ID do odblokowywania zapisanych danych logowania Hermes."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Conduit usa o microfone para conversas por voz, frases de ativação em primeiro plano e o som dos vídeos que você grava para um chat."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit usa o Face ID para desbloquear as credenciais salvas do Hermes."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit использует микрофон для голосовых разговоров, распознавания фраз активации, пока приложение открыто, и звука видео, которые вы снимаете для чата."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit использует Face ID, чтобы разблокировать сохранённые учётные данные Hermes."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit, mikrofonu sesli konuşmalar, uygulama açıkken uyandırma ifadeleri ve bir sohbet için çektiğiniz videoların sesi için kullanır."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit, kayıtlı Hermes kimlik bilgilerinin kilidini açmak için Face ID'yi kullanır."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 在语音对话、前台唤醒词以及你为聊天录制的视频声音中使用麦克风。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 使用面容 ID 解锁已保存的 Hermes 凭据。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 會將麥克風用於語音對話、App 在前景時偵測喚醒詞，以及你為聊天錄製的影片聲音。"
-          }
-        }
-      }
-    },
-    "NSMotionUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn du den iPhone-Status teilst, teilt Conduit deinem eigenen Hermes-Server mit, ob du gehst, fährst oder stillstehst, damit dein Agent einen guten Moment wählen kann, um dich zu erreichen. Nichts davon geht an den Entwickler von Conduit."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When you share phone status, Conduit tells your own Hermes server whether you're walking, driving or still, so your agent can choose a good moment to reach you. Nothing goes to Conduit's developer."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuando compartes el estado del iPhone, Conduit le indica a tu propio servidor Hermes si estás caminando, conduciendo o quieto, para que tu agente pueda elegir un buen momento para contactarte. Nada se envía al desarrollador de Conduit."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lorsque vous partagez l'état de votre iPhone, Conduit indique à votre propre serveur Hermes si vous marchez, conduisez ou êtes immobile, pour que votre agent puisse choisir le bon moment pour vous joindre. Rien n'est envoyé au développeur de Conduit."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saat Anda membagikan status iPhone, Conduit memberi tahu server Hermes Anda sendiri apakah Anda sedang berjalan, berkendara, atau diam, agar agen Anda dapat memilih waktu yang tepat untuk menghubungi Anda. Tidak ada yang dikirim ke developer Conduit."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando condividi lo stato dell'iPhone, Conduit comunica al tuo server Hermes se stai camminando, guidando o sei fermo, così il tuo agente può scegliere il momento giusto per contattarti. Nulla viene inviato allo sviluppatore di Conduit."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhoneの状態を共有すると、Conduitはあなたが歩いているか、運転中か、静止しているかをあなた自身のHermesサーバに伝え、エージェントが連絡に適したタイミングを選べるようにします。Conduitの開発者には何も送信されません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhone 상태를 공유하면 Conduit이 걷는 중인지, 운전 중인지, 가만히 있는지를 사용자의 Hermes 서버에 알려 에이전트가 연락하기 좋은 때를 고를 수 있게 해요. Conduit 개발자에게는 아무것도 전송되지 않아요."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gdy udostępniasz stan iPhone’a, Conduit informuje Twój własny serwer Hermes, czy idziesz, jedziesz, czy się nie ruszasz, aby agent mógł wybrać dobry moment na kontakt. Nic nie trafia do dewelopera Conduit."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando você compartilha o estado do iPhone, o Conduit informa ao seu próprio servidor Hermes se você está andando, dirigindo ou parado, para que seu agente possa escolher um bom momento para falar com você. Nada é enviado ao desenvolvedor do Conduit."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Когда вы делитесь состоянием iPhone, Conduit сообщает вашему собственному серверу Hermes, идёте ли вы, едете или находитесь на месте, чтобы агент мог выбрать удачный момент, чтобы связаться с вами. Разработчику Conduit ничего не передаётся."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhone durumunu paylaştığınızda Conduit, ajanınızın size ulaşmak için uygun bir an seçebilmesi amacıyla yürüyor, araç kullanıyor ya da hareketsiz olup olmadığınızı kendi Hermes sunucunuza bildirir. Conduit'in geliştiricisine hiçbir şey gitmez."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当你共享 iPhone 状态时，Conduit 会告诉你自己的 Hermes 服务器你是在步行、驾驶还是静止，以便你的代理挑选合适的时机联系你。不会向 Conduit 的开发者发送任何内容。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "當你分享 iPhone 狀態時，Conduit 會告訴你自己的 Hermes 伺服器你正在步行、開車還是靜止，讓你的代理挑選適合的時機聯絡你。不會傳送任何內容給 Conduit 的開發者。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 會使用 Face ID 解鎖已儲存的 Hermes 認證資訊。"
           }
         }
       }
     },
-    "NSPhotoLibraryAddUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit sichert Bilder und Videos aus deinen Chats in „Fotos“, wenn du im Teilen-Menü „Bild sichern“ oder „Video sichern“ wählst."
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du das Teilen von Health-Daten einschaltest, liest Conduit die von dir gewählten Kategorien und sendet sie direkt an deinen eigenen Hermes-Server, damit dein Agent Fragen zu deiner Gesundheit beantworten kann. Nichts davon geht an den Entwickler von Conduit."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit saves images and videos from your chats to Photos when you choose Save in the share sheet."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you turn on Health sharing, Conduit reads the categories you choose and sends them directly to your own Hermes server so your agent can answer questions about your health. Nothing goes to Conduit's developer."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit guarda en Fotos las imágenes y los videos de tus chats cuando eliges «Guardar» en el menú Compartir."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando activas la opción de compartir datos de Salud, Conduit lee las categorías que elijas y las envía directamente a tu propio servidor Hermes para que tu agente pueda responder preguntas sobre tu salud. Nada se envía al desarrollador de Conduit."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit enregistre les images et vidéos de vos discussions dans Photos lorsque vous choisissez Enregistrer dans le menu de partage."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lorsque vous activez le partage Santé, Conduit lit les catégories que vous choisissez et les envoie directement à votre propre serveur Hermes pour que votre agent puisse répondre à des questions sur votre santé. Rien n'est envoyé au développeur de Conduit."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit menyimpan gambar dan video dari obrolan Anda ke Foto saat Anda memilih Simpan di lembar bagikan."
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat Anda menyalakan berbagi Kesehatan, Conduit membaca kategori yang Anda pilih dan mengirimkannya langsung ke server Hermes Anda sendiri agar agen Anda dapat menjawab pertanyaan tentang kesehatan Anda. Tidak ada yang dikirim ke developer Conduit."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit salva in Foto le immagini e i video delle tue chat quando scegli Salva nel menu di condivisione."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando attivi la condivisione di Salute, Conduit legge le categorie che scegli e le invia direttamente al tuo server Hermes, così il tuo agente può rispondere a domande sulla tua salute. Nulla viene inviato allo sviluppatore di Conduit."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "共有シートで「保存」を選ぶと、Conduitはチャット内の画像やビデオを「写真」に保存します。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヘルスケアの共有をオンにすると、Conduitは選択したカテゴリを読み取り、エージェントがあなたの健康に関する質問に答えられるよう、あなた自身のHermesサーバに直接送信します。Conduitの開発者に送られることはありません。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "공유 시트에서 ‘저장’을 선택하면 Conduit이 채팅의 이미지와 비디오를 사진 앱에 저장해요."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건강 공유를 켜면 Conduit은 사용자가 선택한 카테고리를 읽고, 에이전트가 건강에 관한 질문에 답할 수 있도록 사용자의 Hermes 서버로 직접 보내요. Conduit 개발자에게는 아무것도 전송되지 않아요."
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit zachowuje obrazki i wideo z czatów w aplikacji Zdjęcia, gdy wybierzesz „Zachowaj” w arkuszu udostępniania."
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy włączysz udostępnianie danych z aplikacji Zdrowie, Conduit odczyta wybrane przez Ciebie kategorie i wyśle je bezpośrednio na Twój własny serwer Hermes, aby Twój agent mógł odpowiadać na pytania o Twoje zdrowie. Nic nie trafia do dewelopera Conduit."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Conduit salva imagens e vídeos dos seus chats em Fotos quando você escolhe Salvar no menu Compartilhar."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando você ativa o compartilhamento do app Saúde, o Conduit lê as categorias que você escolher e as envia diretamente para o seu próprio servidor Hermes para que seu agente possa responder perguntas sobre sua saúde. Nada é enviado ao desenvolvedor do Conduit."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit сохраняет фото и видео из ваших чатов в «Фото», когда вы выбираете «Сохранить» в меню «Поделиться»."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда вы включаете отправку данных «Здоровья», Conduit считывает выбранные вами категории и отправляет их напрямую на ваш собственный сервер Hermes, чтобы ваш агент мог отвечать на вопросы о вашем здоровье. Разработчику Conduit ничего не передаётся."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit, paylaşma sayfasında Kaydet'i seçtiğinizde sohbetlerinizdeki görüntüleri ve videoları Fotoğraflar'a kaydeder."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlık paylaşımını açtığınızda Conduit seçtiğiniz kategorileri okur ve ajanınızın sağlığınızla ilgili soruları yanıtlayabilmesi için bunları doğrudan kendi Hermes sunucunuza gönderir. Conduit'in geliştiricisine hiçbir şey gitmez."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当你在分享菜单中选择存储时，Conduit 会将聊天中的图片和视频保存到“照片”。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启“健康”共享后，Conduit 会读取你选择的类别，并将其直接发送到你自己的 Hermes 服务器，让你的代理能够回答有关你健康状况的问题。任何数据都不会发送给 Conduit 的开发者。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "當你在分享表單中選擇「儲存」時，Conduit 會將聊天中的影像和影片儲存到「照片」。"
-          }
-        }
-      }
-    },
-    "NSPhotoLibraryUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn du deine Fotos mit Hermes teilst, beschreibt Conduit sie auf diesem iPhone und sendet nur die Beschreibungen an deinen eigenen Hermes-Server; ein Foto selbst geht nur, wenn du auf seiner Karte auf „Senden“ tippst. Conduit sichert damit auch Bilder in deinem Hermes-Album. Nichts geht an den Entwickler von Conduit."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When you share your photos with Hermes, Conduit describes them on this iPhone and sends only the descriptions to your own Hermes server; a photo itself goes only when you tap Send on its card. Conduit also uses it to save pictures to your Hermes album. Nothing goes to Conduit's developer."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuando compartes tus fotos con Hermes, Conduit las describe en este iPhone y solo envía las descripciones a tu propio servidor de Hermes; una foto solo se envía cuando tocas Enviar en su tarjeta. Conduit también lo usa para guardar imágenes en tu álbum Hermes. Nada va al desarrollador de Conduit."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quand vous partagez vos photos avec Hermes, Conduit les décrit sur cet iPhone et n’envoie que les descriptions à votre propre serveur Hermes ; une photo n’est envoyée que si vous touchez Envoyer sur sa carte. Conduit s’en sert aussi pour enregistrer des images dans votre album Hermes. Rien n’est envoyé au développeur de Conduit."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saat Anda membagikan foto dengan Hermes, Conduit mendeskripsikannya di iPhone ini dan hanya mengirim deskripsinya ke server Hermes Anda sendiri; foto itu sendiri hanya dikirim saat Anda mengetuk Kirim di kartunya. Conduit juga memakainya untuk menyimpan gambar ke album Hermes Anda. Tidak ada yang dikirim ke pengembang Conduit."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando condividi le tue foto con Hermes, Conduit le descrive su questo iPhone e invia solo le descrizioni al tuo server Hermes; una foto viene inviata solo quando tocchi Invia sulla sua scheda. Conduit lo usa anche per salvare immagini nel tuo album Hermes. Niente va allo sviluppatore di Conduit."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "写真をHermesと共有すると、ConduitはこのiPhone上で写真を説明し、その説明だけをあなた自身のHermesサーバに送ります。写真そのものは、カードで「送信」をタップしたときだけ送られます。ConduitはHermesアルバムへの画像の保存にも使います。Conduitの開発者には何も送られません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사진을 Hermes와 공유하면 Conduit이 이 iPhone에서 사진을 설명하고 그 설명만 내 Hermes 서버로 보내요. 사진 자체는 카드에서 보내기를 탭할 때만 전송돼요. Conduit은 Hermes 앨범에 사진을 저장할 때도 이 권한을 사용해요. Conduit 개발자에게는 아무것도 전송되지 않아요."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gdy udostępniasz zdjęcia Hermesowi, Conduit opisuje je na tym iPhonie i wysyła tylko opisy na Twój własny serwer Hermes; samo zdjęcie trafia tam tylko po stuknięciu Wyślij na jego karcie. Conduit używa tego też do zapisywania obrazów w albumie Hermes. Nic nie trafia do twórcy Conduit."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando você compartilha suas fotos com o Hermes, o Conduit as descreve neste iPhone e envia só as descrições para o seu próprio servidor do Hermes; uma foto só vai quando você toca em Enviar no cartão dela. O Conduit também usa isso para salvar imagens no seu álbum Hermes. Nada vai para o desenvolvedor do Conduit."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Когда вы делитесь фото с Hermes, Conduit описывает их на этом iPhone и отправляет на ваш собственный сервер Hermes только описания; само фото уходит, только если вы нажмёте «Отправить» на его карточке. Conduit также использует это, чтобы сохранять изображения в альбом Hermes. Разработчику Conduit ничего не передаётся."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotoğraflarınızı Hermes ile paylaştığınızda Conduit onları bu iPhone'da tanımlar ve yalnızca tanımları kendi Hermes sunucunuza gönderir; fotoğrafın kendisi yalnızca kartında Gönder'e dokunduğunuzda gider. Conduit bunu resimleri Hermes albümünüze kaydetmek için de kullanır. Conduit'in geliştiricisine hiçbir şey gitmez."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当你与 Hermes 共享照片时，Conduit 会在这台 iPhone 上描述照片，并只将描述发送到你自己的 Hermes 服务器；只有你在卡片上轻点“发送”时，照片本身才会发送。Conduit 也用它将图片存储到你的 Hermes 相簿。不会向 Conduit 的开发者发送任何内容。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "當你與 Hermes 分享照片時，Conduit 會在這部 iPhone 上描述照片，並只將描述傳送到你自己的 Hermes 伺服器；只有你在卡片上點一下「傳送」時，照片本身才會傳送。Conduit 也用它將圖片儲存到你的 Hermes 相簿。不會向 Conduit 的開發者傳送任何內容。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟「健康」分享後，Conduit 會讀取你選擇的類別，並直接傳送到你自己的 Hermes 伺服器，讓你的代理能回答有關你健康狀況的問題。任何資料都不會傳送給 Conduit 的開發者。"
           }
         }
       }
     },
-    "NSRemindersFullAccessUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn du Erinnerungen teilst, sendet Conduit die von dir gewählten Listen an deinen eigenen Hermes-Server, damit dein Agent sieht, was darauf steht, und fügt Erinnerungen hinzu oder erledigt sie, wenn du zustimmst. Nichts davon geht an den Entwickler von Conduit."
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit schreibt nie in Apple Health. Es liest nur die Kategorien, die du mit deinem Hermes-Server teilen möchtest."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When you share reminders, Conduit sends the lists you choose to your own Hermes server so your agent can see what's on them, and adds or completes reminders when you approve them. Nothing goes to Conduit's developer."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit never writes to Apple Health. It only reads the categories you choose to share with your Hermes server."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuando compartes recordatorios, Conduit envía las listas que elijas a tu propio servidor Hermes para que tu agente pueda ver lo que contienen, y añade o completa recordatorios cuando los apruebas. Nada se envía al desarrollador de Conduit."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit nunca escribe en Salud. Solo lee las categorías que elijas compartir con tu servidor Hermes."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lorsque vous partagez vos rappels, Conduit envoie les listes que vous choisissez à votre propre serveur Hermes pour que votre agent puisse voir leur contenu, et ajoute ou termine des rappels lorsque vous les approuvez. Rien n'est envoyé au développeur de Conduit."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit n'écrit jamais dans Santé. Il lit uniquement les catégories que vous choisissez de partager avec votre serveur Hermes."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saat Anda membagikan pengingat, Conduit mengirim daftar yang Anda pilih ke server Hermes Anda sendiri agar agen Anda dapat melihat isinya, serta menambahkan atau menyelesaikan pengingat saat Anda menyetujuinya. Tidak ada yang dikirim ke developer Conduit."
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit tidak pernah menulis ke Kesehatan. Conduit hanya membaca kategori yang Anda pilih untuk dibagikan dengan server Hermes Anda."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando condividi i promemoria, Conduit invia gli elenchi che scegli al tuo server Hermes per permettere al tuo agente di vederne il contenuto, e aggiunge o completa promemoria quando li approvi. Nulla viene inviato allo sviluppatore di Conduit."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit non scrive mai in Salute. Legge solo le categorie che scegli di condividere con il tuo server Hermes."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "リマインダーを共有すると、Conduitは選択したリストをあなた自身のHermesサーバに送信し、エージェントがその内容を確認できるようにします。また、あなたが承認したリマインダーを追加または完了にします。Conduitの開発者には何も送信されません。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduitがヘルスケアにデータを書き込むことはありません。Hermesサーバと共有するために選択したカテゴリを読み取るだけです。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "미리 알림을 공유하면 Conduit이 선택한 목록을 사용자의 Hermes 서버로 보내 에이전트가 내용을 볼 수 있게 하고, 승인한 미리 알림을 추가하거나 완료해요. Conduit 개발자에게는 아무것도 전송되지 않아요."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit은 Apple 건강에 데이터를 기록하지 않아요. Hermes 서버와 공유하도록 선택한 카테고리만 읽어요."
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gdy udostępniasz przypomnienia, Conduit wysyła wybrane listy na Twój własny serwer Hermes, aby agent widział, co na nich jest, oraz dodaje lub oznacza przypomnienia jako wykonane, gdy je zatwierdzisz. Nic nie trafia do dewelopera Conduit."
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit nigdy nie zapisuje danych w aplikacji Zdrowie. Odczytuje tylko kategorie, które zdecydujesz się udostępnić swojemu serwerowi Hermes."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando você compartilha lembretes, o Conduit envia as listas que você escolher para o seu próprio servidor Hermes para que seu agente possa ver o que há nelas, e adiciona ou conclui lembretes quando você os aprova. Nada é enviado ao desenvolvedor do Conduit."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit nunca grava dados no app Saúde. Ele apenas lê as categorias que você escolher compartilhar com o seu servidor Hermes."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Когда вы делитесь напоминаниями, Conduit отправляет выбранные списки на ваш собственный сервер Hermes, чтобы агент видел их содержимое, а также добавляет или завершает напоминания, когда вы это одобряете. Разработчику Conduit ничего не передаётся."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit никогда не записывает данные в «Здоровье». Он только считывает категории, которыми вы решили поделиться со своим сервером Hermes."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anımsatıcılarınızı paylaştığınızda Conduit, ajanınızın içeriklerini görebilmesi için seçtiğiniz listeleri kendi Hermes sunucunuza gönderir ve onayladığınız anımsatıcıları ekler veya tamamlar. Conduit'in geliştiricisine hiçbir şey gitmez."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit, Apple Sağlık'a hiçbir zaman veri yazmaz. Yalnızca Hermes sunucunuzla paylaşmayı seçtiğiniz kategorileri okur."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当你共享提醒事项时，Conduit 会将你选择的列表发送到你自己的 Hermes 服务器，以便你的代理查看其中的内容，并在你批准后添加或完成提醒事项。不会向 Conduit 的开发者发送任何内容。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 绝不会向“健康”写入数据。它只会读取你选择与 Hermes 服务器共享的类别。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "當你分享提醒事項時，Conduit 會將你選擇的列表傳送到你自己的 Hermes 伺服器，讓你的代理查看其中的內容，並在你核准後加入或完成提醒事項。不會傳送任何內容給 Conduit 的開發者。"
-          }
-        }
-      }
-    },
-    "NSSpeechRecognitionUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit verwendet die Apple-Spracherkennung, um deine Sprache in Text umzuwandeln. Sprachunterhaltungen und Aktivierungsphrasen werden immer auf deinem iPhone erkannt. Diktate ebenfalls, wenn deine Sprache das unterstützt; andernfalls kann Apple dein Diktat auf seinen Servern verarbeiten."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit uses Apple speech recognition to turn your voice into text. Voice conversations and wake phrases are always recognized on your iPhone. Dictation is too when your language supports it; otherwise Apple may process your dictation on its servers."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit usa el reconocimiento de voz de Apple para convertir tu voz en texto. Las conversaciones de voz y las frases de activación siempre se reconocen en tu iPhone. El dictado también, si tu idioma lo admite; si no, Apple puede procesar tu dictado en sus servidores."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit utilise la reconnaissance vocale d'Apple pour transformer votre voix en texte. Les conversations vocales et les phrases d'activation sont toujours reconnues sur votre iPhone. La dictée aussi lorsque votre langue le permet ; sinon, Apple peut traiter votre dictée sur ses serveurs."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit menggunakan pengenalan ucapan Apple untuk mengubah suara Anda menjadi teks. Percakapan suara dan frasa pemicu selalu dikenali di iPhone Anda. Dikte juga, jika bahasa Anda mendukungnya; jika tidak, Apple dapat memproses dikte Anda di servernya."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit usa il riconoscimento vocale di Apple per trasformare la tua voce in testo. Le conversazioni vocali e le frasi di attivazione vengono sempre riconosciute sul tuo iPhone. Anche la dettatura, quando la tua lingua lo consente; altrimenti Apple può elaborare la tua dettatura sui propri server."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ConduitはAppleの音声認識を使って、話した内容をテキストに変換します。音声会話とウェイクフレーズは常にiPhone上で認識されます。音声入力も言語が対応していればiPhone上で処理され、対応していない場合はAppleのサーバで処理されることがあります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit은 Apple 음성 인식을 사용해 음성을 텍스트로 변환해요. 음성 대화와 호출 문구는 항상 iPhone에서 인식돼요. 받아쓰기도 언어가 지원하면 iPhone에서 처리되고, 그렇지 않으면 Apple 서버에서 처리될 수 있어요."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit używa rozpoznawania mowy Apple, aby zamieniać Twój głos na tekst. Rozmowy głosowe i frazy aktywujące są zawsze rozpoznawane na Twoim iPhonie. Dyktowanie również, gdy Twój język to obsługuje; w przeciwnym razie Apple może przetwarzać Twoje dyktowanie na swoich serwerach."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Conduit usa o reconhecimento de fala da Apple para transformar sua voz em texto. Conversas por voz e frases de ativação são sempre reconhecidas no seu iPhone. O ditado também, quando seu idioma permite; caso contrário, a Apple pode processar seu ditado nos servidores dela."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit использует распознавание речи Apple, чтобы преобразовывать ваш голос в текст. Голосовые разговоры и фразы активации всегда распознаются на вашем iPhone. Диктовка тоже, если ваш язык это поддерживает; иначе Apple может обрабатывать вашу диктовку на своих серверах."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit, sesinizi metne dönüştürmek için Apple konuşma tanımayı kullanır. Sesli konuşmalar ve uyandırma ifadeleri her zaman iPhone'unuzda tanınır. Dikte de diliniz destekliyorsa iPhone'unuzda tanınır; aksi takdirde Apple diktenizi kendi sunucularında işleyebilir."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 使用 Apple 语音识别将你的语音转换为文字。语音对话和唤醒短语始终在你的 iPhone 上识别。如果你的语言支持，听写也会在 iPhone 上进行；否则 Apple 可能会在其服务器上处理你的听写内容。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 會使用 Apple 語音辨識將你的語音轉換為文字。語音對話和喚醒詞一律在你的 iPhone 上辨識。如果你的語言支援，聽寫也會在 iPhone 上進行；否則 Apple 可能會在其伺服器上處理你的聽寫內容。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 絕不會寫入「健康」。它只會讀取你選擇與 Hermes 伺服器分享的類別。"
           }
         }
       }
     },
-    "NSLocalNetworkUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit verbindet sich mit deinem eigenen Hermes-Server, wenn er in deinem Heim- oder lokalen Netzwerk ist. Nichts davon geht an den Entwickler von Conduit."
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit verwendet das Mikrofon für Sprachunterhaltungen, Aktivierungsphrasen im Vordergrund und den Ton von Videos, die du für einen Chat aufnimmst."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit connects to your own Hermes server when it is on your home or local network. Nothing goes to Conduit's developer."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit uses the microphone for voice conversations, foreground wake phrases, and the sound of videos you record for a chat."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit se conecta a tu propio servidor de Hermes cuando está en tu red doméstica o local. Nada se envía al desarrollador de Conduit."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit usa el micrófono para las conversaciones de voz, las frases de activación en primer plano y el sonido de los vídeos que grabas para un chat."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit se connecte à votre propre serveur Hermes lorsqu'il est sur votre réseau domestique ou local. Rien n'est envoyé au développeur de Conduit."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit utilise le micro pour les conversations vocales, les phrases d'activation au premier plan et le son des vidéos que vous enregistrez pour une discussion."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit terhubung ke server Hermes Anda sendiri saat server itu berada di jaringan rumah atau lokal Anda. Tidak ada yang dikirim ke developer Conduit."
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit menggunakan mikrofon untuk percakapan suara, frasa pemicu saat app terbuka, dan suara video yang Anda rekam untuk obrolan."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit si connette al tuo server Hermes quando è sulla tua rete domestica o locale. Nulla viene inviato allo sviluppatore di Conduit."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit usa il microfono per le conversazioni vocali, per le frasi di attivazione in primo piano e per l'audio dei video che registri per una chat."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduitは、あなた自身のHermesサーバが家庭内ネットワークまたはローカルネットワーク上にある場合、そのサーバに接続します。Conduitの開発者には何も送信されません。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduitは、音声会話、フォアグラウンドでのウェイクフレーズ、チャット用に撮るビデオの音声にマイクを使用します。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사용자의 Hermes 서버가 가정 또는 로컬 네트워크에 있으면 Conduit이 그 서버에 연결해요. Conduit 개발자에게는 아무것도 전송되지 않아요."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit은 음성 대화, 포그라운드 호출어 감지, 채팅용으로 찍는 동영상의 소리에 마이크를 사용해요."
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit łączy się z Twoim własnym serwerem Hermes, gdy jest on w Twojej sieci domowej lub lokalnej. Nic nie trafia do dewelopera Conduit."
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit używa mikrofonu do rozmów głosowych, fraz aktywujących, gdy aplikacja jest na pierwszym planie, oraz dźwięku filmów nagrywanych do czatu."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Conduit se conecta ao seu próprio servidor Hermes quando ele está na sua rede doméstica ou local. Nada é enviado ao desenvolvedor do Conduit."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit usa o microfone para conversas por voz, frases de ativação em primeiro plano e o som dos vídeos que você grava para um chat."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit подключается к вашему собственному серверу Hermes, когда он находится в вашей домашней или локальной сети. Разработчику Conduit ничего не передаётся."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit использует микрофон для голосовых разговоров, распознавания фраз активации, пока приложение открыто, и звука видео, которые вы снимаете для чата."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit, kendi Hermes sunucunuz ev veya yerel ağınızda olduğunda ona bağlanır. Conduit'in geliştiricisine hiçbir şey gitmez."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit, mikrofonu sesli konuşmalar, uygulama açıkken uyandırma ifadeleri ve bir sohbet için çektiğiniz videoların sesi için kullanır."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当你自己的 Hermes 服务器位于家庭或本地网络中时，Conduit 会连接它。不会向 Conduit 的开发者发送任何内容。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 在语音对话、前台唤醒词以及你为聊天录制的视频声音中使用麦克风。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "當你自己的 Hermes 伺服器位於家用或區域網路中時，Conduit 會連線到它。不會傳送任何內容給 Conduit 的開發者。"
-          }
-        }
-      }
-    },
-    "NSLocationAlwaysAndWhenInUseUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn du die Freigabe im Hintergrund einschaltest, teilt Conduit deinem eigenen Hermes-Server mit, wann du deine gespeicherten Orte erreichst oder verlässt und wo du bist, wenn dein Agent fragt, in der gewählten Genauigkeit. Nichts geht an Conduits Entwickler."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When you turn on background sharing, Conduit tells your own Hermes server when you arrive at or leave your saved places, and where you are when your agent asks, at the detail you choose. Nothing goes to Conduit's developer."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuando activas compartir en segundo plano, Conduit avisa a tu propio servidor de Hermes cuando llegas a tus lugares guardados o sales de ellos, y de dónde estás cuando tu agente lo pregunta, con el detalle que elijas. Nada va al desarrollador de Conduit."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quand vous activez le partage en arrière-plan, Conduit indique à votre propre serveur Hermes quand vous arrivez à vos lieux enregistrés ou les quittez, et où vous êtes quand votre agent le demande, au niveau de détail choisi. Rien n'est envoyé au développeur de Conduit."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saat kamu menyalakan berbagi di latar belakang, Conduit memberi tahu server Hermes milikmu sendiri saat kamu tiba di atau pergi dari tempat tersimpanmu, dan di mana kamu berada saat agenmu bertanya, dengan tingkat detail pilihanmu. Tidak ada yang dikirim ke pengembang Conduit."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando attivi la condivisione in background, Conduit comunica al tuo server Hermes quando arrivi ai tuoi luoghi salvati o li lasci, e dove ti trovi quando il tuo agente lo chiede, con il dettaglio che scegli. Nulla va allo sviluppatore di Conduit."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "バックグラウンドでの共有をオンにすると、保存した場所への到着や出発、そしてエージェントが尋ねたときの現在地を、選んだ詳細度でConduitがあなた自身のHermesサーバに伝えます。Conduitの開発者には何も送信されません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "백그라운드 공유를 켜면 Conduit가 저장된 장소에 도착하거나 떠날 때, 그리고 에이전트가 물을 때 현재 위치를 선택한 상세도로 사용자의 Hermes 서버에 알립니다. Conduit 개발자에게는 아무것도 전송되지 않습니다."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gdy włączysz udostępnianie w tle, Conduit informuje twój własny serwer Hermes, kiedy przyjeżdżasz do zapisanych miejsc lub je opuszczasz oraz gdzie jesteś, gdy agent pyta, z wybraną dokładnością. Nic nie trafia do twórcy Conduit."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando você ativa o compartilhamento em segundo plano, o Conduit informa ao seu próprio servidor Hermes quando você chega aos seus lugares salvos ou sai deles, e onde você está quando seu agente pergunta, no detalhe que você escolher. Nada vai para o desenvolvedor do Conduit."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Когда вы включаете передачу в фоне, Conduit сообщает вашему собственному серверу Hermes, когда вы прибываете в сохранённые места или покидаете их, а также где вы, когда агент спрашивает, с выбранной точностью. Разработчику Conduit ничего не передаётся."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arka planda paylaşımı açtığında Conduit, kayıtlı yerlerine vardığında veya oradan ayrıldığında ve ajanın sorduğunda nerede olduğunu, seçtiğin ayrıntı düzeyinde kendi Hermes sunucuna bildirir. Conduit'in geliştiricisine hiçbir şey gitmez."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开启后台共享后，Conduit 会按你选择的详细程度，告诉你自己的 Hermes 服务器你何时到达或离开已保存的地点，以及智能体询问时你在哪里。不会向 Conduit 的开发者发送任何内容。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟背景分享後，Conduit 會依你選擇的詳細程度，告訴你自己的 Hermes 伺服器你何時抵達或離開已儲存的地點，以及代理詢問時你在哪裡。不會傳送任何內容給 Conduit 的開發者。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 會將麥克風用於語音對話、App 在前景時偵測喚醒詞，以及你為聊天錄製的影片聲音。"
           }
         }
       }
     },
-    "NSLocationWhenInUseUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn du die Standortfreigabe einschaltest, sendet Conduit deinen Standort an deinen eigenen Hermes-Server, wenn du eine Nachricht sendest oder mit Hermes sprichst, damit dein Agent Fragen dazu beantworten kann, wo du bist. Nichts geht an Conduits Entwickler."
+    "NSMotionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du den iPhone-Status teilst, teilt Conduit deinem eigenen Hermes-Server mit, ob du gehst, fährst oder stillstehst, damit dein Agent einen guten Moment wählen kann, um dich zu erreichen. Nichts davon geht an den Entwickler von Conduit."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When you turn on location sharing, Conduit sends your location to your own Hermes server as you send a message or talk to Hermes, so your agent can answer questions about where you are. Nothing goes to Conduit's developer."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you share phone status, Conduit tells your own Hermes server whether you're walking, driving or still, so your agent can choose a good moment to reach you. Nothing goes to Conduit's developer."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuando activas compartir la ubicación, Conduit envía tu ubicación a tu propio servidor de Hermes al enviar un mensaje o hablar con Hermes, para que tu agente pueda responder preguntas sobre dónde estás. Nada va al desarrollador de Conduit."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando compartes el estado del iPhone, Conduit le indica a tu propio servidor Hermes si estás caminando, conduciendo o quieto, para que tu agente pueda elegir un buen momento para contactarte. Nada se envía al desarrollador de Conduit."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quand vous activez le partage de la position, Conduit envoie votre position à votre propre serveur Hermes lorsque vous envoyez un message ou parlez à Hermes, pour que votre agent puisse répondre aux questions sur l'endroit où vous êtes. Rien n'est envoyé au développeur de Conduit."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lorsque vous partagez l'état de votre iPhone, Conduit indique à votre propre serveur Hermes si vous marchez, conduisez ou êtes immobile, pour que votre agent puisse choisir le bon moment pour vous joindre. Rien n'est envoyé au développeur de Conduit."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saat kamu menyalakan berbagi lokasi, Conduit mengirim lokasimu ke server Hermes milikmu sendiri saat kamu mengirim pesan atau berbicara dengan Hermes, agar agenmu dapat menjawab pertanyaan tentang di mana kamu berada. Tidak ada yang dikirim ke pengembang Conduit."
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat Anda membagikan status iPhone, Conduit memberi tahu server Hermes Anda sendiri apakah Anda sedang berjalan, berkendara, atau diam, agar agen Anda dapat memilih waktu yang tepat untuk menghubungi Anda. Tidak ada yang dikirim ke developer Conduit."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando attivi la condivisione della posizione, Conduit invia la tua posizione al tuo server Hermes quando invii un messaggio o parli con Hermes, così il tuo agente può rispondere a domande su dove ti trovi. Nulla va allo sviluppatore di Conduit."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando condividi lo stato dell'iPhone, Conduit comunica al tuo server Hermes se stai camminando, guidando o sei fermo, così il tuo agente può scegliere il momento giusto per contattarti. Nulla viene inviato allo sviluppatore di Conduit."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "位置情報の共有をオンにすると、メッセージを送信したりHermesと話したりするときに、Conduitがあなた自身のHermesサーバへ位置情報を送信し、エージェントが現在地に関する質問に答えられるようになります。Conduitの開発者には何も送信されません。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneの状態を共有すると、Conduitはあなたが歩いているか、運転中か、静止しているかをあなた自身のHermesサーバに伝え、エージェントが連絡に適したタイミングを選べるようにします。Conduitの開発者には何も送信されません。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "위치 공유를 켜면 메시지를 보내거나 Hermes와 대화할 때 Conduit가 사용자의 Hermes 서버로 위치를 보내, 에이전트가 사용자의 위치에 관한 질문에 답할 수 있게 합니다. Conduit 개발자에게는 아무것도 전송되지 않습니다."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 상태를 공유하면 Conduit이 걷는 중인지, 운전 중인지, 가만히 있는지를 사용자의 Hermes 서버에 알려 에이전트가 연락하기 좋은 때를 고를 수 있게 해요. Conduit 개발자에게는 아무것도 전송되지 않아요."
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gdy włączysz udostępnianie lokalizacji, Conduit wysyła twoją lokalizację na twój własny serwer Hermes, gdy wysyłasz wiadomość lub rozmawiasz z Hermesem, aby agent mógł odpowiadać na pytania o to, gdzie jesteś. Nic nie trafia do twórcy Conduit."
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy udostępniasz stan iPhone’a, Conduit informuje Twój własny serwer Hermes, czy idziesz, jedziesz, czy się nie ruszasz, aby agent mógł wybrać dobry moment na kontakt. Nic nie trafia do dewelopera Conduit."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando você ativa o compartilhamento de localização, o Conduit envia sua localização ao seu próprio servidor Hermes ao enviar uma mensagem ou falar com o Hermes, para que seu agente possa responder perguntas sobre onde você está. Nada vai para o desenvolvedor do Conduit."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando você compartilha o estado do iPhone, o Conduit informa ao seu próprio servidor Hermes se você está andando, dirigindo ou parado, para que seu agente possa escolher um bom momento para falar com você. Nada é enviado ao desenvolvedor do Conduit."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Когда вы включаете передачу геопозиции, Conduit отправляет её на ваш собственный сервер Hermes, когда вы отправляете сообщение или говорите с Hermes, чтобы агент мог отвечать на вопросы о том, где вы. Разработчику Conduit ничего не передаётся."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда вы делитесь состоянием iPhone, Conduit сообщает вашему собственному серверу Hermes, идёте ли вы, едете или находитесь на месте, чтобы агент мог выбрать удачный момент, чтобы связаться с вами. Разработчику Conduit ничего не передаётся."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konum paylaşımını açtığında Conduit, mesaj gönderdiğinde veya Hermes ile konuştuğunda konumunu kendi Hermes sunucuna gönderir; böylece ajanın nerede olduğunla ilgili soruları yanıtlayabilir. Conduit'in geliştiricisine hiçbir şey gitmez."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone durumunu paylaştığınızda Conduit, ajanınızın size ulaşmak için uygun bir an seçebilmesi amacıyla yürüyor, araç kullanıyor ya da hareketsiz olup olmadığınızı kendi Hermes sunucunuza bildirir. Conduit'in geliştiricisine hiçbir şey gitmez."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开启位置共享后，当你发送消息或与 Hermes 交谈时，Conduit 会将你的位置发送到你自己的 Hermes 服务器，让你的智能体能回答与你所在位置有关的问题。不会向 Conduit 的开发者发送任何内容。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你共享 iPhone 状态时，Conduit 会告诉你自己的 Hermes 服务器你是在步行、驾驶还是静止，以便你的代理挑选合适的时机联系你。不会向 Conduit 的开发者发送任何内容。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟位置分享後，當你傳送訊息或與 Hermes 交談時，Conduit 會將你的位置傳送到你自己的 Hermes 伺服器，讓你的代理能回答與你所在位置有關的問題。不會傳送任何內容給 Conduit 的開發者。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你分享 iPhone 狀態時，Conduit 會告訴你自己的 Hermes 伺服器你正在步行、開車還是靜止，讓你的代理挑選適合的時機聯絡你。不會傳送任何內容給 Conduit 的開發者。"
           }
         }
       }
     },
-    "NSAlarmKitUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn du Hermes Wecker und Timer stellen lässt, stellt Conduit die, um die dein Agent bittet, nachdem du zugestimmt hast, außer du hast Hinzufügen ohne Nachfrage gewählt."
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit sichert Bilder und Videos aus deinen Chats in „Fotos“, wenn du im Teilen-Menü „Bild sichern“ oder „Video sichern“ wählst."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When you let Hermes set alarms and timers, Conduit sets the ones your agent asks for, after you approve them unless you chose to add without asking."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit saves images and videos from your chats to Photos when you choose Save in the share sheet."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si permites que Hermes ponga alarmas y temporizadores, Conduit pone los que pide tu agente después de que los apruebes, salvo que hayas elegido añadir sin preguntar."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit guarda en Fotos las imágenes y los videos de tus chats cuando eliges «Guardar» en el menú Compartir."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si vous autorisez Hermes à régler des alarmes et minuteurs, Conduit règle ceux que votre agent demande, après votre accord, sauf si vous avez choisi d’ajouter sans demander."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit enregistre les images et vidéos de vos discussions dans Photos lorsque vous choisissez Enregistrer dans le menu de partage."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jika Anda mengizinkan Hermes memasang alarm dan timer, Conduit memasang yang diminta agen Anda setelah Anda menyetujuinya, kecuali Anda memilih menambahkan tanpa bertanya."
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit menyimpan gambar dan video dari obrolan Anda ke Foto saat Anda memilih Simpan di lembar bagikan."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se consenti a Hermes di impostare sveglie e timer, Conduit imposta quelli richiesti dal tuo agente dopo la tua approvazione, a meno che tu abbia scelto di aggiungere senza chiedere."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit salva in Foto le immagini e i video delle tue chat quando scegli Salva nel menu di condivisione."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hermesにアラームとタイマーの設定を許可すると、エージェントが求めたものをあなたの承認後にConduitが設定します（確認なしで追加する設定の場合を除く）。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有シートで「保存」を選ぶと、Conduitはチャット内の画像やビデオを「写真」に保存します。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hermes가 알람과 타이머를 설정하도록 허용하면, 묻지 않고 추가하도록 설정하지 않은 한 에이전트가 요청한 알람을 승인 후 Conduit가 설정합니다."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공유 시트에서 ‘저장’을 선택하면 Conduit이 채팅의 이미지와 비디오를 사진 앱에 저장해요."
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gdy pozwolisz Hermesowi ustawiać alarmy i minutniki, Conduit ustawia te, o które prosi twój agent, po twojej zgodzie, chyba że wybrano dodawanie bez pytania."
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit zachowuje obrazki i wideo z czatów w aplikacji Zdjęcia, gdy wybierzesz „Zachowaj” w arkuszu udostępniania."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando você permite que o Hermes defina alarmes e timers, o Conduit define os que seu agente pedir, depois que você aprovar, a menos que tenha escolhido adicionar sem perguntar."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit salva imagens e vídeos dos seus chats em Fotos quando você escolhe Salvar no menu Compartilhar."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Если вы разрешите Hermes ставить будильники и таймеры, Conduit будет ставить те, что попросит ваш агент, после вашего одобрения, если вы не выбрали добавление без вопроса."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit сохраняет фото и видео из ваших чатов в «Фото», когда вы выбираете «Сохранить» в меню «Поделиться»."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hermes'in alarm ve zamanlayıcı kurmasına izin verdiğinizde Conduit, sormadan eklemeyi seçmediyseniz, ajanınızın istediklerini onayınızdan sonra kurar."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit, paylaşma sayfasında Kaydet'i seçtiğinizde sohbetlerinizdeki görüntüleri ve videoları Fotoğraflar'a kaydeder."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当你允许 Hermes 设置闹钟和计时器时，Conduit 会在你批准后设置你的代理请求的闹钟，除非你选择了无需询问直接添加。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你在分享菜单中选择存储时，Conduit 会将聊天中的图片和视频保存到“照片”。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "當你允許 Hermes 設定鬧鐘與計時器時，Conduit 會在你核准後設定你的代理要求的鬧鐘，除非你選擇了無需詢問直接加入。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你在分享表單中選擇「儲存」時，Conduit 會將聊天中的影像和影片儲存到「照片」。"
           }
         }
       }
     },
-    "NSContactsUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit liest nur die Personen, die du für Hermes auswählst, damit deine Änderungen an ihnen in Kontakte deinen eigenen Hermes-Server erreichen, und fügt einen Kontakt nur hinzu oder ändert ihn, wenn du die Bitte von Hermes bestätigst. Nichts davon geht an den Entwickler von Conduit."
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du deine Fotos mit Hermes teilst, beschreibt Conduit sie auf diesem iPhone und sendet nur die Beschreibungen an deinen eigenen Hermes-Server; ein Foto selbst geht nur, wenn du auf seiner Karte auf „Senden“ tippst. Conduit sichert damit auch Bilder in deinem Hermes-Album. Nichts geht an den Entwickler von Conduit."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit reads only the people you pick for Hermes, so edits you make to them in Contacts reach your own Hermes server, and adds or changes a contact only when you approve Hermes' request. Nothing goes to Conduit's developer."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you share your photos with Hermes, Conduit describes them on this iPhone and sends only the descriptions to your own Hermes server; a photo itself goes only when you tap Send on its card. Conduit also uses it to save pictures to your Hermes album. Nothing goes to Conduit's developer."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit lee solo a las personas que eliges para Hermes, para que los cambios que hagas en Contactos lleguen a tu propio servidor de Hermes, y añade o cambia un contacto solo cuando apruebas la petición de Hermes. Nada va al desarrollador de Conduit."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando compartes tus fotos con Hermes, Conduit las describe en este iPhone y solo envía las descripciones a tu propio servidor de Hermes; una foto solo se envía cuando tocas Enviar en su tarjeta. Conduit también lo usa para guardar imágenes en tu álbum Hermes. Nada va al desarrollador de Conduit."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit lit uniquement les personnes que vous choisissez pour Hermes, afin que vos modifications dans Contacts parviennent à votre propre serveur Hermes, et n'ajoute ou ne modifie un contact que lorsque vous approuvez la demande de Hermes. Rien n'est envoyé au développeur de Conduit."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand vous partagez vos photos avec Hermes, Conduit les décrit sur cet iPhone et n’envoie que les descriptions à votre propre serveur Hermes ; une photo n’est envoyée que si vous touchez Envoyer sur sa carte. Conduit s’en sert aussi pour enregistrer des images dans votre album Hermes. Rien n’est envoyé au développeur de Conduit."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit hanya membaca orang yang Anda pilih untuk Hermes, agar perubahan yang Anda buat di Kontak sampai ke server Hermes Anda sendiri, dan hanya menambahkan atau mengubah kontak saat Anda menyetujui permintaan Hermes. Tidak ada yang dikirim ke pengembang Conduit."
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat Anda membagikan foto dengan Hermes, Conduit mendeskripsikannya di iPhone ini dan hanya mengirim deskripsinya ke server Hermes Anda sendiri; foto itu sendiri hanya dikirim saat Anda mengetuk Kirim di kartunya. Conduit juga memakainya untuk menyimpan gambar ke album Hermes Anda. Tidak ada yang dikirim ke pengembang Conduit."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit legge solo le persone che scegli per Hermes, così le modifiche che fai in Contatti arrivano al tuo server Hermes, e aggiunge o modifica un contatto solo quando approvi la richiesta di Hermes. Nulla va allo sviluppatore di Conduit."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando condividi le tue foto con Hermes, Conduit le descrive su questo iPhone e invia solo le descrizioni al tuo server Hermes; una foto viene inviata solo quando tocchi Invia sulla sua scheda. Conduit lo usa anche per salvare immagini nel tuo album Hermes. Niente va allo sviluppatore di Conduit."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ConduitはHermes用に選んだ人だけを読み取り、連絡先でのその人の編集があなた自身のHermesサーバーに届くようにします。連絡先の追加や変更は、Hermesの依頼をあなたが承認したときだけ行います。Conduitの開発者には何も送られません。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真をHermesと共有すると、ConduitはこのiPhone上で写真を説明し、その説明だけをあなた自身のHermesサーバに送ります。写真そのものは、カードで「送信」をタップしたときだけ送られます。ConduitはHermesアルバムへの画像の保存にも使います。Conduitの開発者には何も送られません。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit는 Hermes를 위해 고른 사람만 읽어서, 연락처에서 그 사람을 편집한 내용이 내 Hermes 서버에 전달되게 합니다. 연락처 추가나 변경은 Hermes의 요청을 승인할 때만 합니다. Conduit 개발자에게는 아무것도 전송되지 않습니다."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진을 Hermes와 공유하면 Conduit이 이 iPhone에서 사진을 설명하고 그 설명만 내 Hermes 서버로 보내요. 사진 자체는 카드에서 보내기를 탭할 때만 전송돼요. Conduit은 Hermes 앨범에 사진을 저장할 때도 이 권한을 사용해요. Conduit 개발자에게는 아무것도 전송되지 않아요."
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit odczytuje tylko osoby wybrane dla Hermesa, aby zmiany wprowadzone w Kontaktach trafiały na Twój własny serwer Hermes, i dodaje lub zmienia kontakt tylko po zatwierdzeniu prośby Hermesa. Nic nie trafia do twórcy Conduit."
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy udostępniasz zdjęcia Hermesowi, Conduit opisuje je na tym iPhonie i wysyła tylko opisy na Twój własny serwer Hermes; samo zdjęcie trafia tam tylko po stuknięciu Wyślij na jego karcie. Conduit używa tego też do zapisywania obrazów w albumie Hermes. Nic nie trafia do twórcy Conduit."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Conduit lê apenas as pessoas que você escolhe para o Hermes, para que as edições que você fizer nelas em Contatos cheguem ao seu próprio servidor Hermes, e só adiciona ou altera um contato quando você aprova o pedido do Hermes. Nada vai para o desenvolvedor do Conduit."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando você compartilha suas fotos com o Hermes, o Conduit as descreve neste iPhone e envia só as descrições para o seu próprio servidor do Hermes; uma foto só vai quando você toca em Enviar no cartão dela. O Conduit também usa isso para salvar imagens no seu álbum Hermes. Nada vai para o desenvolvedor do Conduit."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit читает только людей, которых вы выбрали для Hermes, чтобы ваши правки в «Контактах» доходили до вашего сервера Hermes, и добавляет или меняет контакт, только когда вы одобряете запрос Hermes. Разработчику Conduit ничего не передаётся."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда вы делитесь фото с Hermes, Conduit описывает их на этом iPhone и отправляет на ваш собственный сервер Hermes только описания; само фото уходит, только если вы нажмёте «Отправить» на его карточке. Conduit также использует это, чтобы сохранять изображения в альбом Hermes. Разработчику Conduit ничего не передаётся."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit yalnızca Hermes için seçtiğiniz kişileri okur; böylece Kişiler'de yaptığınız düzenlemeler kendi Hermes sunucunuza ulaşır. Bir kişiyi yalnızca Hermes'in isteğini onayladığınızda ekler veya değiştirir. Conduit'in geliştiricisine hiçbir şey gitmez."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraflarınızı Hermes ile paylaştığınızda Conduit onları bu iPhone'da tanımlar ve yalnızca tanımları kendi Hermes sunucunuza gönderir; fotoğrafın kendisi yalnızca kartında Gönder'e dokunduğunuzda gider. Conduit bunu resimleri Hermes albümünüze kaydetmek için de kullanır. Conduit'in geliştiricisine hiçbir şey gitmez."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 只读取你为 Hermes 选择的人，让你在“通讯录”中对他们的修改同步到你自己的 Hermes 服务器；只有在你批准 Hermes 的请求时才会添加或更改联系人。任何内容都不会发送给 Conduit 的开发者。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你与 Hermes 共享照片时，Conduit 会在这台 iPhone 上描述照片，并只将描述发送到你自己的 Hermes 服务器；只有你在卡片上轻点“发送”时，照片本身才会发送。Conduit 也用它将图片存储到你的 Hermes 相簿。不会向 Conduit 的开发者发送任何内容。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 只讀取你為 Hermes 選擇的人，讓你在「聯絡資訊」中對他們的修改同步到你自己的 Hermes 伺服器；只有在你批准 Hermes 的要求時才會加入或更改聯絡人。任何內容都不會傳送給 Conduit 的開發者。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你與 Hermes 分享照片時，Conduit 會在這部 iPhone 上描述照片，並只將描述傳送到你自己的 Hermes 伺服器；只有你在卡片上點一下「傳送」時，照片本身才會傳送。Conduit 也用它將圖片儲存到你的 Hermes 相簿。不會向 Conduit 的開發者傳送任何內容。"
+          }
+        }
+      }
+    },
+    "NSRemindersFullAccessUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du Erinnerungen teilst, sendet Conduit die von dir gewählten Listen an deinen eigenen Hermes-Server, damit dein Agent sieht, was darauf steht, und fügt Erinnerungen hinzu oder erledigt sie, wenn du zustimmst. Nichts davon geht an den Entwickler von Conduit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you share reminders, Conduit sends the lists you choose to your own Hermes server so your agent can see what's on them, and adds or completes reminders when you approve them. Nothing goes to Conduit's developer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando compartes recordatorios, Conduit envía las listas que elijas a tu propio servidor Hermes para que tu agente pueda ver lo que contienen, y añade o completa recordatorios cuando los apruebas. Nada se envía al desarrollador de Conduit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lorsque vous partagez vos rappels, Conduit envoie les listes que vous choisissez à votre propre serveur Hermes pour que votre agent puisse voir leur contenu, et ajoute ou termine des rappels lorsque vous les approuvez. Rien n'est envoyé au développeur de Conduit."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat Anda membagikan pengingat, Conduit mengirim daftar yang Anda pilih ke server Hermes Anda sendiri agar agen Anda dapat melihat isinya, serta menambahkan atau menyelesaikan pengingat saat Anda menyetujuinya. Tidak ada yang dikirim ke developer Conduit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando condividi i promemoria, Conduit invia gli elenchi che scegli al tuo server Hermes per permettere al tuo agente di vederne il contenuto, e aggiunge o completa promemoria quando li approvi. Nulla viene inviato allo sviluppatore di Conduit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リマインダーを共有すると、Conduitは選択したリストをあなた自身のHermesサーバに送信し、エージェントがその内容を確認できるようにします。また、あなたが承認したリマインダーを追加または完了にします。Conduitの開発者には何も送信されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미리 알림을 공유하면 Conduit이 선택한 목록을 사용자의 Hermes 서버로 보내 에이전트가 내용을 볼 수 있게 하고, 승인한 미리 알림을 추가하거나 완료해요. Conduit 개발자에게는 아무것도 전송되지 않아요."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy udostępniasz przypomnienia, Conduit wysyła wybrane listy na Twój własny serwer Hermes, aby agent widział, co na nich jest, oraz dodaje lub oznacza przypomnienia jako wykonane, gdy je zatwierdzisz. Nic nie trafia do dewelopera Conduit."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando você compartilha lembretes, o Conduit envia as listas que você escolher para o seu próprio servidor Hermes para que seu agente possa ver o que há nelas, e adiciona ou conclui lembretes quando você os aprova. Nada é enviado ao desenvolvedor do Conduit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда вы делитесь напоминаниями, Conduit отправляет выбранные списки на ваш собственный сервер Hermes, чтобы агент видел их содержимое, а также добавляет или завершает напоминания, когда вы это одобряете. Разработчику Conduit ничего не передаётся."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anımsatıcılarınızı paylaştığınızda Conduit, ajanınızın içeriklerini görebilmesi için seçtiğiniz listeleri kendi Hermes sunucunuza gönderir ve onayladığınız anımsatıcıları ekler veya tamamlar. Conduit'in geliştiricisine hiçbir şey gitmez."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你共享提醒事项时，Conduit 会将你选择的列表发送到你自己的 Hermes 服务器，以便你的代理查看其中的内容，并在你批准后添加或完成提醒事项。不会向 Conduit 的开发者发送任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你分享提醒事項時，Conduit 會將你選擇的列表傳送到你自己的 Hermes 伺服器，讓你的代理查看其中的內容，並在你核准後加入或完成提醒事項。不會傳送任何內容給 Conduit 的開發者。"
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit verwendet die Apple-Spracherkennung, um deine Sprache in Text umzuwandeln. Sprachunterhaltungen und Aktivierungsphrasen werden immer auf deinem iPhone erkannt. Diktate ebenfalls, wenn deine Sprache das unterstützt; andernfalls kann Apple dein Diktat auf seinen Servern verarbeiten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit uses Apple speech recognition to turn your voice into text. Voice conversations and wake phrases are always recognized on your iPhone. Dictation is too when your language supports it; otherwise Apple may process your dictation on its servers."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit usa el reconocimiento de voz de Apple para convertir tu voz en texto. Las conversaciones de voz y las frases de activación siempre se reconocen en tu iPhone. El dictado también, si tu idioma lo admite; si no, Apple puede procesar tu dictado en sus servidores."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit utilise la reconnaissance vocale d'Apple pour transformer votre voix en texte. Les conversations vocales et les phrases d'activation sont toujours reconnues sur votre iPhone. La dictée aussi lorsque votre langue le permet ; sinon, Apple peut traiter votre dictée sur ses serveurs."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit menggunakan pengenalan ucapan Apple untuk mengubah suara Anda menjadi teks. Percakapan suara dan frasa pemicu selalu dikenali di iPhone Anda. Dikte juga, jika bahasa Anda mendukungnya; jika tidak, Apple dapat memproses dikte Anda di servernya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit usa il riconoscimento vocale di Apple per trasformare la tua voce in testo. Le conversazioni vocali e le frasi di attivazione vengono sempre riconosciute sul tuo iPhone. Anche la dettatura, quando la tua lingua lo consente; altrimenti Apple può elaborare la tua dettatura sui propri server."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ConduitはAppleの音声認識を使って、話した内容をテキストに変換します。音声会話とウェイクフレーズは常にiPhone上で認識されます。音声入力も言語が対応していればiPhone上で処理され、対応していない場合はAppleのサーバで処理されることがあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit은 Apple 음성 인식을 사용해 음성을 텍스트로 변환해요. 음성 대화와 호출 문구는 항상 iPhone에서 인식돼요. 받아쓰기도 언어가 지원하면 iPhone에서 처리되고, 그렇지 않으면 Apple 서버에서 처리될 수 있어요."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit używa rozpoznawania mowy Apple, aby zamieniać Twój głos na tekst. Rozmowy głosowe i frazy aktywujące są zawsze rozpoznawane na Twoim iPhonie. Dyktowanie również, gdy Twój język to obsługuje; w przeciwnym razie Apple może przetwarzać Twoje dyktowanie na swoich serwerach."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit usa o reconhecimento de fala da Apple para transformar sua voz em texto. Conversas por voz e frases de ativação são sempre reconhecidas no seu iPhone. O ditado também, quando seu idioma permite; caso contrário, a Apple pode processar seu ditado nos servidores dela."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit использует распознавание речи Apple, чтобы преобразовывать ваш голос в текст. Голосовые разговоры и фразы активации всегда распознаются на вашем iPhone. Диктовка тоже, если ваш язык это поддерживает; иначе Apple может обрабатывать вашу диктовку на своих серверах."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit, sesinizi metne dönüştürmek için Apple konuşma tanımayı kullanır. Sesli konuşmalar ve uyandırma ifadeleri her zaman iPhone'unuzda tanınır. Dikte de diliniz destekliyorsa iPhone'unuzda tanınır; aksi takdirde Apple diktenizi kendi sunucularında işleyebilir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 使用 Apple 语音识别将你的语音转换为文字。语音对话和唤醒短语始终在你的 iPhone 上识别。如果你的语言支持，听写也会在 iPhone 上进行；否则 Apple 可能会在其服务器上处理你的听写内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 會使用 Apple 語音辨識將你的語音轉換為文字。語音對話和喚醒詞一律在你的 iPhone 上辨識。如果你的語言支援，聽寫也會在 iPhone 上進行；否則 Apple 可能會在其伺服器上處理你的聽寫內容。"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit verbindet sich mit deinem eigenen Hermes-Server, wenn er in deinem Heim- oder lokalen Netzwerk ist. Nichts davon geht an den Entwickler von Conduit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit connects to your own Hermes server when it is on your home or local network. Nothing goes to Conduit's developer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit se conecta a tu propio servidor de Hermes cuando está en tu red doméstica o local. Nada se envía al desarrollador de Conduit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit se connecte à votre propre serveur Hermes lorsqu'il est sur votre réseau domestique ou local. Rien n'est envoyé au développeur de Conduit."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit terhubung ke server Hermes Anda sendiri saat server itu berada di jaringan rumah atau lokal Anda. Tidak ada yang dikirim ke developer Conduit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit si connette al tuo server Hermes quando è sulla tua rete domestica o locale. Nulla viene inviato allo sviluppatore di Conduit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduitは、あなた自身のHermesサーバが家庭内ネットワークまたはローカルネットワーク上にある場合、そのサーバに接続します。Conduitの開発者には何も送信されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용자의 Hermes 서버가 가정 또는 로컬 네트워크에 있으면 Conduit이 그 서버에 연결해요. Conduit 개발자에게는 아무것도 전송되지 않아요."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit łączy się z Twoim własnym serwerem Hermes, gdy jest on w Twojej sieci domowej lub lokalnej. Nic nie trafia do dewelopera Conduit."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit se conecta ao seu próprio servidor Hermes quando ele está na sua rede doméstica ou local. Nada é enviado ao desenvolvedor do Conduit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit подключается к вашему собственному серверу Hermes, когда он находится в вашей домашней или локальной сети. Разработчику Conduit ничего не передаётся."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit, kendi Hermes sunucunuz ev veya yerel ağınızda olduğunda ona bağlanır. Conduit'in geliştiricisine hiçbir şey gitmez."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你自己的 Hermes 服务器位于家庭或本地网络中时，Conduit 会连接它。不会向 Conduit 的开发者发送任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你自己的 Hermes 伺服器位於家用或區域網路中時，Conduit 會連線到它。不會傳送任何內容給 Conduit 的開發者。"
+          }
+        }
+      }
+    },
+    "NSLocationAlwaysAndWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du die Freigabe im Hintergrund einschaltest, teilt Conduit deinem eigenen Hermes-Server mit, wann du deine gespeicherten Orte erreichst oder verlässt und wo du bist, wenn dein Agent fragt, in der gewählten Genauigkeit. Nichts geht an Conduits Entwickler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you turn on background sharing, Conduit tells your own Hermes server when you arrive at or leave your saved places, and where you are when your agent asks, at the detail you choose. Nothing goes to Conduit's developer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando activas compartir en segundo plano, Conduit avisa a tu propio servidor de Hermes cuando llegas a tus lugares guardados o sales de ellos, y de dónde estás cuando tu agente lo pregunta, con el detalle que elijas. Nada va al desarrollador de Conduit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand vous activez le partage en arrière-plan, Conduit indique à votre propre serveur Hermes quand vous arrivez à vos lieux enregistrés ou les quittez, et où vous êtes quand votre agent le demande, au niveau de détail choisi. Rien n'est envoyé au développeur de Conduit."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat kamu menyalakan berbagi di latar belakang, Conduit memberi tahu server Hermes milikmu sendiri saat kamu tiba di atau pergi dari tempat tersimpanmu, dan di mana kamu berada saat agenmu bertanya, dengan tingkat detail pilihanmu. Tidak ada yang dikirim ke pengembang Conduit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando attivi la condivisione in background, Conduit comunica al tuo server Hermes quando arrivi ai tuoi luoghi salvati o li lasci, e dove ti trovi quando il tuo agente lo chiede, con il dettaglio che scegli. Nulla va allo sviluppatore di Conduit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックグラウンドでの共有をオンにすると、保存した場所への到着や出発、そしてエージェントが尋ねたときの現在地を、選んだ詳細度でConduitがあなた自身のHermesサーバに伝えます。Conduitの開発者には何も送信されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백그라운드 공유를 켜면 Conduit가 저장된 장소에 도착하거나 떠날 때, 그리고 에이전트가 물을 때 현재 위치를 선택한 상세도로 사용자의 Hermes 서버에 알립니다. Conduit 개발자에게는 아무것도 전송되지 않습니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy włączysz udostępnianie w tle, Conduit informuje twój własny serwer Hermes, kiedy przyjeżdżasz do zapisanych miejsc lub je opuszczasz oraz gdzie jesteś, gdy agent pyta, z wybraną dokładnością. Nic nie trafia do twórcy Conduit."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando você ativa o compartilhamento em segundo plano, o Conduit informa ao seu próprio servidor Hermes quando você chega aos seus lugares salvos ou sai deles, e onde você está quando seu agente pergunta, no detalhe que você escolher. Nada vai para o desenvolvedor do Conduit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда вы включаете передачу в фоне, Conduit сообщает вашему собственному серверу Hermes, когда вы прибываете в сохранённые места или покидаете их, а также где вы, когда агент спрашивает, с выбранной точностью. Разработчику Conduit ничего не передаётся."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka planda paylaşımı açtığında Conduit, kayıtlı yerlerine vardığında veya oradan ayrıldığında ve ajanın sorduğunda nerede olduğunu, seçtiğin ayrıntı düzeyinde kendi Hermes sunucuna bildirir. Conduit'in geliştiricisine hiçbir şey gitmez."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启后台共享后，Conduit 会按你选择的详细程度，告诉你自己的 Hermes 服务器你何时到达或离开已保存的地点，以及智能体询问时你在哪里。不会向 Conduit 的开发者发送任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟背景分享後，Conduit 會依你選擇的詳細程度，告訴你自己的 Hermes 伺服器你何時抵達或離開已儲存的地點，以及代理詢問時你在哪裡。不會傳送任何內容給 Conduit 的開發者。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du die Standortfreigabe einschaltest, sendet Conduit deinen Standort an deinen eigenen Hermes-Server, wenn du eine Nachricht sendest oder mit Hermes sprichst, damit dein Agent Fragen dazu beantworten kann, wo du bist. Nichts geht an Conduits Entwickler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you turn on location sharing, Conduit sends your location to your own Hermes server as you send a message or talk to Hermes, so your agent can answer questions about where you are. Nothing goes to Conduit's developer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando activas compartir la ubicación, Conduit envía tu ubicación a tu propio servidor de Hermes al enviar un mensaje o hablar con Hermes, para que tu agente pueda responder preguntas sobre dónde estás. Nada va al desarrollador de Conduit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand vous activez le partage de la position, Conduit envoie votre position à votre propre serveur Hermes lorsque vous envoyez un message ou parlez à Hermes, pour que votre agent puisse répondre aux questions sur l'endroit où vous êtes. Rien n'est envoyé au développeur de Conduit."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat kamu menyalakan berbagi lokasi, Conduit mengirim lokasimu ke server Hermes milikmu sendiri saat kamu mengirim pesan atau berbicara dengan Hermes, agar agenmu dapat menjawab pertanyaan tentang di mana kamu berada. Tidak ada yang dikirim ke pengembang Conduit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando attivi la condivisione della posizione, Conduit invia la tua posizione al tuo server Hermes quando invii un messaggio o parli con Hermes, così il tuo agente può rispondere a domande su dove ti trovi. Nulla va allo sviluppatore di Conduit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置情報の共有をオンにすると、メッセージを送信したりHermesと話したりするときに、Conduitがあなた自身のHermesサーバへ位置情報を送信し、エージェントが現在地に関する質問に答えられるようになります。Conduitの開発者には何も送信されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "위치 공유를 켜면 메시지를 보내거나 Hermes와 대화할 때 Conduit가 사용자의 Hermes 서버로 위치를 보내, 에이전트가 사용자의 위치에 관한 질문에 답할 수 있게 합니다. Conduit 개발자에게는 아무것도 전송되지 않습니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy włączysz udostępnianie lokalizacji, Conduit wysyła twoją lokalizację na twój własny serwer Hermes, gdy wysyłasz wiadomość lub rozmawiasz z Hermesem, aby agent mógł odpowiadać na pytania o to, gdzie jesteś. Nic nie trafia do twórcy Conduit."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando você ativa o compartilhamento de localização, o Conduit envia sua localização ao seu próprio servidor Hermes ao enviar uma mensagem ou falar com o Hermes, para que seu agente possa responder perguntas sobre onde você está. Nada vai para o desenvolvedor do Conduit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда вы включаете передачу геопозиции, Conduit отправляет её на ваш собственный сервер Hermes, когда вы отправляете сообщение или говорите с Hermes, чтобы агент мог отвечать на вопросы о том, где вы. Разработчику Conduit ничего не передаётся."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum paylaşımını açtığında Conduit, mesaj gönderdiğinde veya Hermes ile konuştuğunda konumunu kendi Hermes sunucuna gönderir; böylece ajanın nerede olduğunla ilgili soruları yanıtlayabilir. Conduit'in geliştiricisine hiçbir şey gitmez."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启位置共享后，当你发送消息或与 Hermes 交谈时，Conduit 会将你的位置发送到你自己的 Hermes 服务器，让你的智能体能回答与你所在位置有关的问题。不会向 Conduit 的开发者发送任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟位置分享後，當你傳送訊息或與 Hermes 交談時，Conduit 會將你的位置傳送到你自己的 Hermes 伺服器，讓你的代理能回答與你所在位置有關的問題。不會傳送任何內容給 Conduit 的開發者。"
+          }
+        }
+      }
+    },
+    "NSAlarmKitUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du Hermes Wecker und Timer stellen lässt, stellt Conduit die, um die dein Agent bittet, nachdem du zugestimmt hast, außer du hast Hinzufügen ohne Nachfrage gewählt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you let Hermes set alarms and timers, Conduit sets the ones your agent asks for, after you approve them unless you chose to add without asking."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si permites que Hermes ponga alarmas y temporizadores, Conduit pone los que pide tu agente después de que los apruebes, salvo que hayas elegido añadir sin preguntar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous autorisez Hermes à régler des alarmes et minuteurs, Conduit règle ceux que votre agent demande, après votre accord, sauf si vous avez choisi d’ajouter sans demander."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika Anda mengizinkan Hermes memasang alarm dan timer, Conduit memasang yang diminta agen Anda setelah Anda menyetujuinya, kecuali Anda memilih menambahkan tanpa bertanya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se consenti a Hermes di impostare sveglie e timer, Conduit imposta quelli richiesti dal tuo agente dopo la tua approvazione, a meno che tu abbia scelto di aggiungere senza chiedere."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hermesにアラームとタイマーの設定を許可すると、エージェントが求めたものをあなたの承認後にConduitが設定します（確認なしで追加する設定の場合を除く）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hermes가 알람과 타이머를 설정하도록 허용하면, 묻지 않고 추가하도록 설정하지 않은 한 에이전트가 요청한 알람을 승인 후 Conduit가 설정합니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gdy pozwolisz Hermesowi ustawiać alarmy i minutniki, Conduit ustawia te, o które prosi twój agent, po twojej zgodzie, chyba że wybrano dodawanie bez pytania."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando você permite que o Hermes defina alarmes e timers, o Conduit define os que seu agente pedir, depois que você aprovar, a menos que tenha escolhido adicionar sem perguntar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если вы разрешите Hermes ставить будильники и таймеры, Conduit будет ставить те, что попросит ваш агент, после вашего одобрения, если вы не выбрали добавление без вопроса."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hermes'in alarm ve zamanlayıcı kurmasına izin verdiğinizde Conduit, sormadan eklemeyi seçmediyseniz, ajanınızın istediklerini onayınızdan sonra kurar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你允许 Hermes 设置闹钟和计时器时，Conduit 会在你批准后设置你的代理请求的闹钟，除非你选择了无需询问直接添加。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當你允許 Hermes 設定鬧鐘與計時器時，Conduit 會在你核准後設定你的代理要求的鬧鐘，除非你選擇了無需詢問直接加入。"
+          }
+        }
+      }
+    },
+    "NSContactsUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit liest nur die Personen, die du für Hermes auswählst, damit deine Änderungen an ihnen in Kontakte deinen eigenen Hermes-Server erreichen, und fügt einen Kontakt nur hinzu oder ändert ihn, wenn du die Bitte von Hermes bestätigst. Nichts davon geht an den Entwickler von Conduit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit reads only the people you pick for Hermes, so edits you make to them in Contacts reach your own Hermes server, and adds or changes a contact only when you approve Hermes' request. Nothing goes to Conduit's developer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit lee solo a las personas que eliges para Hermes, para que los cambios que hagas en Contactos lleguen a tu propio servidor de Hermes, y añade o cambia un contacto solo cuando apruebas la petición de Hermes. Nada va al desarrollador de Conduit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit lit uniquement les personnes que vous choisissez pour Hermes, afin que vos modifications dans Contacts parviennent à votre propre serveur Hermes, et n'ajoute ou ne modifie un contact que lorsque vous approuvez la demande de Hermes. Rien n'est envoyé au développeur de Conduit."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit hanya membaca orang yang Anda pilih untuk Hermes, agar perubahan yang Anda buat di Kontak sampai ke server Hermes Anda sendiri, dan hanya menambahkan atau mengubah kontak saat Anda menyetujui permintaan Hermes. Tidak ada yang dikirim ke pengembang Conduit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit legge solo le persone che scegli per Hermes, così le modifiche che fai in Contatti arrivano al tuo server Hermes, e aggiunge o modifica un contatto solo quando approvi la richiesta di Hermes. Nulla va allo sviluppatore di Conduit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ConduitはHermes用に選んだ人だけを読み取り、連絡先でのその人の編集があなた自身のHermesサーバーに届くようにします。連絡先の追加や変更は、Hermesの依頼をあなたが承認したときだけ行います。Conduitの開発者には何も送られません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit는 Hermes를 위해 고른 사람만 읽어서, 연락처에서 그 사람을 편집한 내용이 내 Hermes 서버에 전달되게 합니다. 연락처 추가나 변경은 Hermes의 요청을 승인할 때만 합니다. Conduit 개발자에게는 아무것도 전송되지 않습니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit odczytuje tylko osoby wybrane dla Hermesa, aby zmiany wprowadzone w Kontaktach trafiały na Twój własny serwer Hermes, i dodaje lub zmienia kontakt tylko po zatwierdzeniu prośby Hermesa. Nic nie trafia do twórcy Conduit."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit lê apenas as pessoas que você escolhe para o Hermes, para que as edições que você fizer nelas em Contatos cheguem ao seu próprio servidor Hermes, e só adiciona ou altera um contato quando você aprova o pedido do Hermes. Nada vai para o desenvolvedor do Conduit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit читает только людей, которых вы выбрали для Hermes, чтобы ваши правки в «Контактах» доходили до вашего сервера Hermes, и добавляет или меняет контакт, только когда вы одобряете запрос Hermes. Разработчику Conduit ничего не передаётся."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit yalnızca Hermes için seçtiğiniz kişileri okur; böylece Kişiler'de yaptığınız düzenlemeler kendi Hermes sunucunuza ulaşır. Bir kişiyi yalnızca Hermes'in isteğini onayladığınızda ekler veya değiştirir. Conduit'in geliştiricisine hiçbir şey gitmez."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 只读取你为 Hermes 选择的人，让你在“通讯录”中对他们的修改同步到你自己的 Hermes 服务器；只有在你批准 Hermes 的请求时才会添加或更改联系人。任何内容都不会发送给 Conduit 的开发者。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 只讀取你為 Hermes 選擇的人，讓你在「聯絡資訊」中對他們的修改同步到你自己的 Hermes 伺服器；只有在你批准 Hermes 的要求時才會加入或更改聯絡人。任何內容都不會傳送給 Conduit 的開發者。"
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit connects to your A5 recording card to start and stop its recording, fetch the audio it recorded, and save it in your phone's recordings."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接 A5 录音卡，起停卡上录音、取回卡片录下的会议音频，并保存到手机录音库。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連接 A5 錄音卡，起停卡上錄音、取回卡片錄下的會議音訊，並儲存到手機錄音庫。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit verbindet sich mit deiner A5-Audiokarte, um ihre Aufnahme zu starten und zu beenden, das aufgenommene Audio abzurufen und in deinen Aufnahmen auf dem iPhone zu sichern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit se conecta a tu tarjeta de grabación A5 para iniciar y detener su grabación, recuperar el audio grabado y guardarlo en las grabaciones de tu iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit se connecte à votre carte d'enregistrement A5 pour démarrer et arrêter son enregistrement, récupérer l'audio enregistré et l'enregistrer dans vos enregistrements sur l'iPhone."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit terhubung ke kartu perekam A5 Anda untuk memulai dan menghentikan rekamannya, mengambil audio yang direkam, dan menyimpannya di rekaman iPhone Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit si connette alla tua scheda di registrazione A5 per avviare e fermare la registrazione, recuperare l'audio registrato e salvarlo nelle registrazioni dell'iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit は A5 録音カードに接続して録音の開始と停止、録音した音声の取り込み、iPhone の録音への保存を行います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit은 A5 녹음 카드에 연결해 녹음을 시작하고 멈추며, 녹음된 오디오를 가져와 iPhone의 녹음에 저장합니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit łączy się z kartą nagrywania A5, aby rozpoczynać i zatrzymywać nagrywanie, pobierać nagrane audio i zapisywać je w nagraniach iPhone’a."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit se conecta ao seu cartão de gravação A5 para iniciar e parar a gravação, buscar o áudio gravado e salvá-lo nas gravações do seu iPhone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit подключается к вашей карте записи A5, чтобы начинать и останавливать запись, забирать записанный звук и сохранять его в записях iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit, kaydı başlatmak ve durdurmak, kaydedilen sesi almak ve iPhone kayıtlarınıza kaydetmek için A5 kayıt kartınıza bağlanır."
+          }
+        }
+      }
+    },
+    "NSBluetoothPeripheralUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit connects to your A5 recording card to start and stop its recording, fetch the audio it recorded, and save it in your phone's recordings."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接 A5 录音卡，起停卡上录音、取回卡片录下的会议音频，并保存到手机录音库。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連接 A5 錄音卡，起停卡上錄音、取回卡片錄下的會議音訊，並儲存到手機錄音庫。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit verbindet sich mit deiner A5-Audiokarte, um ihre Aufnahme zu starten und zu beenden, das aufgenommene Audio abzurufen und in deinen Aufnahmen auf dem iPhone zu sichern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit se conecta a tu tarjeta de grabación A5 para iniciar y detener su grabación, recuperar el audio grabado y guardarlo en las grabaciones de tu iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit se connecte à votre carte d'enregistrement A5 pour démarrer et arrêter son enregistrement, récupérer l'audio enregistré et l'enregistrer dans vos enregistrements sur l'iPhone."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit terhubung ke kartu perekam A5 Anda untuk memulai dan menghentikan rekamannya, mengambil audio yang direkam, dan menyimpannya di rekaman iPhone Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit si connette alla tua scheda di registrazione A5 per avviare e fermare la registrazione, recuperare l'audio registrato e salvarlo nelle registrazioni dell'iPhone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit は A5 録音カードに接続して録音の開始と停止、録音した音声の取り込み、iPhone の録音への保存を行います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit은 A5 녹음 카드에 연결해 녹음을 시작하고 멈추며, 녹음된 오디오를 가져와 iPhone의 녹음에 저장합니다."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit łączy się z kartą nagrywania A5, aby rozpoczynać i zatrzymywać nagrywanie, pobierać nagrane audio i zapisywać je w nagraniach iPhone’a."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit se conecta ao seu cartão de gravação A5 para iniciar e parar a gravação, buscar o áudio gravado e salvá-lo nas gravações do seu iPhone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit подключается к вашей карте записи A5, чтобы начинать и останавливать запись, забирать записанный звук и сохранять его в записях iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit, kaydı başlatmak ve durdurmak, kaydedilen sesi almak ve iPhone kayıtlarınıza kaydetmek için A5 kayıt kartınıza bağlanır."
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

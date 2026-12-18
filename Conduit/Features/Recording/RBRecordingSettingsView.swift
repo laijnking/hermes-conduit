@@ -25,6 +25,15 @@ enum RBSettingsStrings {
     static let storageSectionTitle = "本机存储"
     static let entriesSectionTitle = "快捷入口"
     static let aboutSectionTitle = "关于"
+    static let cardSectionTitle = "A5 录音卡"
+    static let cardConnectHint = "连接、录音与取回卡片上的录音"
+    static let cardManage = "管理录音卡"
+    static let cardLinked = "已连接"
+    static let cardUnlinked = "未连接"
+    static let cardSerial = "序列号"
+    static let cardBattery = "电量"
+    static let cardFree = "剩余容量"
+    static let cardSourceNote = "会议录音可放在卡上录，连手机后取回、入库、自动上传；不接入实时字幕。"
 
     static let addressRowLabel = "已解析地址"
     static let hostRowLabel = "当前主机"
@@ -628,6 +637,8 @@ struct RBSettingsPendingExportItem: Codable {
 
 struct RBRecordingSettingsView: View {
     @ObservedObject private var controller = RBRecordingController.shared
+    @ObservedObject private var card = RBRecordingController.shared.card
+    @State private var showCardSheet = false
     @State private var connection = RBRecordingConnectionSnapshot.current()
     @State private var storage = RBStorageSnapshot.empty
     @State private var testResult: RBProxyHealthResult?
@@ -637,6 +648,7 @@ struct RBRecordingSettingsView: View {
     var body: some View {
         SettingsDetailContainer {
             connectionSection
+            cardSection
             proxySection
             storageSection
             entriesSection
@@ -690,6 +702,44 @@ struct RBRecordingSettingsView: View {
             RBRecordingConnectionForm(onSaved: {
                 Task { @MainActor in handleConnectionSaved() }
             })
+        }
+    }
+
+    // MARK: A5 录音卡（方案 51）
+
+    private var cardSection: some View {
+        ConduitSettingsSection(
+            title: RBSettingsStrings.cardSectionTitle,
+            symbol: "sdcard",
+            tint: .conduitAccent
+        ) {
+            VStack(alignment: .leading, spacing: 8) {
+                RBInfoRow(
+                    label: RBSettingsStrings.cardManage,
+                    value: card.linkState.isConnected
+                        ? (card.status?.name ?? RBSettingsStrings.cardLinked)
+                        : RBSettingsStrings.cardUnlinked
+                )
+                if let status = card.status {
+                    RBInfoRow(label: RBSettingsStrings.cardSerial, value: status.serial)
+                    RBInfoRow(label: RBSettingsStrings.cardBattery, value: "\(status.battery)%")
+                    RBInfoRow(label: RBSettingsStrings.cardFree, value: CardFormat.bytes(status.freeBytes))
+                }
+                Text(verbatim: RBSettingsStrings.cardSourceNote)
+                    .scaledFont(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                RBQuietButton(
+                    title: RBSettingsStrings.cardManage,
+                    systemImage: "sdcard",
+                    identifier: "card.settings.manage"
+                ) { showCardSheet = true }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("card.settings.section")
+        }
+        .sheet(isPresented: $showCardSheet) {
+            RBCardSheetView()
         }
     }
 

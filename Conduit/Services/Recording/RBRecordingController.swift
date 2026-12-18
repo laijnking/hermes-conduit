@@ -49,6 +49,9 @@ final class RBRecordingController: ObservableObject {
     private let healthProbe: (UploadCredentials) async -> RBRecordingHealth
     private let permissionProvider: () async -> Bool
 
+    /// A5 录音卡（方案 51）：连接/卡录音/取回/入库；字幕不接入。
+    private(set) var card: CardStore!
+
     private var elapsedCancellable: AnyCancellable?
     private var stoppingForIncomingCall = false
 
@@ -79,6 +82,34 @@ final class RBRecordingController: ObservableObject {
         store.onChange = { [weak self] in
             self?.syncFromStore()
         }
+
+        let card = CardStore()
+        self.card = card
+        card.canStartCardRecording = { [weak self] in
+            guard let self else { return false }
+            return !self.recorder.isRecording && !self.coordinator.hasRecordingOwner
+        }
+        card.ingestCardFile = { [weak self] artifact in
+            guard let self else { throw CardIngestError.indexWriteFailed("录音控制器不可用") }
+            let localId = try self.store.ingestCardOgg(artifact)
+            self.store.enqueueUpload(localId: localId)
+            self.applyLocalOutcomes()
+            return localId
+        }
+        card.startupRecoveryFactory = { [weak self, weak card] in
+            guard let self, let card else { throw CardIngestError.indexWriteFailed("录音控制器不可用") }
+            try self.store.recoverCardIngest()
+            await card.recoverRawOnlyTasks()
+        }
+        store.onCardRecordingIngested = { [weak self] localId in
+            guard let self else { return }
+            self.store.enqueueUpload(localId: localId)
+            self.applyLocalOutcomes()
+        }
+        card.startupRecoveryTask = Task { @MainActor [weak card] in
+            guard let card, let factory = card.startupRecoveryFactory else { return }
+            try await factory()
+        }
         coordinator.recordingInterruptionHandler = { [weak self] in
             self?.interruptRecordingForIncomingCall()
         }
@@ -92,6 +123,10 @@ final class RBRecordingController: ObservableObject {
             throw RBRecordingError.alreadyRecording
         case .idle:
             break
+        }
+        if card.captureState.isActive {
+            alertMessage = "录音卡正在录音，请先停止卡录音再录手机。"
+            throw RBRecordingError.alreadyRecording
         }
         alertMessage = nil
         let granted = await permissionProvider()
@@ -226,6 +261,18 @@ final class RBRecordingController: ObservableObject {
     func deleteLocal(recording: Recording) {
         store.delete(recording)
         applyLocalOutcomes()
+    }
+
+    // MARK: - 录音卡（方案 51）
+
+    /// App 前台/启动：卡片启动恢复 + 自动重连（幂等）。
+    func cardActivated() {
+        card.setForeground(true)
+        card.bootstrap()
+    }
+
+    func cardDeactivated() {
+        card.setForeground(false)
     }
 
     // MARK: - 内部衔接
