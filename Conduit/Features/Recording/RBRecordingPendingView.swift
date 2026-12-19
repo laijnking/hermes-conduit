@@ -342,24 +342,51 @@ struct RBRecordingPendingView: View {
         RBSectionHeader(title: title, trailing: "\(count) 条", identifier: identifier)
     }
 
+    private func rowHeader(_ item: Recording, queued: Bool, showsChevron: Bool) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: displayTitle(item))
+                    .scaledFont(.callout.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(2)
+                Text(verbatim: metaText(item, queued: queued))
+                    .scaledFont(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+            Spacer(minLength: 6)
+            RBBadgeView(text: item.status.displayName, tint: statusTint(item.status))
+            if showsChevron {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+        }
+        .contentShape(Rectangle())
+    }
+
     private func row(_ item: Recording) -> some View {
         let blocked = RecordingStore.isBlockedFromUpload(item)
         let queued = queuedIds.contains(RecordingStore.idString(item.localId))
         let localId = RecordingStore.idString(item.localId)
+        let detailId: String? = {
+            guard item.status == .uploaded,
+                  let serverId = item.serverId?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !serverId.isEmpty else { return nil }
+            return serverId
+        }()
         return VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(verbatim: displayTitle(item))
-                        .scaledFont(.callout.weight(.semibold))
-                        .foregroundStyle(.primary)
-                        .lineLimit(2)
-                    Text(verbatim: metaText(item, queued: queued))
-                        .scaledFont(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
+            if let detailId {
+                NavigationLink {
+                    RBRecordingDetailView(recording: RBLibraryRecording(id: detailId))
+                } label: {
+                    rowHeader(item, queued: queued, showsChevron: true)
                 }
-                Spacer(minLength: 6)
-                RBBadgeView(text: item.status.displayName, tint: statusTint(item.status))
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("rb.pending.open.\(localId)")
+            } else {
+                rowHeader(item, queued: queued, showsChevron: false)
             }
             if blocked {
                 Text(verbatim: RBPendingStrings.blockedText)

@@ -315,6 +315,111 @@ final class RBPhase1UITests: XCTestCase {
         if closeDelete.waitForExistence(timeout: 4) { closeDelete.tap() }
     }
 
+    // MARK: - 2f. 本机待处理已上传行 → 录音详情（方案 51：卡录音入库后跳转）
+
+    func testZPendingUploadedRowOpensRecordingDetail() throws {
+        let app = XCUIApplication.conduit()
+        app.launchEnvironment["RB_UITEST_RESET_KEYCHAIN"] = "1"
+        app.launch()
+
+        let entry = app.buttons[Frozen.recordingEntry]
+        XCTAssertTrue(entry.waitForExistence(timeout: 20), "未显示登录页录音入口")
+        entry.tap()
+        XCTAssertTrue(
+            anyElement(app, Frozen.recordingScreen).waitForExistence(timeout: 12),
+            "录音根页未显示 \(Frozen.recordingScreen)"
+        )
+
+        let pendingEntry = anyElement(app, Frozen.pendingEntry)
+        scrollTo(app, pendingEntry)
+        XCTAssertTrue(pendingEntry.exists && pendingEntry.isHittable, "录音根页缺少可点的本机待处理入口")
+        pendingEntry.tap()
+        XCTAssertTrue(
+            anyElement(app, Frozen.pendingScreen).waitForExistence(timeout: 15),
+            "未进入本机待处理 rb.screen.12"
+        )
+
+        let openButtons = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "rb.pending.open."
+        ))
+        let first = openButtons.firstMatch
+        if !first.waitForExistence(timeout: 10) {
+            throw XCTSkip("本机没有已上传本机副本，无法验证待处理行跳转")
+        }
+        // 优先点 A5 录音卡那行；若夹具里没有则点任意已上传行（同一套行组件）。
+        let a5 = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "rb.pending.open.", "A5 录音卡"
+        )).firstMatch
+        let target = a5.exists ? a5 : first
+        target.tap()
+        XCTAssertTrue(
+            anyElement(app, "rb.screen.02").waitForExistence(timeout: 20),
+            "点本机待处理已上传行未进入录音详情 rb.screen.02。Tree:\n\(app.debugDescription)"
+        )
+    }
+
+    // MARK: - 2g. 卡片文件行 → 录音详情（Mock 卡 + 本机索引夹具）
+
+    func testZCardFileRowOpensRecordingDetailWhenIngested() throws {
+        let app = XCUIApplication.conduit()
+        app.launchEnvironment["RB_CARD_MOCK"] = "1"
+        app.launchEnvironment["RB_CARD_FETCH"] = "0"
+        app.launchEnvironment["RB_UITEST_BYPASS_FACEID"] = "1"
+        app.launch()
+
+        let entry = app.buttons[Frozen.recordingEntry]
+        if entry.waitForExistence(timeout: 12) {
+            entry.tap()
+        } else {
+            let tab = app.buttons["录音"].firstMatch
+            if tab.waitForExistence(timeout: 8) { tab.tap() }
+        }
+        XCTAssertTrue(anyElement(app, Frozen.recordingScreen).waitForExistence(timeout: 15), "未进入录音根页")
+        let cardSource = anyElement(app, "sourceSwitcher.card")
+        XCTAssertTrue(cardSource.waitForExistence(timeout: 10), "没有来源分段")
+        cardSource.tap()
+        XCTAssertTrue(anyElement(app, "cardRecordButton").waitForExistence(timeout: 30), "Mock 卡面板未就绪")
+
+        // Mock 卡种子文件 CARD_20261123_091500.opus 若预置了 ingested stub + 已上传本机记录，行应可点开详情。
+        let open = anyElement(app, "cardFileOpen.mock-1h")
+        if !open.waitForExistence(timeout: 5) {
+            throw XCTSkip("Mock 卡种子文件没有预置 ingested stub / 已上传本机副本夹具，跳过卡片行跳转")
+        }
+        open.tap()
+        XCTAssertTrue(
+            anyElement(app, "rb.screen.02").waitForExistence(timeout: 20),
+            "点卡片面板已入库行未进入录音详情 rb.screen.02。Tree:\n\(app.debugDescription)"
+        )
+
+        // 管理页（sheet 自带 NavigationStack）里的同一行也要能跳详情。
+        app.terminate()
+        app.launch()
+        let entry2 = app.buttons[Frozen.recordingEntry]
+        if entry2.waitForExistence(timeout: 12) {
+            entry2.tap()
+        } else {
+            let tab = app.buttons["录音"].firstMatch
+            if tab.waitForExistence(timeout: 8) { tab.tap() }
+        }
+        XCTAssertTrue(anyElement(app, Frozen.recordingScreen).waitForExistence(timeout: 15), "重开后未进入录音根页")
+        let cardSource2 = anyElement(app, "sourceSwitcher.card")
+        XCTAssertTrue(cardSource2.waitForExistence(timeout: 10), "重开后没有来源分段")
+        cardSource2.tap()
+        XCTAssertTrue(anyElement(app, "cardRecordButton").waitForExistence(timeout: 30), "重开后 Mock 卡面板未就绪")
+        let manage = anyElement(app, "cardManageButton")
+        XCTAssertTrue(manage.waitForExistence(timeout: 10), "重开后没有管理按钮")
+        manage.tap()
+        XCTAssertTrue(anyElement(app, "cardFetchButton").waitForExistence(timeout: 15), "管理页未打开")
+        let sheetOpen = app.buttons.matching(identifier: "cardFileOpen.mock-1h")
+            .allElementsBoundByIndex.first(where: { $0.isHittable })
+        XCTAssertNotNil(sheetOpen, "管理页已入库行不可点。Tree:\n\(app.debugDescription)")
+        sheetOpen?.tap()
+        XCTAssertTrue(
+            anyElement(app, "rb.screen.02").waitForExistence(timeout: 20),
+            "点管理页已入库行未进入录音详情 rb.screen.02。Tree:\n\(app.debugDescription)"
+        )
+    }
+
     private func returnToRoot(_ app: XCUIApplication, marker: String, reopen: () -> Void) {
         if anyElement(app, marker).exists, anyElement(app, marker).isHittable { return }
         let labels = ["Back", "BackButton", "返回", "Done", "完成", "关闭"]

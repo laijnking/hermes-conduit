@@ -229,6 +229,16 @@ final class RBRecordingController: ObservableObject {
         store.hasLocalAudio(recording)
     }
 
+    /// 已入库卡片文件对应本机录音的服务端 id；只有已上传成功才可打开录音详情。
+    func detailRecordingId(forCardFile file: CardFile) -> String? {
+        guard let card = card,
+              let localId = card.ingestedLocalId(for: file),
+              let recording = store.recordingsSnapshot().first(where: { $0.localId == localId }),
+              let serverId = recording.serverId?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !serverId.isEmpty else { return nil }
+        return serverId
+    }
+
     var localQueueHealth: RBRecordingQueueHealth {
         store.queueHealth
     }

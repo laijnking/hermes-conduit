@@ -576,6 +576,24 @@ final class CardStore: ObservableObject {
         return legacy.count == 1 ? legacy[0] : nil
     }
 
+    /// 已入库卡片文件对应的本机录音 localId（用于从卡片行跳到录音详情）。
+    /// stub 是入库后的权威映射；旧 stub 没写 localId 时按确定性公式补算。
+    func ingestedLocalId(for file: CardFile) -> UUID? {
+        let stubs = CardIngestService.allStubs(documents: documents)
+        guard let stub = matchStub(for: file, in: stubs), stub.status == .ingested else { return nil }
+        if let raw = stub.localId, let id = UUID(uuidString: raw) { return id }
+        guard let sha = stub.rawSHA256, let frame = stub.frameSize, !stub.serial.isEmpty else { return nil }
+        let cardName = stub.cardName.isEmpty ? file.name : stub.cardName
+        guard !cardName.isEmpty, stub.byteCount > 0 else { return nil }
+        return CardIngestService.localId(
+            serial: stub.serial,
+            cardName: cardName,
+            byteCount: stub.byteCount,
+            rawSHA256: sha,
+            frameSize: frame
+        )
+    }
+
     // MARK: - 录制
 
     func startCapture() async {

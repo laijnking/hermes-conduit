@@ -121,6 +121,7 @@ struct RBCardStatusBar: View {
 /// 录音根页的录音卡面板（与手机面板互斥）。
 struct RBCardRecordPanel: View {
     @ObservedObject private var card = RBRecordingController.shared.card
+    @ObservedObject private var controller = RBRecordingController.shared
     @State private var showSheet = false
     @State private var pendingDelete: CardFile?
 
@@ -280,13 +281,22 @@ struct RBCardRecordPanel: View {
             } else {
                 ForEach(card.files.prefix(3)) { file in
                     HStack(spacing: 8) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(verbatim: file.name)
-                                .scaledFont(.caption.weight(.semibold))
-                                .lineLimit(1)
-                            Text(verbatim: "\(file.durationText) · \(file.displayTitle)")
-                                .scaledFont(.caption2)
-                                .foregroundStyle(.secondary)
+                        if let detailId = controller.detailRecordingId(forCardFile: file) {
+                            NavigationLink {
+                                RBRecordingDetailView(recording: RBLibraryRecording(id: detailId))
+                            } label: {
+                                HStack(spacing: 4) {
+                                    recentFileInfo(file)
+                                    Image(systemName: "chevron.right")
+                                        .font(.system(size: 10, weight: .semibold))
+                                        .foregroundStyle(.tertiary)
+                                        .accessibilityHidden(true)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("cardFileOpen.\(file.id)")
+                        } else {
+                            recentFileInfo(file)
                         }
                         Spacer(minLength: 0)
                         if file.state == .downloading {
@@ -307,6 +317,17 @@ struct RBCardRecordPanel: View {
         }
     }
 
+    private func recentFileInfo(_ file: CardFile) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: file.name)
+                .scaledFont(.caption.weight(.semibold))
+                .lineLimit(1)
+            Text(verbatim: "\(file.durationText) · \(file.displayTitle)")
+                .scaledFont(.caption2)
+                .foregroundStyle(.secondary)
+        }
+    }
+
     private var timerText: String {
         let base = card.captureState.isActive ? card.elapsed : 0
         return CardFormat.duration(base)
@@ -324,9 +345,11 @@ struct RBCardRecordPanel: View {
 /// 录音卡唯一管理面板（连接页 + 管理页）。
 struct RBCardSheetView: View {
     @ObservedObject private var card = RBRecordingController.shared.card
+    @ObservedObject private var controller = RBRecordingController.shared
     @Environment(\.dismiss) private var dismiss
     @State private var pendingDelete: CardFile?
     @State private var showDisconnect = false
+    @State private var openedRecordingId: String? = nil
 
     var body: some View {
         NavigationStack {
@@ -357,6 +380,9 @@ struct RBCardSheetView: View {
                 }
             }
             .task { if !card.hasBootstrapped { card.bootstrap() } }
+            .navigationDestination(item: $openedRecordingId) { id in
+                RBRecordingDetailView(recording: RBLibraryRecording(id: id))
+            }
         }
         .confirmationDialog(
             RBCardStrings.deleteFileTitle,
@@ -473,6 +499,11 @@ struct RBCardSheetView: View {
         }
     }
 
+    private func detailAction(for file: CardFile) -> (() -> Void)? {
+        guard let id = controller.detailRecordingId(forCardFile: file) else { return nil }
+        return { openedRecordingId = id }
+    }
+
     private var fileList: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(verbatim: RBCardStrings.recentOnCard)
@@ -484,7 +515,9 @@ struct RBCardSheetView: View {
                     .foregroundStyle(.secondary)
             } else {
                 ForEach(card.files) { file in
-                    FCFileRow(file: file, card: card) { pendingDelete = file }
+                    FCFileRow(file: file, card: card, onOpen: detailAction(for: file)) {
+                        pendingDelete = file
+                    }
                 }
             }
         }
@@ -494,29 +527,48 @@ struct RBCardSheetView: View {
 private struct FCFileRow: View {
     let file: CardFile
     @ObservedObject var card: CardStore
+    let onOpen: (() -> Void)?
     let askDelete: () -> Void
+
+    @ViewBuilder
+    private var topRow: some View {
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: file.name)
+                    .scaledFont(.footnote.weight(.semibold))
+                    .lineLimit(1)
+                Text(verbatim: "\(file.durationText) · \(file.byteText) · \(file.displayTitle)")
+                    .scaledFont(.caption2)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("cardFileState.\(file.id)")
+            }
+            Spacer(minLength: 0)
+            if file.state == .downloading {
+                Text(verbatim: "\(Int(file.progress * 100))%")
+                    .scaledFont(.caption2)
+                    .foregroundStyle(.secondary)
+            } else if file.state == .downloaded || file.localState != .none {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+            }
+            if onOpen != nil {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+        }
+        .contentShape(Rectangle())
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: file.name)
-                        .scaledFont(.footnote.weight(.semibold))
-                        .lineLimit(1)
-                    Text(verbatim: "\(file.durationText) · \(file.byteText) · \(file.displayTitle)")
-                        .scaledFont(.caption2)
-                        .foregroundStyle(.secondary)
-                        .accessibilityIdentifier("cardFileState.\(file.id)")
-                }
-                Spacer(minLength: 0)
-                if file.state == .downloading {
-                    Text(verbatim: "\(Int(file.progress * 100))%")
-                        .scaledFont(.caption2)
-                        .foregroundStyle(.secondary)
-                } else if file.state == .downloaded || file.localState != .none {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
-                }
+            if let onOpen {
+                Button(action: onOpen) { topRow }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("cardFileOpen.\(file.id)")
+            } else {
+                topRow
             }
             HStack(spacing: 8) {
                 if file.isSelectable {
