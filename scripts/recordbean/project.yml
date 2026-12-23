@@ -57,7 +57,6 @@ targets:
   ConduitWatch:
     sources:
       - path: SharedWatch
-      - path: ConduitWatch/Recording
     dependencies:REPLACE: []
     settings:
       base:
