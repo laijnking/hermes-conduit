@@ -50,16 +50,20 @@ final class RBRecordingOutageUITests: XCTestCase {
             throw XCTSkip("RB_DEPLOY_TOKEN 未设置")
         }
         let app = XCUIApplication.conduit()
+        app.launchEnvironment["RB_UITEST_BYPASS_FACEID"] = "1"
         app.launch()
         openRecordingPage(in: app)
 
-        // 先把 token 换成错误的：健康态应转为 needsLogin。
+        // 先把 token 换成错误的：去设置页保存后，健康态应转为 needsLogin。
+        openSettings(in: app)
         let tokenField = app.secureTextFields["recording.connection.token"]
-        XCTAssertTrue(tokenField.waitForExistence(timeout: 8), "未显示 token 输入框")
+        scrollToHittable(in: app, tokenField)
+        XCTAssertTrue(tokenField.waitForExistence(timeout: 8), "设置页未显示 token 输入框")
         tokenField.tap()
         tokenField.typeText("p0-wrong-token")
         tapKeyboardDone(in: app)
         tapSave(in: app)
+        returnToRecordingRoot(in: app)
         let needsLogin = app.descendants(matching: .any).matching(identifier: "recording.connection.needsLogin").firstMatch
         XCTAssertTrue(needsLogin.waitForExistence(timeout: 25), "错 token 后应显示需重新登录。Tree:\n\(app.debugDescription)")
 
@@ -78,11 +82,16 @@ final class RBRecordingOutageUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 5)
         XCTAssertEqual(pending.label, String(before + 1), "401 后本地待上传应保留。Tree:\n\(app.debugDescription)")
 
-        // 换成正确 token：自动续传归零并显示已连接。
-        tokenField.tap()
-        tokenField.typeText(token)
+        // 换成正确 token：去设置页保存后自动续传归零并显示已连接。
+        openSettings(in: app)
+        let tokenFieldAgain = app.secureTextFields["recording.connection.token"]
+        scrollToHittable(in: app, tokenFieldAgain)
+        XCTAssertTrue(tokenFieldAgain.waitForExistence(timeout: 8), "设置页未显示 token 输入框")
+        tokenFieldAgain.tap()
+        tokenFieldAgain.typeText(token)
         tapKeyboardDone(in: app)
         tapSave(in: app)
+        returnToRecordingRoot(in: app)
         let deadline = Date().addingTimeInterval(90)
         while Date() < deadline {
             if pending.exists, pending.label == "0" { break }
@@ -105,24 +114,57 @@ final class RBRecordingOutageUITests: XCTestCase {
 
     private func tapSave(in app: XCUIApplication) {
         let save = app.buttons["recording.connection.save"]
+        scrollToHittable(in: app, save)
         XCTAssertTrue(save.waitForExistence(timeout: 5), "未显示保存连接按钮。Tree:\n\(app.debugDescription)")
-        for _ in 0..<4 where !save.isHittable {
-            app.swipeUp()
-        }
         XCTAssertTrue(save.isHittable, "保存连接按钮不可点。Tree:\n\(app.debugDescription)")
         save.tap()
+        let saved = app.descendants(matching: .any).matching(identifier: "recording.connection.saved").firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 25), "保存连接后设置页未显示已保存提示。Tree:\n\(app.debugDescription)")
+    }
+
+    private func openSettings(in app: XCUIApplication) {
+        let entry = app.descendants(matching: .any).matching(identifier: "rb.entry.settings").firstMatch
+        scrollToHittable(in: app, entry)
+        XCTAssertTrue(entry.waitForExistence(timeout: 8), "录音页未显示设置入口。Tree:\n\(app.debugDescription)")
+        entry.tap()
+        let settings = app.descendants(matching: .any).matching(identifier: "rb.screen.07").firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 15), "未进入设置页。Tree:\n\(app.debugDescription)")
+    }
+
+    private func scrollToHittable(in app: XCUIApplication, _ element: XCUIElement, maxSwipes: Int = 12) {
+        for _ in 0..<maxSwipes where !(element.exists && element.isHittable) {
+            app.swipeUp()
+        }
+    }
+
+    private func returnToRecordingRoot(in app: XCUIApplication) {
+        let root = app.descendants(matching: .any).matching(identifier: "rb.screen.01").firstMatch
+        if root.exists && root.isHittable { return }
+        for _ in 0..<3 {
+            let back = app.navigationBars.buttons.element(boundBy: 0)
+            if back.exists && back.isHittable { back.tap() }
+            if root.waitForExistence(timeout: 3) && root.isHittable { return }
+        }
+        XCTFail("未能返回录音根页。Tree:\n\(app.debugDescription)")
     }
 
     private func openRecordingPage(in app: XCUIApplication) {
-        let entry = app.buttons["recording.loginEntry"]
-        if entry.waitForExistence(timeout: 12) {
+        let root = app.descendants(matching: .any).matching(identifier: "rb.screen.01").firstMatch
+        let tab = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier == ''", "录音")).firstMatch
+        if tab.waitForExistence(timeout: 15) {
+            for _ in 0..<3 {
+                if tab.isHittable { tab.tap() }
+                if root.waitForExistence(timeout: 4) && root.isHittable { break }
+            }
+        } else {
+            let entry = app.buttons["recording.loginEntry"]
+            XCTAssertTrue(entry.waitForExistence(timeout: 8), "未找到登录页录音入口或录音 tab。Tree:\n\(app.debugDescription)")
             XCTAssertTrue(entry.isHittable, "录音入口不可点。Tree:\n\(app.debugDescription)")
             entry.tap()
-        } else {
-            let tab = app.buttons["录音"].firstMatch
-            XCTAssertTrue(tab.waitForExistence(timeout: 8), "未找到登录页录音入口或录音 tab。Tree:\n\(app.debugDescription)")
-            tab.tap()
+            XCTAssertTrue(root.waitForExistence(timeout: 12), "录音页未出现。Tree:\n\(app.debugDescription)")
         }
+        let phone = app.buttons["sourceSwitcher.phone"]
+        if phone.waitForExistence(timeout: 5), phone.isHittable { phone.tap() }
         XCTAssertTrue(app.buttons["recording.toggle"].waitForExistence(timeout: 12), "录音页未显示起停按钮。Tree:\n\(app.debugDescription)")
     }
 

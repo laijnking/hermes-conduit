@@ -33,14 +33,10 @@ enum RBRecordingStrings {
     static let needsLoginHint = "需重新登录 Hermes 才能上传；录音仍保存在本机，登录后自动续传。"
     static let loginEntry = "录音"
     static let loginEntryAccessibility = "打开录音"
-    static let connectionTitle = "Hermes 连接"
     static let connectionAddressPrompt = "Hermes 仪表板地址"
     static let connectionTokenPrompt = "部署 session token"
     static let connectionSave = "保存连接"
-    static let connectionSaved = "已保存连接，正在检查…"
-    static let connectionSaveFailed = "保存失败：请检查地址与 token。"
     static let connectionKeyboardDone = "完成"
-    static let connectionSavedSummaryPrefix = "已保存连接："
     static let connectionTokenSavedHint = "token 已保存在本机；地址不变时可留空，直接点保存连接。"
     static let connectionTokenKeptPrompt = "已保存 token（留空保持不变）"
     static let libraryTitle = "最近录音"
@@ -213,7 +209,6 @@ struct RBRecordingView: View {
                     quickEntriesCard
                     RBRecordingRecentCard()
                     pendingCard
-                    connectionCard
                     messageBlock
                 }
                 .padding(.horizontal, 20)
@@ -571,17 +566,6 @@ struct RBRecordingView: View {
             .conduitGlassControl(cornerRadius: 20)
             .accessibilityLabel(Text(verbatim: RBRecordingStrings.refresh))
             .accessibilityIdentifier("recording.refreshPending")
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .conduitGlassControl(cornerRadius: 20, interactive: false)
-    }
-
-    private var connectionCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(verbatim: RBRecordingStrings.connectionTitle)
-                .scaledFont(.subheadline.weight(.semibold))
-            RBRecordingConnectionForm()
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)

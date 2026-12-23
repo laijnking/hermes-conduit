@@ -66,9 +66,16 @@ final class RBPhase1DeviceUITests: XCTestCase {
             entry.tap()
             if !app.buttons["recording.toggle"].waitForExistence(timeout: 6) { entry.tap() }
         } else {
-            app.buttons["录音"].firstMatch.tap()
+            app.buttons.matching(NSPredicate(format: "label == %@ AND identifier == ''", "录音")).firstMatch.tap()
         }
+        selectPhoneSource(app)
         return app
+    }
+
+    /// A5 录音卡接入后 record.source 会持久化为 card；只需手机起停按钮的用例先切回手机来源。
+    private func selectPhoneSource(_ app: XCUIApplication) {
+        let phone = app.buttons["sourceSwitcher.phone"]
+        if phone.waitForExistence(timeout: 6), phone.isHittable { phone.tap() }
     }
 
     private func any(_ app: XCUIApplication, _ id: String) -> XCUIElement {
@@ -97,7 +104,7 @@ final class RBPhase1DeviceUITests: XCTestCase {
         }
     }
 
-    /// 确保录音模块有可用的 Hermes 连接；没有就用 `RB_DEPLOY_TOKEN` 填表保存。
+    /// 确保录音模块有可用的 Hermes 连接；没有就进设置页用 `RB_DEPLOY_TOKEN` 填表保存。
     private func ensureRecordingConnection(_ app: XCUIApplication) throws {
         let connected = any(app, "recording.connection.connected")
         if connected.waitForExistence(timeout: 4) { return }
@@ -106,8 +113,10 @@ final class RBPhase1DeviceUITests: XCTestCase {
         guard !token.isEmpty else {
             throw XCTSkip("录音模块未保存 Hermes 连接，且未提供 TEST_RUNNER_RB_DEPLOY_TOKEN")
         }
+        openRecordingSettings(app)
         let address = app.textFields["recording.connection.url"]
-        XCTAssertTrue(address.waitForExistence(timeout: 10), "录音页未显示地址输入框")
+        scrollToHittable(app, address)
+        XCTAssertTrue(address.waitForExistence(timeout: 10), "设置页未显示地址输入框")
         address.tap()
         let raw = (address.value as? String ?? "")
         if !raw.contains("hermes.51jhow.com") {
@@ -118,15 +127,44 @@ final class RBPhase1DeviceUITests: XCTestCase {
         let done = app.buttons["recording.keyboard.done"]
         if done.waitForExistence(timeout: 2) { done.tap() }
         let tokenField = app.secureTextFields["recording.connection.token"]
-        XCTAssertTrue(tokenField.waitForExistence(timeout: 8), "录音页未显示 token 输入框")
+        scrollToHittable(app, tokenField)
+        XCTAssertTrue(tokenField.waitForExistence(timeout: 8), "设置页未显示 token 输入框")
         tokenField.tap()
         tokenField.typeText(token)
         if done.waitForExistence(timeout: 2) { done.tap() }
         let save = app.buttons["recording.connection.save"]
-        for _ in 0..<5 where !save.isHittable { app.swipeUp() }
+        scrollToHittable(app, save)
         XCTAssertTrue(save.isHittable, "保存连接按钮不可点")
         save.tap()
+        let saved = any(app, "recording.connection.saved")
+        XCTAssertTrue(saved.waitForExistence(timeout: 30), "保存连接后设置页未显示已保存提示")
+        returnToRecordingRootFromSettings(app)
         XCTAssertTrue(connected.waitForExistence(timeout: 30), "保存连接后未显示已连接")
+    }
+
+    private func openRecordingSettings(_ app: XCUIApplication) {
+        let entry = any(app, "rb.entry.settings")
+        scrollToHittable(app, entry)
+        XCTAssertTrue(entry.waitForExistence(timeout: 8), "录音页未显示设置入口")
+        entry.tap()
+        XCTAssertTrue(any(app, Id.settingsScreen).waitForExistence(timeout: 15), "未进入设置页")
+    }
+
+    private func scrollToHittable(_ app: XCUIApplication, _ element: XCUIElement, maxSwipes: Int = 12) {
+        for _ in 0..<maxSwipes where !(element.exists && element.isHittable) {
+            app.swipeUp()
+        }
+    }
+
+    private func returnToRecordingRootFromSettings(_ app: XCUIApplication) {
+        let root = any(app, Id.recordingScreen)
+        if root.exists && root.isHittable { return }
+        for _ in 0..<3 {
+            let back = app.navigationBars.buttons.element(boundBy: 0)
+            if back.exists && back.isHittable { back.tap() }
+            if root.waitForExistence(timeout: 3) && root.isHittable { return }
+        }
+        XCTFail("未能返回录音根页。Tree:\n\(app.debugDescription)")
     }
 
     // MARK: - 1. 屏 01 真机录音 → 代理上传 → 屏 02 详情
@@ -218,8 +256,9 @@ final class RBPhase1DeviceUITests: XCTestCase {
         XCTAssertTrue(any(app, Id.hubScreen).waitForExistence(timeout: 20), "Hub 未显示")
         app.buttons["工作台"].firstMatch.tap()
         XCTAssertTrue(any(app, Id.workbenchScreen).waitForExistence(timeout: 20), "工作台未显示")
-        app.buttons["录音"].firstMatch.tap()
+        app.buttons.matching(NSPredicate(format: "label == %@ AND identifier == ''", "录音")).firstMatch.tap()
         XCTAssertTrue(any(app, Id.recordingScreen).waitForExistence(timeout: 20), "录音根页未显示")
+        selectPhoneSource(app)
 
         let entries: [(String, String, String)] = [
             ("rb.entry.today", Id.todayScreen, "今天"),
@@ -250,7 +289,9 @@ final class RBPhase1DeviceUITests: XCTestCase {
     @discardableResult
     private func switchTab(_ app: XCUIApplication, _ title: String, marker: String) -> Bool {
         for _ in 0..<3 {
-            let tab = app.buttons[title].firstMatch
+            let tab = title == "录音"
+                ? app.buttons.matching(NSPredicate(format: "label == %@ AND identifier == ''", "录音")).firstMatch
+                : app.buttons[title].firstMatch
             if tab.waitForExistence(timeout: 6), tab.isHittable { tab.tap() }
             if any(app, marker).waitForExistence(timeout: 8) { return true }
         }

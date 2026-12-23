@@ -47,11 +47,13 @@ final class RBRecordingDeviceUITests: XCTestCase {
                 entry.tap()
             }
         } else {
-            let tab = app.buttons["录音"].firstMatch
+            let tab = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier == ''", "录音")).firstMatch
             XCTAssertTrue(tab.waitForExistence(timeout: 8), "未找到登录页录音入口或录音 tab。Tree:\n\(app.debugDescription)")
             tab.tap()
         }
 
+        let phone = app.buttons["sourceSwitcher.phone"]
+        if phone.waitForExistence(timeout: 5), phone.isHittable { phone.tap() }
         let toggle = app.buttons["recording.toggle"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 12), "录音页未显示起停按钮。Tree:\n\(app.debugDescription)")
 
@@ -69,9 +71,11 @@ final class RBRecordingDeviceUITests: XCTestCase {
         expectation(for: NSPredicate(format: "label == '1'"), evaluatedWith: pending)
         waitForExpectations(timeout: 25)
 
-        // 3) 填 Hermes 地址与部署 session-token，保存连接。
+        // 3) 到设置页填 Hermes 地址与部署 session-token，保存连接。
+        openSettings(app)
         let address = app.textFields["recording.connection.url"]
-        XCTAssertTrue(address.waitForExistence(timeout: 8), "录音页未显示 Hermes 地址输入框。Tree:\n\(app.debugDescription)")
+        scrollToHittable(app, address)
+        XCTAssertTrue(address.waitForExistence(timeout: 8), "设置页未显示 Hermes 地址输入框。Tree:\n\(app.debugDescription)")
         address.tap()
         let currentRaw = (address.value as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         let currentHost = currentRaw
@@ -87,7 +91,8 @@ final class RBRecordingDeviceUITests: XCTestCase {
         }
 
         let tokenField = app.secureTextFields["recording.connection.token"]
-        XCTAssertTrue(tokenField.waitForExistence(timeout: 8), "录音页未显示 token 输入框。Tree:\n\(app.debugDescription)")
+        scrollToHittable(app, tokenField)
+        XCTAssertTrue(tokenField.waitForExistence(timeout: 8), "设置页未显示 token 输入框。Tree:\n\(app.debugDescription)")
         tokenField.tap()
         tokenField.typeText(token)
 
@@ -96,12 +101,13 @@ final class RBRecordingDeviceUITests: XCTestCase {
             keyboardDone.tap()
         }
         let save = app.buttons["recording.connection.save"]
-        XCTAssertTrue(save.waitForExistence(timeout: 5), "录音页未显示保存连接按钮。Tree:\n\(app.debugDescription)")
-        for _ in 0..<4 where !save.isHittable {
-            app.swipeUp()
-        }
+        scrollToHittable(app, save)
+        XCTAssertTrue(save.waitForExistence(timeout: 5), "设置页未显示保存连接按钮。Tree:\n\(app.debugDescription)")
         XCTAssertTrue(save.isHittable, "保存连接按钮不可点。Tree:\n\(app.debugDescription)")
         save.tap()
+        let saved = app.descendants(matching: .any).matching(identifier: "recording.connection.saved").firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 25), "保存连接后设置页未显示已保存提示。Tree:\n\(app.debugDescription)")
+        returnToRecordingRoot(app)
 
         // 4) 连接成功 → 待上传自动经代理上传并归零。
         let connected = app.descendants(matching: .any).matching(identifier: "recording.connection.connected").firstMatch
@@ -125,6 +131,34 @@ final class RBRecordingDeviceUITests: XCTestCase {
         XCTAssertTrue(detailTitle.waitForExistence(timeout: 15), "未打开录音详情。Tree:\n\(app.debugDescription)")
         let transcriptContent = app.descendants(matching: .any).matching(identifier: "recording.detail.transcript.content").firstMatch
         XCTAssertTrue(transcriptContent.waitForExistence(timeout: 60), "详情未加载到转写原文。Tree:\n\(app.debugDescription)")
+    }
+
+    // MARK: - Settings navigation
+
+    private func openSettings(_ app: XCUIApplication) {
+        let entry = app.descendants(matching: .any).matching(identifier: "rb.entry.settings").firstMatch
+        scrollToHittable(app, entry)
+        XCTAssertTrue(entry.waitForExistence(timeout: 8), "录音页未显示设置入口。Tree:\n\(app.debugDescription)")
+        entry.tap()
+        let settings = app.descendants(matching: .any).matching(identifier: "rb.screen.07").firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 15), "未进入设置页。Tree:\n\(app.debugDescription)")
+    }
+
+    private func scrollToHittable(_ app: XCUIApplication, _ element: XCUIElement, maxSwipes: Int = 12) {
+        for _ in 0..<maxSwipes where !(element.exists && element.isHittable) {
+            app.swipeUp()
+        }
+    }
+
+    private func returnToRecordingRoot(_ app: XCUIApplication) {
+        let root = app.descendants(matching: .any).matching(identifier: "rb.screen.01").firstMatch
+        if root.exists && root.isHittable { return }
+        for _ in 0..<3 {
+            let back = app.navigationBars.buttons.element(boundBy: 0)
+            if back.exists && back.isHittable { back.tap() }
+            if root.waitForExistence(timeout: 3) && root.isHittable { return }
+        }
+        XCTFail("未能返回录音根页。Tree:\n\(app.debugDescription)")
     }
 
     /// 启动前已有系统弹窗挡在 SpringBoard 上（例如 Face ID 询问）时，点「不允许」清掉。
