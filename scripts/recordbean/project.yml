@@ -34,9 +34,13 @@ targets:
         # 真机 Debug 也按 -O 编译后不再复现；同时关闭 Debug 默认的 *.debug.dylib。
         SWIFT_OPTIMIZATION_LEVEL: -O
         ENABLE_DEBUG_DYLIB: NO
-    # REPLACE 会整体丢掉 project.yml 的依赖，所以两个 SPM 包与三个 weak
-    # SDK 依赖都在这里重新列出（缺 SwiftMath 会编挂，见 project-tests.yml）；
-    # 不带任何 target 依赖（不编 Watch/扩展）。
+    # Phase 3：Watch 录音（屏 08）与录音扩展（控制中心/Live Activity）。
+    sources:
+      - path: SharedWatch
+      - path: RecordingShared
+    # REPLACE 会整体丢掉 project.yml 的依赖，所以两个 SPM 包、三个 weak
+    # SDK 依赖与两个内嵌 target 都在这里重新列出（缺 SwiftMath 会编挂，
+    # 见 project-tests.yml）。
     dependencies:REPLACE:
       - package: WebRTC
       - package: SwiftMath
@@ -46,6 +50,43 @@ targets:
         weak: true
       - sdk: ContactsUI.framework
         weak: true
+      - target: ConduitWatch
+      - target: ConduitWidgets
+  # Phase 3：Watch 录音 App（方案 52）。个人团队免费签名：空 entitlements，
+  # 不编上游 watchOS 26 的 ConduitWatchWidgets（SE1 是 watchOS 10.6.2）。
+  ConduitWatch:
+    sources:
+      - path: SharedWatch
+      - path: ConduitWatch/Recording
+    dependencies:REPLACE: []
+    settings:
+      base:
+        DEVELOPMENT_TEAM: F59M7DQ7HU
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+        PROVISIONING_PROFILE_SPECIFIER: ""
+        CODE_SIGN_ENTITLEMENTS: scripts/recordbean/Empty.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.liuaj.conduit.watch
+        PRODUCT_NAME: ConduitWatch
+        MARKETING_VERSION: "0.1.0"
+        SWIFT_OPTIMIZATION_LEVEL: -O
+        ENABLE_DEBUG_DYLIB: NO
+  # Phase 3：录音扩展（控制中心按钮 + Live Activity）编进 ConduitWidgets。
+  ConduitWidgets:
+    sources:
+      - path: RecordingShared
+    settings:
+      base:
+        DEVELOPMENT_TEAM: F59M7DQ7HU
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+        PROVISIONING_PROFILE_SPECIFIER: ""
+        CODE_SIGN_ENTITLEMENTS: scripts/recordbean/Empty.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.liuaj.conduit.widgets
+        PRODUCT_NAME: ConduitWidgets
+        MARKETING_VERSION: "0.1.0"
+        SWIFT_OPTIMIZATION_LEVEL: -O
+        ENABLE_DEBUG_DYLIB: NO
   # PRODUCT_NAME 改为「录音豆 Conduit」后，xcodegen 自动生成的 ConduitTests
   # TEST_HOST 仍指向 Conduit.app/Conduit，测试会报找不到宿主；这里显式对齐。
   ConduitTests:
