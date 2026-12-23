@@ -46,6 +46,9 @@ struct ConduitWidgets: WidgetBundle {
         NewChatControl()
         TalkControl()
         VoiceMessageControl()
+        RecordControl()
+        StopControl()
+        RecordingLiveActivityWidget()
     }
 }
 

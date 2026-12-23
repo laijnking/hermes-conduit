@@ -39,30 +39,76 @@ final class RecordingStore: ObservableObject {
     private let documents: URL
     private let directory: URL
     private let indexFile: URL
+    private let indexWriter: RecordingIndexWriting
     private let uploader: BackgroundUploader
     private let credentials: () -> UploadCredentials?
+    private var watchImporter: WatchInboxImporter?
     private var lastFailedAt: [UUID: Date] = [:]
     private var needsLoginIds: Set<UUID> = []
     private var lastTransientProxyUnavailable = false
     private var lastTransientNetworkUnavailable = false
+
+    /// Watch 落正式 index 后的上传回调；启动时已落库的记录由 refreshPending 接管。
+    var onWatchRecordingIngested: ((UUID) -> Void)?
 
     init(
         documents: URL? = nil,
         fileManager: FileManager = .default,
         uploader: BackgroundUploader? = nil,
         credentials: @escaping () -> UploadCredentials? = { RBRecordingCredentialStore.loadUploadCredentials() },
-        configureUploaderCallback: Bool = true
+        configureUploaderCallback: Bool = true,
+        indexWriter: RecordingIndexWriting = AtomicRecordingIndexWriter(),
+        watchStaging: WatchInboxStaging? = nil,
+        configureWatchReceiver: Bool = true,
+        watchAckHandler: ((WatchAudioAck) -> Void)? = nil,
+        watchDurationHandler: ((URL) throws -> Double)? = nil,
+        onWatchRecordingIngested: ((UUID) -> Void)? = nil
     ) {
+        self.onWatchRecordingIngested = onWatchRecordingIngested
         let documents = documents ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         self.documents = documents
         self.directory = documents.appendingPathComponent("recordings", isDirectory: true)
         self.indexFile = documents.appendingPathComponent("index.json", isDirectory: false)
         self.fileManager = fileManager
+        self.indexWriter = indexWriter
         self.uploader = uploader ?? BackgroundUploader.shared
         self.credentials = credentials
         try? fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+        // 固定恢复顺序：正式 index → Watch journal/staging → 通用 orphan。
         loadIndex()
-        recoverOrphanFiles()
+        let staging = watchStaging ?? WatchInboxStaging.makeDefault()
+        let importer = WatchInboxImporter(
+            staging: staging,
+            recordingDirectory: directory,
+            fileManager: fileManager,
+            currentRecordings: { [weak self] in self?.recordings ?? [] },
+            commit: { [weak self] recording in
+                guard let self else { throw WatchProtocolError(code: "store_unavailable") }
+                try self.commitWatchRecording(recording)
+            },
+            onCommitted: { [weak self] localId in
+                self?.onWatchRecordingIngested?(localId)
+            },
+            ackHandler: { ack in
+                if let watchAckHandler {
+                    watchAckHandler(ack)
+                } else if configureWatchReceiver {
+                    WatchInboxReceiver.shared.sendAck(ack)
+                }
+            },
+            durationHandler: watchDurationHandler
+        )
+        watchImporter = importer
+        if configureWatchReceiver {
+            WatchInboxReceiver.shared.onStaged = { [weak self] _ in
+                Task { @MainActor in self?.recoverWatchInbox() }
+            }
+        }
+        recoverWatchInbox()
+        if let excluded = importer.excludedRecordingFileNames {
+            recoverOrphanFiles(excluding: excluded)
+        }
+        // journal 不可读时 fail-closed：宁可留下 orphan，也绝不认领/覆盖 Watch 登记的文件。
         recomputePendingCount()
         if configureUploaderCallback {
             self.uploader.onOutcomesReady = { [weak self] in
@@ -107,7 +153,7 @@ final class RecordingStore: ObservableObject {
 
     /// 扫描 recordings/ 里没有索引条目的音频（录音中途被杀、电量耗尽、强退）。
     /// 完整文件登记为待上传；过小/读不出时长的登记为失败态（不上传、不静默删除）。
-    private func recoverOrphanFiles() {
+    private func recoverOrphanFiles(excluding excluded: Set<String> = []) {
         let indexed = Set(recordings.map(\.fileName))
         guard let urls = try? fileManager.contentsOfDirectory(
             at: directory,
@@ -118,7 +164,7 @@ final class RecordingStore: ObservableObject {
         var recovered: [Recording] = []
         for url in urls where url.pathExtension.lowercased() == "m4a" {
             let name = url.lastPathComponent
-            guard !indexed.contains(name) else { continue }
+            guard Self.shouldRecoverOrphan(fileName: name, indexed: indexed, excluded: excluded) else { continue }
             let values = try? url.resourceValues(forKeys: [.creationDateKey, .fileSizeKey])
             let fileSize = values?.fileSize ?? 0
             let duration = (try? AVAudioPlayer(contentsOf: url))?.duration ?? 0
@@ -146,6 +192,11 @@ final class RecordingStore: ObservableObject {
         recordings.append(contentsOf: recovered)
         recordings.sort { $0.recordedAt > $1.recordedAt }
         saveIndex()
+    }
+
+    /// Watch journal/quarantine 登记的文件永不进入通用 orphan 恢复。
+    static func shouldRecoverOrphan(fileName: String, indexed: Set<String>, excluded: Set<String>) -> Bool {
+        !indexed.contains(fileName) && !excluded.contains(fileName)
     }
 
     // MARK: - 录音写入
@@ -378,12 +429,35 @@ final class RecordingStore: ObservableObject {
     }
 
     private func saveIndex() {
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        guard let data = try? encoder.encode(recordings) else { return }
-        try? data.write(to: indexFile, options: [.atomic])
+        do {
+            try indexWriter.writeIndex(recordings, to: indexFile)
+        } catch {
+            print("写入 index.json 失败：\(error.localizedDescription)")
+        }
     }
+
+    // MARK: - Watch 录音接收（Phase 3）
+
+    /// Watch journal 登记后需要一条正式录音记录时由 WatchInboxImporter 调用。
+    /// candidate 完整索引原子写成功后才更新 @Published 可见内存。
+    private func commitWatchRecording(_ recording: Recording) throws {
+        guard !recordings.contains(where: { $0.localId == recording.localId }) else { return }
+        var candidate = recordings
+        candidate.append(recording)
+        candidate.sort { $0.recordedAt > $1.recordedAt }
+        do {
+            try indexWriter.writeIndex(candidate, to: indexFile)
+        } catch {
+            throw WatchProtocolError(code: "index_write_failed")
+        }
+        recordings = candidate
+        recomputePendingCount()
+    }
+
+    func recoverWatchInbox() {
+        watchImporter?.recover()
+    }
+
     // MARK: - A5 录音卡入库（方案 51）
 
     /// 卡片录音入库后通知控制器入队上传（与手机录音同一条后台队列）。

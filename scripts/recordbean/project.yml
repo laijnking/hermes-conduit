@@ -57,7 +57,8 @@ targets:
   ConduitWatch:
     sources:
       - path: SharedWatch
-    dependencies:REPLACE: []
+    dependencies:REPLACE:
+      - target: ConduitWatchRecordingWidgets
     settings:
       base:
         DEVELOPMENT_TEAM: F59M7DQ7HU
@@ -68,6 +69,35 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.liuaj.conduit.watch
         PRODUCT_NAME: ConduitWatch
         MARKETING_VERSION: "0.1.0"
+        SWIFT_OPTIMIZATION_LEVEL: -O
+        ENABLE_DEBUG_DYLIB: NO
+  # Phase 3：Watch 表盘复杂功能（录音豆），watchOS 10 兼容（SE1 是 10.6.2）。
+  ConduitWatchRecordingWidgets:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: ConduitWatch/RecordingWidgets
+        excludes:
+          - "Info.plist"
+          - "RecorderBeanWatchWidgets.entitlements"
+      - path: SharedWatch/WatchComplication.swift
+    settings:
+      base:
+        DEVELOPMENT_TEAM: F59M7DQ7HU
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+        PROVISIONING_PROFILE_SPECIFIER: ""
+        CODE_SIGN_ENTITLEMENTS: scripts/recordbean/Empty.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.liuaj.conduit.watch.widgets
+        PRODUCT_NAME: ConduitWatchRecordingWidgets
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: ConduitWatch/RecordingWidgets/Info.plist
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
         SWIFT_OPTIMIZATION_LEVEL: -O
         ENABLE_DEBUG_DYLIB: NO
   # Phase 3：录音扩展（控制中心按钮 + Live Activity）编进 ConduitWidgets。

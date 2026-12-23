@@ -35,6 +35,11 @@ final class RBRecordingController: ObservableObject {
     }()
 
     @Published var phase: Phase = .idle
+    /// 当前是否处于手机录音阶段（扩展桥接 / 后台意图据此判断起停幂等）。
+    var isRecording: Bool {
+        if case .recording = phase { return true }
+        return false
+    }
     @Published private(set) var isPaused: Bool = false
     @Published var pendingCount: Int = 0
     /// 连接/队列健康态：明确区分未登录 / 需重新登录 / 代理不可用 / 离线。
@@ -102,6 +107,11 @@ final class RBRecordingController: ObservableObject {
             await card.recoverRawOnlyTasks()
         }
         store.onCardRecordingIngested = { [weak self] localId in
+            guard let self else { return }
+            self.store.enqueueUpload(localId: localId)
+            self.applyLocalOutcomes()
+        }
+        store.onWatchRecordingIngested = { [weak self] localId in
             guard let self else { return }
             self.store.enqueueUpload(localId: localId)
             self.applyLocalOutcomes()

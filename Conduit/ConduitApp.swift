@@ -100,6 +100,9 @@ final class ConduitAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificat
             // Hermes dictations whose words never came, from this run's
             // predecessor too: offered in the composer for Retry.
             Task { await DictationClipInbox.shared.load() }
+            // 录音豆 Phase 3（方案 52）：Watch 录音接收与扩展意图运行时。
+            RBWatchInbox.activate()
+            RBRecordingExtensionBridge.activate()
         }
         Task.detached(priority: .background) {
             // Not the files a kept draft still holds.
@@ -608,6 +611,8 @@ struct ConduitApp: App {
             // the same route as an in-app link once Hermes is connected, and
             // new chat links (conduit://new).
             .onOpenURL { url in
+                // 录音豆 Phase 3：recordbean-conduit://record|stop（控制中心/Live Activity 深链）。
+                if RBRecordingExtensionBridge.handle(url: url) { return }
                 // The Shortcuts app back from a run Hermes asked for.
                 if PhoneShortcutRunner.shared.handle(url) { return }
                 if appState.routeWidgetLaunchURL(url) { return }

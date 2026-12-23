@@ -9,6 +9,10 @@
 
 import SwiftUI
 
+enum WatchHomeRoute: Hashable {
+    case recordingBean
+}
+
 struct WatchHomeView: View {
     @EnvironmentObject private var call: WatchVoiceCall
     @EnvironmentObject private var link: WatchLink
@@ -53,6 +57,31 @@ struct WatchHomeView: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("Voice: \(call.engine.title)"))
                 .accessibilityValue(notSetUp ? Text("Not set up on your Hermes host") : Text(call.engine.detail))
+                NavigationLink(value: WatchHomeRoute.recordingBean) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "mic.fill")
+                            .foregroundStyle(accent)
+                            .frame(width: 20)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("录音豆")
+                                .font(.footnote.weight(.semibold))
+                            Text("Watch 录音")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 9)
+                    .background(WatchCard())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("watch-open-recording-bean")
+                .accessibilityLabel(Text("录音豆"))
+                .accessibilityValue(Text("Watch 录音"))
                 // Calls from Hermes ring the Watch only while its voice can
                 // start (WatchCallVoices). Its keys and sign-in are on the
                 // iPhone's Voice page, whatever the voice.

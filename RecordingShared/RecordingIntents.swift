@@ -47,12 +47,14 @@ enum RecordingIntentBridge {
     }
 
     static func url(for action: Action) -> URL {
-        URL(string: action == .start ? "recordbean://record" : "recordbean://stop")!
+        URL(string: action == .start ? "recordbean-conduit://record" : "recordbean-conduit://stop")!
     }
 
-    /// `recordbean://record` → .start，`recordbean://stop` → .stop。
+    /// `recordbean-conduit://record`（兼容旧 `recordbean://`）→ .start，
+    /// `recordbean-conduit://stop` → .stop。
     static func action(from url: URL) -> Action? {
-        guard url.scheme?.lowercased() == "recordbean" else { return nil }
+        let scheme = url.scheme?.lowercased()
+        guard scheme == "recordbean" || scheme == "recordbean-conduit" else { return nil }
         let target = (url.host ?? url.path).lowercased()
         switch target {
         case "record", "start", "":

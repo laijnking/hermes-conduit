@@ -137,8 +137,11 @@ targets:
     sources:
       - path: ConduitWatch
         # The widget extension's own code (ConduitWatchWidgets).
+        # RecordingWidgets is a separate watch-face extension target to be
+        # added by the overlay; it must not be compiled into the app target.
         excludes:
           - "Widgets/**"
+          - "RecordingWidgets/**"
       - path: Shared/WatchVoice
       # The ringtones a call from Hermes can ring with (issue 2445), which
       # CallKit takes from the app's own bundle: the iPhone app has them

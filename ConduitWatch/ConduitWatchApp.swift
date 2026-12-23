@@ -16,6 +16,7 @@ import SwiftUI
 struct ConduitWatchApp: App {
     @StateObject private var call = WatchVoiceCall.shared
     @StateObject private var link = WatchLink.shared
+    @StateObject private var recording: WatchAppModel
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -26,6 +27,9 @@ struct ConduitWatchApp: App {
         // The Action button, a control or a shortcut (TalkToHermesIntent).
         WatchCallRequests.handler = { WatchVoiceCall.shared.requestCall(source: $0) }
         WatchVoiceCall.shared.applyScreenshotFixture()
+        // 放在 WatchLink 激活之后：录音豆的 WCSession 转发代理需要把
+        // WatchLink 的现有 delegate 捕获为主 delegate，语音通话链路不受影响。
+        _recording = StateObject(wrappedValue: WatchAppModel())
     }
 
     var body: some Scene {
@@ -33,9 +37,15 @@ struct ConduitWatchApp: App {
             WatchRootView()
                 .environmentObject(call)
                 .environmentObject(link)
+                .environmentObject(recording)
                 .onOpenURL { url in
                     // The watch face complication.
-                    if WatchCallURL.isTalk(url) { call.requestCall(source: "complication") }
+                    if WatchCallURL.isTalk(url) {
+                        call.requestCall(source: "complication")
+                    } else if RBWatchDeepLink.isWatchRecord(url) {
+                        // 录音豆表盘复杂功能：打开录音豆录音页，由「打开即录」接管。
+                        recording.requestOpenRecordingBean()
+                    }
                 }
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
@@ -43,6 +53,10 @@ struct ConduitWatchApp: App {
             // A suspended app sends nothing: the call log's waiting lines
             // go first.
             if phase == .background { WatchCallLog.shared.sendBatch() }
+            if phase == .active, WatchPendingAction.hasPending {
+                // Siri / 快捷指令的录音意图只写 pending action；先切到录音豆页再消费。
+                recording.requestOpenRecordingBean()
+            }
         }
     }
 }
@@ -51,6 +65,9 @@ struct ConduitWatchApp: App {
 struct WatchRootView: View {
     @EnvironmentObject private var call: WatchVoiceCall
     @EnvironmentObject private var link: WatchLink
+    @EnvironmentObject private var recording: WatchAppModel
+    @State private var path = NavigationPath()
+    @State private var isRecordingBeanVisible = false
 
     var body: some View {
         let accent = WatchAccent.color(link.phoneContext?.accent)
@@ -59,8 +76,16 @@ struct WatchRootView: View {
                 WatchCallView()
                     .transition(.opacity)
             } else {
-                NavigationStack {
+                NavigationStack(path: $path) {
                     WatchHomeView()
+                        .navigationDestination(for: WatchHomeRoute.self) { route in
+                            switch route {
+                            case .recordingBean:
+                                RBWatchRecordingEntryView()
+                                    .onAppear { isRecordingBeanVisible = true }
+                                    .onDisappear { isRecordingBeanVisible = false }
+                            }
+                        }
                 }
                 .transition(.opacity)
             }
@@ -69,5 +94,19 @@ struct WatchRootView: View {
         // The iPhone's accent. Not the app's tint: watchOS fills toolbar
         // buttons with it, which hid the Settings gear in a gold disc.
         .environment(\.watchAccent, accent)
+        .task {
+            if recording.openRecordingBeanRequest || WatchPendingAction.hasPending {
+                openRecordingBean()
+            }
+        }
+        .onChange(of: recording.openRecordingBeanRequest) { _, requested in
+            if requested { openRecordingBean() }
+        }
+    }
+
+    private func openRecordingBean() {
+        recording.consumeOpenRecordingBeanRequest()
+        guard !isRecordingBeanVisible else { return }
+        path.append(WatchHomeRoute.recordingBean)
     }
 }
